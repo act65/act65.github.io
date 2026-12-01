@@ -1,92 +1,89 @@
 ---
 title: What is Capitalism at its Core?
-subtitle: A Steelman of the Four Beliefs That Shape Our World
+subtitle: A steelman, in five beliefs
 categories:
     - economic
 layout: post
-description: "A Steelman of the Four Beliefs That Shape Our World. Capitalism is more than just an economic system; it's a philosophy built on a powerful set of..."
+description: "Capitalism is broken, and it is more complicated than 'capitalism is bad'. Five beliefs at its core, each stated as strongly as I can, and the puzzle each one answers."
 takeaways:
-  - "Capitalism's philosophical core is four beliefs: secure private property, self-interested individuals who best judge their own needs, competition as discovery, and prices as decentralised information."
-  - "Its steelman: financial self-interest is the one motivator everyone cares about enough to build a scalable system on, so capitalism harnesses human nature rather than changing it."
-  - "These are beliefs, not facts; there may be other ways to organise, motivate and solve allocation."
+  - "Capitalism's core is five beliefs: secure property, money as the motivator that scales, people as the best judges of their own needs, competition as discovery, and prices as information."
+  - "Each belief answers a real puzzle, and the steelman has answers to externalities, monopoly and missing information, all of which need someone to set and enforce rules."
+  - "These are beliefs, not facts; but any alternative has to answer the same puzzles."
 tags:
   - essay
+  - open-question
   - power
   - incentives
   - economics
   - philosophy
 ---
 
-Capitalism is more than just an economic system; it's a philosophy built on a powerful set of assumptions about human nature, progress, and justice. We often argue about its effects—inequality, innovation, environmental impact—but rarely do we examine the foundational beliefs that drive it. This post puts the heart of "capitalism" under the microscope. We will try to "steelman" its core principles, presenting them in their most robust and persuasive form.
+I often end up arguing with people who say capitalism is broken. I agree with them. But parts of capitalism solve real puzzles, like how to get millions of strangers to do useful work for each other, and the alternatives on offer usually don't say how they would solve them. It is more complicated than "capitalism is bad".
 
-It's important to note that we are talking about the philosophical core of modern capitalism, the theoretical engine that powers the systems seen in most Western countries. In reality, no country is a pure capitalist or neoliberal state. They are all mixed economies. Even the United States has massive government programs like Social Security and Medicare, alongside enormous state subsidies.
+So I want to pull capitalism apart and look at each piece. This post is the steelman: the beliefs at its core, each stated as strongly as I can, with its answers to the biggest objections. My own opinions are not the point here.
 
-### **Chapter 1: The Engine Room - Acknowledging the Power of the System**
+One caveat. No country is purely capitalist. Even the United States has Social Security, Medicare and large subsidies. This is about the ideas underneath.
 
-This chapter starts by giving capitalism its due. As an engine for wealth creation and poverty reduction, its historical track record is undeniable. It has been instrumental in lifting billions out of poverty, unleashing unprecedented innovation, and creating a level of material abundance unimaginable to previous generations.
+## 1. Property
 
-Our goal here is not to attack a caricature ("strawman") of capitalism, but to engage with its strongest arguments. We are here to understand the machine's design before we critique its performance. To do that, we must examine the four foundational beliefs that serve as its operating code, building the argument from the ground up.
+**The puzzle:** why would anyone build, plant or look after anything if it can be taken from them?
 
-### **Chapter 2: The First Belief - The Sanctity of Private Property**
+A farmer won't plant a crop without some assurance of owning the harvest. An inventor won't spend years on something that can be seized when it works. Secure ownership is what makes it worth investing for the long term, and worth looking after what you have.
 
-Before you can have markets, trade, or incentives, you must have ownership. This is the logical starting point, the non-negotiable prerequisite of the entire system.
+## 2. Money is the motivator that scales
 
-*   **The Core Question:** Why should anyone create, build, or care for anything if it can be taken from them at any moment?
-*   **The Argument:** The right to own and control property is the bedrock of all other economic and personal freedoms. It provides the stability necessary for long-term investment and the incentive to be a good steward of resources. Why would a farmer plant a crop if they have no assurance they will own the harvest? Why would an inventor spend years on a project if the resulting patent could be arbitrarily seized? Property rights create a sphere of personal sovereignty, a protected space where individuals can plan, labor, and benefit from their efforts without fear of expropriation.
-*   **The Implication:** Without secure property rights, there is no long-term investment, no stability, and ultimately, no freedom.
+**The puzzle:** how do you get millions of strangers to cooperate, and get the unpleasant work done?
 
-> **Core Assumption:** Progress and prosperity are impossible without the guarantee that individuals can keep the fruits of their labor.
+Altruism and duty work in families and small groups. Passion drives artists and scientists. Neither will run a global economy. Money is not the only thing people care about. It is the one thing nearly everyone cares about enough to build a predictable system on. It lets a coffee farmer in Colombia cooperate with a barista in London without either needing to know, like or trust the other.
 
-### **Chapter 3: The Second Belief - The "Coin-Operated" and "Capable" Individual**
+## 3. People are the best judges of their own needs
 
-With the rule of property established, we must now define the player: the individual. This belief combines a pragmatic view of human motivation with a deep faith in human agency.
+**The puzzle:** who decides what people need?
 
-*   **The Core Question:** How do you motivate millions of strangers to cooperate productively and get the world's essential, and often undesirable, work done?
-*   **The Argument:** The philosophy of liberalism that underpins capitalism is built on two observations about human nature:
-    1.  **On Motivation (The "Coin-Operated" aspect):** It looks at the spectrum of human motivations and dismisses most as insufficient for organizing a global economy. Altruism and duty are powerful in families and small tribes, but they don't scale. Passion and mastery drive artists and scientists, but they can't fuel the entire system. The philosophy lands on one incentive that is universal, reliable, and infinitely scalable: **financial self-interest.** It’s not that money is the only thing people care about, but it’s the only thing *everyone* cares about *enough* to build a predictable system on. It is the universal language that allows the Colombian coffee farmer to cooperate with the London barista without ever needing to know, like, or trust each other.
-    2.  **On Agency (The "Capable" aspect):** It argues that these self-interested individuals are also the **best judges of their own needs and desires**. A free market is the ultimate expression of this respect. Every purchase is a vote. Every business venture is a proposal. The system works best when capable individuals are left free from the paternalistic hand of the state to make their own choices, take their own risks, and reap their own rewards.
-*   **The Implication:** The genius of capitalism is that it accepts human nature as it is—largely self-interested and self-directed—and builds a system to channel that energy toward productive cooperation without centralized coercion.
+The answer is that they do. Every purchase is a vote and every new business is a proposal. Nobody else knows your situation as well as you, and nobody else bears the cost when the choice is wrong.
 
-> **Core Assumption:** Individuals are the best judges of their own needs, and their rational self-interest is the most reliable incentive for organizing large-scale cooperation.
+## 4. Competition
 
-<!-- im not sure this is a good way to phrase it?
-the core assumptions are multiple here?
+**The puzzle:** how do we find out what is useful, and how do we decide who gets rewarded?
 
-- the best single motivator which can be applied to everyone / every task is financial self-interest
-- the best judge of a persons needs and desires is that person
- -->
+Ideally we would have an oracle. We could ask it how much good each person has done, and pay them in proportion. We don't have one.
 
-### **Chapter 4: The Third Belief - The Crucible of Competition**
+Competition is the stand-in. The judges are customers spending their own money. Firms that serve them better grow, and firms that don't shrink, so money, people and materials keep moving from what works less well to what works better. Schumpeter called this creative destruction. [^1] On this view, protecting a business from failing also protects its customers from anything better.
 
-We have the rules (property) and the players (self-interested individuals). Now, how do we determine value and drive progress? How do we decide how many "coins" to allocate to person X versus person Y?
+## 5. Prices
 
-<!-- ideally we had an oracle which we could ask; how much good has X done? how much has Y contributed? and reward them proportionally. -->
+**The puzzle:** how does anyone know what to make, and how much?
 
-*   **The Core Question:** How do we ensure that individual self-interest leads to societal progress instead of just selfish hoarding?
-*   **The Argument:** Competition is the system's disciplined process of discovery and quality control. It is not a brutal, pointless fight for survival; it is a Darwinian system for ideas, products, and services. When firms compete, they are forced to innovate, improve quality, and lower prices to win the "votes" (the money) of capable individuals. This relentless process of **"creative destruction"** is the engine of all progress, weeding out inefficiency and rewarding excellence. It ensures that capital, talent, and resources are constantly being reallocated from failing ideas to successful ones.
-*   **The Implication:** Progress is born from struggle, not from comfort. A system that protects businesses from failure also protects consumers from improvement. Competition is the engine that converts individual self-interest into collective advancement.
+A central planner deciding how many pencils to make would need to know the supply of graphite and timber, the capacity of every factory and what millions of people want, all of it changing daily. Hayek called this the knowledge problem. [^2] The capitalist answer is that nobody needs to know. If something gets scarcer its price rises, which tells producers to make more and everyone else to use less. The farmer in Colombia doesn't need to hear about a frost in Brazil. He sees the price of beans go up.
 
-> **Core Assumption:** Competition is the most effective way to discover what is useful, determine what is valuable, and drive human progress.
+## The record
 
-### **Chapter 5: The Fourth Belief - The All-Knowing Market**
+In 1990 nearly 2 billion people lived in extreme poverty. By 2019 it was about 700 million. [^3] The steelman claims a large share of that for markets, trade and property rights. It is complicated, because none of the countries involved is a pure case, and the biggest of them, China, is a long way from one.
 
-This is the capstone. The previous three beliefs—property, self-interested individuals, and competition—all combine to create this emergent and profoundly intelligent phenomenon: the market.
+## The biggest objections
 
-*   **The Core Question:** How do we solve the ultimate economic puzzle: allocating scarce resources to satisfy the desires across a society of billions?
-*   **The Argument:** A central planner would find this task difficult. To decide how many pencils to make, they would need to know the availability of graphite, the supply of lumber, the capacity of factories, and the desires of millions of people—an almost infinite amount of constantly changing data. This is the **"knowledge problem"** famously articulated by economist Friedrich Hayek. The capitalist answer is that we don't need a central planner, because the market acts as a giant, decentralized information-processing system. It solves the allocation problem through one elegant mechanism: **the price signal.**
-    *   If a resource becomes scarcer, its **price rises**. This instantly tells thousands of producers, "Make more of this!" and millions of consumers, "Conserve this!"
-    *   If a resource becomes more abundant, its **price falls**. This instantly tells producers, "Stop making so much!" and consumers, "Use this freely!"
-No single person needs to understand the whole system. The coffee farmer in Colombia doesn't need to know about a frost in Brazil; he just needs to see that the price for his beans has gone up. The market price aggregates the knowledge and preferences of billions of people automatically, directing resources to where they are most needed.
-*   **The Implication:** The market, through its price mechanism, is the most effective tool humanity has ever discovered for solving the problem of scarcity and coordinating complex economic activity on a global scale.
+**Pollution, and other costs that fall on someone else.** If a factory doesn't pay for the river it ruins, the price of its product is wrong. The steelman agrees, and says: fix the price. Tax the harm, or give someone ownership of the river. Then the same machinery works.
 
-<!-- 
-a steelman argument should address externalitise, missing info, market (in)efficiency, monopolies, ...??
- -->
+**Monopoly.** A firm that wins can stop competing. The steelman agrees again. By belief 4 a monopoly is a failure of capitalism, and breaking it up or keeping the door open to rivals is defending the system.
 
-> **Core Assumption:** Decentralized information, aggregated through price signals, is our best solution to the resource allocation problem.
+**Missing information.** I can't judge a used car or a medical treatment, so I am not the best judge of my own needs there. The answer is warranties, reputations, brands and rules about disclosure: ways of making the information available, or making someone liable for it.
 
-### **Conclusion: The Map and the Territory**
+**Markets get prices wrong.** There are bubbles, and there are cases where a price can't add up what people know. I wrote about one [here]({{site.baseurl}}/efficient-markets/). The steelman's claim is that prices do better than any planner would. It doesn't claim they are right.
 
-These four beliefs—**Private Property, the Sovereign Individual, the Crucible of Competition, and the All-Knowing Market**—form the coordinates on the capitalist compass. Together, they create an internally consistent and intellectually powerful worldview. They present a system that is not designed to change human nature, but to harness it; a system that does not rely on a central authority, but on the emergent wisdom of crowds.
+Every one of these answers needs somebody to set rules and enforce them. So the steelman is not "no government". It is a referee, and an argument about how much the referee should do.
 
-Finally, we should remember that these are beliefs, not facts. There may be other answers to the questions posed. Other ways to; organise, motivate, solve allocation, incentivise ... 
+## Beliefs, not facts
+
+These are beliefs, not facts. There may be other answers to the puzzles: other ways to organise, motivate, allocate and incentivise. But an alternative has to answer the same puzzles.
+
+- What gets strangers to cooperate at scale, if not money?
+- Who decides what people need, if not them?
+- How do we find out what is useful without competition?
+- How does anyone know what to make without prices?
+- Could we build something closer to the oracle?
+
+***
+
+[^1]: Schumpeter, J. A. (1942). *Capitalism, Socialism and Democracy*.
+[^2]: Hayek, F. A. (1945). The Use of Knowledge in Society. *The American Economic Review, 35*(4), 519-530.
+[^3]: World Bank, [Progress and challenges in ending extreme poverty](https://blogs.worldbank.org/en/opendata/progress-challenges-ending-extreme-poverty). Extreme poverty here means living on less than 2.15 US dollars a day.

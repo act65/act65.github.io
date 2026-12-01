@@ -1,95 +1,169 @@
 ---
 title: The Price of Belief
-subtitle: Deriving Probability from Rationality
+subtitle: Probability as bets, with no frequencies and no beliefs
 layout: post
 categories:
     - play
-description: "Deriving Probability from Rationality. We are often told that probabilities are one of two things: 1."
+description: "Probability is usually explained as a long-run frequency or as a degree of belief. There is another option: a probability is a price. The rules of probability are then the rules for prices that can't be exploited."
 takeaways:
-  - "The probability axioms follow from one premise: a rational agent prices bets so that no bookie can guarantee them a loss (Dutch book immunity)."
-  - "Subjective probabilities are therefore not arbitrary: they are the necessary logic of coherent betting under uncertainty."
+  - "A probability can be read as the price of a bet that pays 1 if the event happens."
+  - "If an agent's prices can't be combined into a guaranteed loss, they must lie between 0 and 1, give 1 to a certain event, add up over exclusive events, and satisfy the product rule for conditional bets."
+  - "This makes prices consistent with each other. It says nothing about whether they are right."
 tags:
   - tutorial
   - formalised
+  - open-question
   - uncertainty
   - probability
   - philosophy
 ---
 
-We are often told that probabilities are one of two things:
-1.  **Frequentist:** An objective property of the world, like the long-run frequency of a coin landing heads.
-2.  **Bayesian:** A subjective degree of belief in a proposition, a property of an observer's mind.
+Probability is usually explained in one of two ways.
 
-This apparent split can be confusing. How can something as rigorous as mathematics be based on a "subjective belief"?
+1. **Frequentist.** A probability is a fact about the world: how often a coin lands heads in the long run.
+2. **Bayesian.** A probability is a fact about a mind: how strongly someone believes something.
 
-The answer lies in a powerful argument that bridges the gap. We can derive all the rules of probability from a single, operational premise: **a rational agent will not willingly construct a set of beliefs that guarantees they will lose money.** This is known as being immune to a "Dutch Book," and it provides the logical foundation for the Bayesian framework. It ensures that subjective beliefs are at least coherent.
+There is another option. A probability is a **price**.
 
-Let's build our system.
+The idea is old. It goes back to Ramsey and de Finetti, and it is usually filed under the Bayesian view as its foundation. [^1] I think it is worth looking at on its own, because it doesn't need frequencies and it doesn't need anyone's state of mind. It only needs bets, and one rule: don't set prices that let someone take your money for certain.
 
-#### The Setup: The Rules of the Game
+## The setup
 
-Imagine a market where we can trade contracts based on any well-defined event, E.
+For any event $E$ there is a share that pays 1 if $E$ happens and 0 if it doesn't.
 
-1.  **The Contracts:** For any event E, we can create two types of shares:
-    *   A **YES(E)** share that pays **\\$1** if E occurs, and \\$0 otherwise.
-    *   A **NO(E)** share that pays **\\$1** if E does *not* occur, and \\$0 otherwise.
+An agent posts a price $p(E)$ for the share, and will **buy or sell** any number of them at that price.
 
-2.  **The Price:** The price of a share is the amount a rational agent is willing to pay for it. We will call the price of a YES(E) share **p(E)**. This price represents the agent's personal probability of the event.
+A **Dutch book** is a set of trades with the agent that loses the agent money whatever happens. The agent's prices are **coherent** if no Dutch book can be made against them.
 
-3.  **The Rational Agent:** Our agent is rational. This doesn't mean they are always right; it simply means they are **coherent**. They will not set prices for bets in such a way that a clever bookie can guarantee a profit by trading with them. A set of bets that leads to a guaranteed loss is called a "Dutch Book." Our agent's goal is to be immune to being Dutch Booked.
+That is the whole setup. The rules of probability are what coherence forces.
 
-From these simple rules, we can derive the three core axioms of probability theory.
+<div markdown="1" class="code">
+**The running example.** There is a football match tomorrow. The home team will win, draw or lose. It may also rain.
 
----
+Alice posts prices on all of this, and will buy or sell at them. You are the bookie. Each time her prices break a rule, you take her money.
+</div>
 
-### The Derivation
+## Rule 1: prices are between 0 and 1
 
-#### Axiom 1: Probability is between 0 and 1. (0 ≤ p(E) ≤ 1)
+Suppose $p(E) = 1.1$. Sell the agent a share. They paid 1.1 and the most they can get back is 1, so they lose at least 0.1.
 
-*   **Can the price p(E) be greater than \\$1?**
-    Suppose our agent sets the price of a YES(E) share at \\$1.10. A bookie could sell them this share. The agent pays \\$1.10. The best possible outcome for the agent is that E happens and they receive \\$1.00. They have suffered a guaranteed loss of \\$0.10. This violates our rule of rationality. Therefore, **p(E) ≤ 1**.
+Suppose $p(E) = -0.1$. Buy a share from the agent. They pay you 0.1 to take it, and may owe you 1 later as well. They lose at least 0.1.
 
-*   **Can the price p(E) be less than \\$0?**
-    Suppose our agent sets the price at -\\$0.10. This would mean they would pay a bookie \\$0.10 to take the share off their hands. The bookie now has an asset that will either be worth \\$0 or \\$1, and they were paid to take it. This is a guaranteed profit for the bookie and a guaranteed loss for the agent. Therefore, **p(E) ≥ 0**.
+So
 
-Thus, to avoid a guaranteed loss, the price an agent assigns to any event must be between \\$0 and \\$1.
+$$
+0 \le p(E) \le 1
+$$
 
-#### Axiom 2: The probability of a certain event is 1. (p(CERTAIN_EVENT) = 1)
+<div markdown="1" class="code">
+**Alice** is a fan, and prices a home win at 1.1. You sell her a share. If the home team wins she gets 1 back and is down 0.1. If it doesn't she is down 1.1.
+</div>
 
-Let E be an event that is *guaranteed* to happen. A perfect example is a tautology, like "a standard six-sided die will land on 1, 2, 3, 4, 5, or 6."
-*   The YES(E) share is a guaranteed \\$1 payout. What is its fair price?
-*   If the agent sets the price p(E) at anything less than \\$1, say \\$0.99, a bookie could buy the share. They pay \\$0.99 and are guaranteed to receive \\$1.00, for a risk-free profit of \\$0.01. The agent has accepted a guaranteed loss.
-*   To be coherent, the agent must set the price of a guaranteed \\$1 payout to be exactly \\$1.
+## Rule 2: a certain event has price 1
 
-Thus, the probability of a certain event must be 1.
+Let $E$ be something that must happen. The share is worth exactly 1.
 
-#### Axiom 3: The Addition Rule for Mutually Exclusive Events. (If A and B cannot both happen, then p(A or B) = p(A) + p(B))
+If $p(E) = 0.95$, buy it from the agent. You pay 0.95 and collect 1. They lose 0.05 for certain. A price above 1 is ruled out already. So
 
-Let A and B be two mutually exclusive events (e.g., A = "a die roll is 1", B = "a die roll is 2").
+$$
+p(\text{certain}) = 1
+$$
 
-Consider two possible investment portfolios.
+<div markdown="1" class="code">
+**Alice** prices "the match ends in a win, a draw or a loss" at 0.95. You buy the share from her for 0.95. Tomorrow she pays you 1, whatever the score.
+</div>
 
-*   **Portfolio 1:** Buy one share of **YES(A or B)**.
-    *   **Cost:** p(A or B)
-    *   **Payout:** If A happens, you get \\$1. If B happens, you get \\$1. If neither happens, you get \\$0.
+## Rule 3: exclusive events add
 
-*   **Portfolio 2:** Buy one share of **YES(A)** and one share of **YES(B)**.
-    *   **Cost:** p(A) + p(B)
-    *   **Payout:** If A happens, the YES(A) share pays \\$1 and the YES(B) share pays \\$0 (since they are mutually exclusive). Total payout is \\$1. If B happens, the YES(B) share pays \\$1 and the YES(A) share pays \\$0. Total payout is \\$1. If neither happens, both pay \\$0.
+Let $A$ and $B$ be events that can't both happen. Compare two portfolios.
 
-Notice that the payout for Portfolio 1 and Portfolio 2 is **identical** in every possible future.
+| | Costs | A happens | B happens | Neither |
+| :--- | :--- | :--- | :--- | :--- |
+| One share of "A or B" | $p(A \text{ or } B)$ | 1 | 1 | 0 |
+| One share of A and one of B | $p(A) + p(B)$ | 1 | 1 | 0 |
 
-A rational agent must value two portfolios with the exact same payout at the exact same price. If they didn't—for instance, if they priced Portfolio 1 cheaper than Portfolio 2—a bookie could buy Portfolio 1 from them and sell them Portfolio 2, locking in a risk-free profit.
+They pay the same in every case. If the agent prices them differently, buy the cheap one from the agent and sell them the dear one. The payouts cancel and you keep the difference. So
 
-Therefore, to avoid being Dutch Booked, the costs must be equal:
-**p(A or B) = p(A) + p(B)**
+$$
+p(A \text{ or } B) = p(A) + p(B)
+$$
 
-### Conclusion: Probability as Coherent Betting
+<div markdown="1" class="code">
+**Alice** prices a win at 0.5, a draw at 0.3, and "a win or a draw" at 0.7.
 
-We have started with a simple idea—don't build a system of bets that guarantees a loss—and derived the three fundamental axioms of probability.
+You buy "a win or a draw" from her for 0.7. You sell her a win share and a draw share for 0.8. You are 0.1 up.
 
-This operational viewpoint, often called the Dutch Book argument, shows that probability isn't just an abstract feature of the world (the Frequentist view) or a purely arbitrary feature of the mind (a common mischaracterization of the Bayesian view).
+| Result | She owes you | You owe her | Alice, overall |
+| :--- | :--- | :--- | :--- |
+| Win | 1 | 1 | -0.1 |
+| Draw | 1 | 1 | -0.1 |
+| Loss | 0 | 0 | -0.1 |
 
-Instead, it reveals the laws of probability as **the necessary logic for coherent reasoning under uncertainty**. They are the rules anyone must follow to ensure their personal, subjective beliefs don't contradict each other. It provides a powerful answer to the question, "Why should my degree of belief follow the probability axioms?"
+Her prices would have been coherent with "a win or a draw" at 0.8.
+</div>
 
-The answer is simple: If they don't, you're guaranteed to lose.
+One consequence, used below. $B$ and "not $B$" are exclusive, and one of them is certain, so $p(B) + p(\text{not } B) = 1$.
+
+## Rule 4: conditional bets multiply
+
+Now a new kind of share: "$A$ given $B$". It pays 1 if $A$ and $B$ both happen. If $B$ doesn't happen, the bet is called off and the price is refunded. Call its price $p(A \mid B)$, and write $q$ for it.
+
+Compare two portfolios again.
+
+| | Costs | A and B | B but not A | Not B |
+| :--- | :--- | :--- | :--- | :--- |
+| One share of "A given B" | $q$ | 1 | 0 | $q$ (the refund) |
+| One share of "A and B", and $q$ shares of "not B" | $p(A \text{ and } B) + q\,p(\text{not } B)$ | 1 | 0 | $q$ |
+
+The same payouts, so the same cost:
+
+$$
+q = p(A \text{ and } B) + q\,\bigl(1 - p(B)\bigr)
+$$
+
+which rearranges to
+
+$$
+p(A \text{ and } B) = p(A \mid B)\,p(B)
+$$
+
+That is the product rule.
+
+<div markdown="1" class="code">
+**Alice** thinks the home team plays well in the wet. She prices rain at 0.4, "a win and rain" at 0.1, and "a win, given rain" at 0.5.
+
+You sell her one "win, given rain" share for 0.5. You buy from her one "win and rain" share for 0.1, and half a share of "no rain" for 0.3 (its price is 0.6, by rule 3). You are 0.1 up.
+
+| Tomorrow | She owes you | You owe her | Alice, overall |
+| :--- | :--- | :--- | :--- |
+| Rain, and a win | 1 | 1 | -0.1 |
+| Rain, and no win | 0 | 0 | -0.1 |
+| No rain | 0.5 | 0.5 (the refund) | -0.1 |
+
+Her prices would have been coherent with "a win, given rain" at $0.1 / 0.4 = 0.25$.
+</div>
+
+Write the product rule the other way round as well, $p(A \text{ and } B) = p(B \mid A)\,p(A)$, set the two equal, and you have Bayes' rule:
+
+$$
+p(A \mid B) = \frac{p(B \mid A)\,p(A)}{p(B)}
+$$
+
+## What this gives
+
+Four rules, from bets and nothing else. Prices that break any of them can be turned into a guaranteed loss. So the rules of probability are the rules for prices that can't be exploited.
+
+This makes an agent's prices consistent with each other. It doesn't make them right. Alice could price a home win at 0.01 against a team that has not lost all season, and as long as her other prices fit around it, nobody can make a Dutch book against her.
+
+## Questions
+
+- What pushes coherent prices towards being right?
+- If a coin lands heads half the time in the long run, why should my price for heads be 0.5? Coherence alone doesn't say. What connects a price to a frequency?
+- Rule 4 is about bets made now. Does anything force me to move my price for $A$ to $p(A \mid B)$ after I learn $B$?
+- What about events that are never settled, so no share ever pays out?
+- Rule 3 covers two events, and so any finite number. Does anything force it for infinitely many?
+- If a probability is a price, is a market price a probability?
+
+***
+
+[^1]: Ramsey, F. P. (1926). Truth and Probability. De Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. *Annales de l'Institut Henri Poincaré, 7*, 1-68.

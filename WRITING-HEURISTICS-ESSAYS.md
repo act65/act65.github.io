@@ -92,6 +92,21 @@ comment, more likely to get interest." The text says where I actually stand.
   and the post keeps its framing.
 - Say which lines and questions the co-writer supplied, so I can cut the ones that aren't mine.
 
+## 12. Formalise where possible
+
+"I often like the formalisation of ideas - do so where possible, leaning on mathematical
+frameworks where possible." If an idea has a name in a mathematical framework, use it: a
+partial ordering, an exploration policy, a threshold function, a budget constraint.
+
+*Efficient Markets became "a market is a perceptron". Adding up preferences became three
+choices and a table of properties. From the pond to the volcano uses partial orderings and
+exploration from reinforcement learning.*
+
+Two cautions, which are the co-writer's reading of the same session and not my words. Work the
+formal example by hand before trusting it: the social choice post's own example did not show
+what the post claimed. And a formula that the argument never uses is padding, not
+formalisation.
+
 ## Evidence
 
 All from one Claude session, 2026-12-01. Originals are in git.
@@ -103,3 +118,4 @@ All from one Claude session, 2026-12-01. Originals are in git.
 - Goal Hijacking and A Market for 'Truth': moved to drafts (rule 11).
 - Our Attention is a Multi-Billion Dollar Asset (`2025-09-21-attention.md`): the note in a comment (rule 11).
 - Adding up preferences (`2025-09-23-sct.md`): "a quick intro" (rule 7).
+- Rule 12 was stated outright later in the same session, while working on The Offline Economy.
