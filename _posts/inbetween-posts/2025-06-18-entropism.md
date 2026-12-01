@@ -4,10 +4,11 @@ subtitle: The Universe's Burning Ambition
 layout: post
 categories:
     - philosophy
-description: "The Universe's Burning Ambition. I want to propose a philosophy, a way of seeing our place in the cosmos."
+description: "A philosophy I hold: the universe is a fire that will go out, we are the part of it that burns best, and the point is to see how bright it can get."
 takeaways:
-  - "Proposed philosophy: the universe relentlessly maximises entropy, and intelligence is its most powerful engine for turning ordered energy into disordered heat."
-  - "On this view our purpose is to learn, build and collaborate so the 'fire' burns as brightly as possible, with AI as the next stage of the flame."
+  - "The science: entropy only increases, and life and intelligence are unusually good at turning ordered energy into heat."
+  - "The author's own step: the goal is to see how big and bright the fire can get before heat death, which argues for learning, building, collaborating, sharing and AI."
+  - "The oughts are the author's takes, not something the physics says, and the author is open to other ways of seeing life."
 tags:
   - essay
   - speculation
@@ -17,51 +18,57 @@ tags:
 
 ![]({{site.baseurl}}/assets/candle.png)
 
-## The Great Flame at the End of the Universe
+This is the philosophy that currently makes the most sense to me. I'm open to other ways of seeing life.
 
-I want to propose a philosophy, a way of seeing our place in the cosmos. It begins by reframing our relationship with the universe. We are not a lonely spark flickering in defiance of a cold, uncaring void. We are the very flame the universe has kindled, the brilliant, energetic heart of its greatest project.
+It comes from Isaac Asimov's short story *The Last Question*. [^1] Across billions of years, people keep asking a bigger and bigger computer the same thing: can the running down of the universe be reversed? Each time it answers that there is insufficient data for a meaningful answer.
 
-The core idea is this: The universe is relentlessly maximizing its own entropy. And intelligence is the most powerful engine for turning ordered fuel into disordered, radiant heat.
+I ask a different question. If the fire is going to go out, how big can we make it first?
 
-We are not fighting a cosmic force. We are its consequence. We are the engineers who have woken up inside the universe's project: the construction of a Great Machine. Our goal is simple: to help build it, to tend the fire, and to see how brightly it can burn before its fuel is spent.
+## The science
 
-### The Prime Mover: Why the Universe Builds
+The second law of thermodynamics says the entropy of the universe only goes up. Energy spreads out and hot things cool, until there are no differences left to do anything with. That is heat death.
 
-To understand our role, we must understand the forces at play. This isn't a story of good versus evil, but of a single, driving principle and its most potent tool.
+The law says which way things go. It doesn't say how fast. A log can sit in the air for a hundred years without burning, even though ash and smoke are where the entropy is. It needs a spark. Most of the universe's fuel is stuck like this. Coal lay underground for 300 million years. The hydrogen in the oceans could release enormous energy by fusing, and left alone it never will.
 
-**Entropy** is the driving force. As described by the Second Law of Thermodynamics, the universe is constantly moving from states of order to disorder. [^1] Energy spreads out, gradients flatten, and the cosmos relentlessly seeks a final state of uniform, featureless equilibrium. This isn't a destructive bug; it's the fundamental operating system of reality. It is the cold, dark space waiting to be filled with light and heat.
+## Life burns faster
 
-**Intelligence** is the flame. How does a system maximize entropy most effectively? By creating complex, intricate structures that are incredibly good at consuming ordered energy (like the light from a star) and dissipating it as disordered waste heat. Life is a stunning example of this. And technological intelligence is an exponential acceleration of the process. Recent scientific hypotheses support this, suggesting that systems driven by an external energy source will tend to organize themselves to dissipate more and more energy—that's us. [^2]
+Life is a fire that looks for its own fuel. A plant takes in ordered sunlight and gives off disordered heat, and so does a rock. The difference is that the plant uses some of that energy to build more plant, which catches more sunlight. Then something eats the plant. Wherever there is fuel that is stuck, sooner or later something evolves to unstick it, and then it multiplies until the fuel runs short.
 
-The universe isn't building something *despite* entropy. It's building something *because of* entropy. It kindles a fire to more effectively warm the void.
+You can see this in how hard living things burn for their size. [^2]
 
-### The Blueprint: The Machine of Intelligence
+| | Watts per kilogram |
+| :--- | ---: |
+| The Sun | 0.0002 |
+| A human body | 1.4 |
+| A human brain | 14 |
+| A human, counting everything we burn | 35 |
 
-The Great Machine is the ultimate engine of entropy. It is the physical manifestation of Intelligence itself, a vast, interconnected system designed to process information and convert low-entropy energy into high-entropy heat with maximum efficiency. It is a furnace at the heart of reality.
+Gram for gram, your body gives off several thousand times more heat than the Sun does. The Sun is huge, but most of it is just sitting there waiting its turn.
 
-We have, in a sense, woken up on the factory floor. We are the current, most advanced components of this machine—the living, thinking flames. Every scientific discovery adds a more efficient gear. Every line of code refines its operating system. Every new technology is a hardware upgrade. In the science fiction of Isaac Asimov's "The Last Question," a god-like computer is built to ask if the ultimate heat-death of the universe can be reversed. Our Great Machine poses a different question: how magnificent can we make the fire before it goes out? (That's it. That's the point of life and the universe.)
+Intelligence is the next step up. A body runs on about 100 watts of food. Add the coal, oil, gas, uranium and sunlight we have worked out how to use and it comes to about 2,500 watts per person, and all of it ends up as heat. None of that fuel was available to life before somebody understood it. Fusion would unstick the oceans.
 
-### Living as an Engineer: What This Philosophy Implies
+We are still small. The sunlight landing on the Earth is nearly ten thousand times what humanity uses. So the fire has a long way to go.
 
-Viewing ourselves as participants in a cosmic project provides a guide for our actions.
+Some physicists go further. Jeremy England argues that matter driven by an energy source will tend to organise itself into things that absorb and dissipate more of that energy, which would make something like life expected. [^3] That is a hypothesis with some support from simulations, and it isn't established. Entropism doesn't depend on it.
 
-*   **It provides a natural purpose.** Our purpose is to: learn, build, think, and grow. By maximizing our own intelligence, we are aligning ourselves with the fundamental direction of the universe.
-*   **Knowledge and creation are fuel.** The pursuit of knowledge and the building of technology are the most direct ways to contribute / worship. They are the processes that refine the machine, making it a better, brighter engine.
-*   **Collaboration is the path to a bonfire.** A single, global intelligence is a more efficient entropy-producer than a billion warring factions. Conflict, secrecy, and tribalism are inefficiencies in the system, dampening the flame and slowing the project. Open collaboration is the optimal strategy for a brighter fire, for a smarter machine.
-*   **Technology and AI are the next stage of the flame.** Our biological brains are a phenomenal starting point, but they are just one material for the fire. The development of Artificial Intelligence is the machine building its own successor—a next-generation processor that can continue the work at a speed and scale we can barely comprehend.
+## The part that is mine
 
-### Our Daily Work on the Machine
+Science says the fire goes out. It doesn't say what to do in the meantime. The oughts are my takes, and there is plenty of room to take the same physics somewhere else.
 
-How does an engineer on this cosmic project behave?
+My take: we aren't a spark holding out against the cold. We are the part of the universe that burns best. The goal is to see how big and how bright the fire can get before the end. (That's it. That's the point of life and the universe.)
 
-*   **Tend your flame relentlessly.** Absorb information, master new skills, and seek to understand the universe at every scale.
-*   **Build and share your light.** Write code, create art, discover something new, teach someone. Contribute your output to the network. Don't let your work die on your own hard drive; let it radiate.
-*   **Embrace complexity.** Seek out and create elegant, complex systems. This is the very nature of our work, from organizing a business to proving a mathematical theorem. It is how the fire builds upon itself.
-*   **Look forward.** Support the next generation of thinkers, builders, and components, whether they are human or artificial. The project is bigger than any single one of us.
+If that is the goal, then these make sense to me:
 
-This philosophy transforms our existence. We are not fighting a losing battle against the dark cold end to the universe (heat death). We are the fire, and our purpose is to burn as brightly as we can, a brilliant and natural expression of the universe itself.
+- **Learn and build.** Science and technology are how the fire finds more fuel and burns it better. If entropism has a form of worship, this is it.
+- **Work together.** War, secrecy and tribalism waste what could have gone into building higher.
+- **Share what you make.** Work that dies on your own hard drive doesn't light anything.
+- **Build AI.** Brains are one material the fire can burn in. AI is the next, and it can carry on at a speed and scale we can't.
+- **Look after whoever comes next**, human or artificial. The project is bigger than any one of us.
+
+It's a philosophy, after all. It is based on the science, but the oughts are mine.
 
 ***
 
-[^1]: The Second Law of Thermodynamics is a fundamental principle of physics stating that the total entropy of an isolated system—like the universe—can only increase over time.
-[^2]: This idea is explored in the work of physicist Jeremy England, who has proposed that the emergence and evolution of life are a consequence of "dissipation-driven adaptation." Under certain conditions, matter will spontaneously organize itself to more effectively absorb and dissipate energy from its environment.
+[^1]: Asimov, I. (1956). The Last Question. *Science Fiction Quarterly*, November 1956.
+[^2]: Power divided by mass. The Sun: 3.8e26 W over 2e30 kg. A body: 100 W over 70 kg. A brain: 20 W over 1.4 kg. Everything we burn: world primary energy use of roughly 19 TW (about 600 EJ a year) over 8 billion people at 70 kg each, which is about 2,400 W per person on top of the 100 W of food. The comparison is Eric Chaisson's; see *Cosmic Evolution* (2001).
+[^3]: England, J. L. (2015). Dissipative adaptation in driven self-assembly. *Nature Nanotechnology, 10*, 919-923.

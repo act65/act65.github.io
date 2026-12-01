@@ -18,6 +18,15 @@ tags:
   - ai-safety
 ---
 
+<!--
+Moved to drafts 2026-12-01: a rediscovery of wireheading, needs rethinking.
+Known problems:
+- Ref 6 is wrong: should be Turner, Smith, Shah, Critch & Tadepalli (2021), Optimal Policies Tend to Seek Power, NeurIPS.
+- Ref 8 authors are wrong: Zheng, Ma, Shen & Wang (2024), IJCAI / arXiv:2407.09247. Not checked that it proposes the KL constraint shown.
+- Other references not verified.
+- Core claim is close to reward shaping (Ng, Harada & Russell 1999) and the "noisy TV" problem.
+-->
+
 ### The Optimization Problem: A Composite Reward
 
 In Reinforcement Learning, we model an agent's task within a Markov Decision Process (MDP), defined by the tuple $M = (S, A, P, R, \gamma)$. The agent's goal is to learn a policy $\pi: S \to \Delta(A)$ that maximizes the expected discounted sum of future rewards:

@@ -3,150 +3,77 @@ title: The cure for capitalism
 subtitle: More capitalism
 layout: post
 permalink: /capitalism-capitalism/
-categories: 
+categories:
   - "economic"
-description: "More capitalism. The fundamental premise of capitalism is that self-interest channeled through markets creates optimal outcomes."
+description: "People can steal, then use the stolen money to pay expensive lawyers. Litigation finance is a market that pays for enforcement. Could the same thing work for tax evasion?"
 takeaways:
-  - "When enforcement falters against concentrated wealth and power, creating markets for enforcement, such as litigation finance, can help restore balance."
-  - "Proposal: 'tax evasion finance', where private firms fund tax investigations for a share of recovered revenue, extending whistleblower and qui tam precedents."
-  - "The cure for capitalism's failures may be more capitalism, deliberately designed, though such markets risk cherry-picking, due-process harms and harassment."
+  - "Litigation finance lets investors pay for a lawsuit in exchange for a share of the winnings, which is a market for enforcement."
+  - "Proposal: 'tax evasion finance', where investors fund investigations into tax evasion for a share of what the state recovers. New York's False Claims Act and the IRS whistleblower programme are close precedents."
+  - "The worry: once justice is priced, it is only pursued when it is profitable. Tax farming is the historical warning."
 tags:
   - essay
+  - open-question
   - incentives
   - power
   - economics
   - mechanism-design
 ---
 
-## When markets fail, build new markets
+Reading about money laundering often infuriates me. People steal, and then use the stolen money to pay expensive lawyers to defend them. Justice is supposed to be blind. In practice it can see your bank account.
 
-The fundamental premise of capitalism is that self-interest channeled through markets creates optimal outcomes. Yet our current system frequently fails to deliver on this promise. Inequality grows, harmful activities remain profitable, and money continues to warp both law and politics.
+I don't think more markets are the answer to capitalism's problems in general. But here, a market looks like it could help.
 
-What if the solution isn't abandoning capitalism, but extending market mechanisms to areas currently dominated by power imbalances?
+## Litigation finance
 
-## Litigation Finance: Democratizing Justice
+Suppose you have a good legal claim against someone much richer than you. You probably can't afford to pursue it. Litigation finance is a market that grew up around that problem:
 
-Justice, in theory, should be blind. In practice, it often sees your bank account quite clearly.
+- An investor pays for the lawsuit.
+- If you win, the investor takes a share of the damages.
+- If you lose, the investor loses their money.
 
-Litigation finance emerged as a market solution to a market failure. When individuals or small businesses have legitimate legal claims against well-resourced defendants, they often cannot afford to pursue justice. Traditional contingency arrangements help, but don't cover the full costs of complex litigation.
+Firms such as Burford Capital, Omni Bridgeway, LexShares and Legalist do this. Enforcement becomes something you can invest in, so a claim can be pursued because it is good, and not because the person holding it is rich.
 
-Here's how litigation finance works:
-- Third-party investors fund lawsuits they believe have merit
-- If the case succeeds, investors receive a portion of the settlement or damages
-- If the case fails, investors lose their investment
+I don't know enough about how this has gone in practice. One study of litigation funding in Australia found more lawsuits and busier courts, and called the overall effect ambiguous. [^1]
 
-This creates a market for justice where even those with limited resources can hold powerful entities accountable. Companies like Burford Capital, Omni Bridgeway, and newer platforms like LexShares and Legalist are expanding access to this model.
+## Tax evasion finance
 
-The social impact has been significant:
-- Small businesses can pursue claims against larger competitors who engage in anti-competitive practices[^1]
-- Communities affected by environmental damage can fund lawsuits against corporate polluters[^2]
-- Consumers harmed by predatory practices can collectively mount effective legal challenges[^3]
+Could the same thing work for public obligations? The US tax authority estimates that about 700 billion dollars a year of tax goes unpaid. [^2]
 
-Empirical research supports these benefits, with funded cases showing higher settlement rates and recovery amounts compared to unfunded litigation.[^11]
+Something close already exists. The IRS pays whistleblowers 15 to 30 percent of what it collects from their information, in cases over 2 million dollars. [^3] In 2012 it paid a former UBS banker 104 million. [^4]
 
-The system isn't perfect—investors naturally prefer cases with high potential returns and clear paths to victory. But it illustrates how market mechanisms can help level playing fields previously tilted by financial power.
+A whistleblower has to already be on the inside. The idea here is to let investors pay for the looking:
 
-## Tax Evasion Finance: Making Enforcement Profitable
+- Investors fund teams that specialise in finding tax evasion, particularly the complicated kind used by very rich people and multinationals.
+- The teams hand their evidence to the tax authority.
+- If the authority recovers the tax, the investors get a share.
 
-While litigation finance helps private parties enforce their rights, what about the enforcement of public obligations? Tax evasion directly deprives societies of resources needed for public goods. The global tax gap—the difference between taxes owed and taxes collected—is estimated at $600 billion annually in the U.S. alone[^4] and trillions worldwide.
+New York already goes most of the way. Since 2010 its False Claims Act has let private parties sue over tax fraud on the state's behalf and keep a share. In 2018 one such case ended with Sprint paying 330 million dollars, of which 62.7 million went to the person who brought it. [^5] The federal version of that law excludes tax. And litigation funders already back whistleblower cases. [^6]
 
-### A Market-Based Tax Enforcement Model
+## We have tried something like this before
 
-The IRS Whistleblower Program offers a precedent, paying informants up to 30% of collected proceeds when they report tax evasion. However, a more comprehensive "Tax Evasion Finance" model could expand this approach:
+Paying private parties a cut of the taxes they bring in is very old. It is called tax farming. Rome sold the right to collect taxes in its provinces to private contractors. France did the same before the Revolution. In both cases the collectors were paid by what they could extract, they extracted a lot, and they were hated for it. France abolished the system in the Revolution and guillotined a number of the tax farmers, the chemist Lavoisier among them.
 
-#### How It Might Work
-- Investment firms would fund specialized tax investigation teams
-- These teams would identify and document sophisticated tax evasion schemes, particularly those used by ultra-high-net-worth individuals and multinational corporations
-- Evidence packages would be presented to tax authorities
-- Upon successful recovery, the firm would receive a percentage of the collected tax revenue
+These are different times, and the design is different. A tax farmer collected the money and kept the surplus. Here the investors would only supply evidence, and the state would decide and collect. But lesson learned. A lot rests on the mechanism not being exploitable.
 
-This isn't merely theoretical. In 2019, a whistleblower received $57.6 million for providing information about offshore tax evasion schemes by Swiss banks—demonstrating the potential scale of returns in this market.[^6]
+## What worries me
 
-#### Key Advantages
-1. **Expertise Concentration**: Private firms could develop specialized knowledge of complex avoidance structures that resource-constrained tax authorities struggle to address
-2. **Global Reach**: Unlike national tax agencies, private firms could operate across jurisdictions to track international evasion strategies
-3. **Technology Investment**: The profit incentive would drive development of advanced analytics to identify patterns invisible to conventional enforcement
+Once justice is priced, it gets pursued when it is profitable. What about the cases that aren't? A small fraud, a defendant with nothing to recover, a harm that is hard to put a number on. Surely justice should be pursued whether or not it pays.
 
-#### Implementation Considerations
-- **Treaty Support**: International tax information exchange agreements would need amendments to include authorized private entities
-- **Safeguards Against Harassment**: Protections for taxpayers against unfounded investigations
-- **Proportional Incentives**: Higher recovery percentages for complex schemes that would otherwise likely escape detection
+## Questions
 
-A notable precedent exists in the U.S. False Claims Act's qui tam provisions[^5], which allow private individuals to sue on behalf of the government against fraudulent contractors and receive a portion of recoveries. Tax evasion finance would extend this principle to the realm of tax enforcement.
+- What happens to the unprofitable cases? Does public enforcement keep them, or does it shrink once investors take the profitable ones?
+- How has litigation finance actually gone? I'd like to know the wins, the losses and the ways it has been gamed.
+- What stops an investigator who finds evasion from selling their silence to the evader? That would pay sooner than a share of a recovery.
+- Could a company fund investigations into a competitor just to hurt it?
+- Does the same idea work for pollution, or for price fixing? The UK's competition authority already pays informants up to 250,000 pounds for reporting cartels. [^7]
+- Is a market the right fix at all, or would the money be better spent on the tax authority?
 
-## Parallel Systems: Private Enforcement of Private Rights and Public Obligations
+***
 
-Litigation finance and tax evasion finance represent two sides of the same coin: market-based enforcement mechanisms that address power imbalances. The first helps private parties enforce their legal rights; the second helps the public enforce tax obligations. Both create financial incentives to counterbalance the advantages that wealth typically provides in our legal and regulatory systems.
-
-Together, they illustrate a powerful principle: when conventional enforcement mechanisms falter against concentrated wealth and power, creating markets for enforcement can help restore balance.
-
-## Beyond the Pair: Other Potential Enforcement Markets
-
-The principles that make litigation finance and tax evasion finance compelling could extend to other domains:
-
-### Environmental Compliance Finance
-
-Private firms could identify and document environmental regulation violations, particularly those affecting communities without resources to pursue claims themselves. Returns would be tied to penalties assessed or remediation costs recovered.
-
-Environmental citizen suits already provide a limited version of this model, allowing private parties to enforce environmental laws when agencies fail to act.[^7] A finance-backed expansion would add resources and expertise to this established framework.
-
-### Antitrust Enforcement Finance
-
-Monopolistic practices and market manipulation often go unchallenged due to the resources required for complex economic analysis. Private investment in antitrust enforcement could fund the expertise needed to identify and document anti-competitive behavior.
-
-The European Commission's competition authority already offers financial rewards to whistleblowers who report cartel activity.[^8] A more comprehensive antitrust finance model would extend this to fund thorough investigations by specialized firms.
-
-## Market Solutions to Systemic Problems
-
-These models illustrate how capitalism's tools can address capitalism's failures. By creating financial incentives aligned with public good, we can harness self-interest to counteract the negative externalities of our economic system.
-
-The concept of the "private attorney general" has a long history in American law, though its effectiveness has waxed and waned over time.[^10] Modern financial markets offer new possibilities for reinvigorating this approach.
-
-### Addressing Core Issues
-
-1. **Inequality**: Litigation finance already helps redistribute power by enabling valid claims regardless of plaintiff resources. Tax evasion finance would further level playing fields by ensuring the wealthy cannot opt out of societal obligations through complex avoidance schemes.
-
-2. **Profitable Harm**: When harmful activities (pollution, fraud, tax evasion) can be more effectively prosecuted, their profitability diminishes. Market mechanisms for enforcement can scale more effectively than limited government resources alone.
-
-3. **Money's Political Power**: As legal accountability becomes more accessible regardless of wealth, money's ability to shield wrongdoing diminishes. This creates a counterweight to the political influence money currently buys.
-
-## Limitations and Concerns
-
-These market-based solutions aren't panaceas. Legitimate concerns include:
-
-- **Cherry-picking**: Investors will naturally prefer "profitable justice" over comprehensive enforcement
-- **Due Process**: Private enforcement incentives must not override rights protections
-- **Regulatory Capture**: Systems must resist becoming tools for competitive harassment
-- **Distributional Effects**: Benefits must reach beyond high-value commercial cases—though research suggests litigation finance is already expanding access across demographic groups[^9]
-
-## The Path Forward
-
-Markets fail when power concentrates and externalities go unaddressed. Our response needn't be abandoning markets, but extending them to areas where traditional enforcement struggles.
-
-By developing markets for justice and compliance, we create systemic counterforces to wealth's distorting influence. The cure for capitalism's failures may indeed be more capitalism—but deliberately designed to create markets where power imbalances currently prevail.
-
-What other areas of social, environmental, and economic harm might benefit from similar market mechanisms? The potential for innovation in "justice markets" has only begun to be explored.
-
-## References
-
-[^1]: Molot, J. T. (2018). "Theory and Practice in Litigation Risk." *Georgetown Law Faculty Publications*. Shows how Burford Capital funded a small tech company's patent infringement claim against a Fortune 500 competitor. https://scholarship.law.georgetown.edu/facpub/2173/
-
-[^2]: Avraham, R., & Wickelgren, A. (2020). "Third-Party Litigation Funding with Informative Signals." *Journal of Law, Economics, and Organization*. Describes environmental cases in Australia where communities used litigation funding to pursue claims against mining companies. https://doi.org/10.1093/jleo/ewaa006
-
-[^3]: Steinitz, M. (2019). "Follow the Money? A Proposed Approach for Disclosure of Litigation Finance Agreements." *UC Davis Law Review*. Details how consumer class actions against financial institutions for hidden fees were made possible through litigation funding. https://lawreview.law.ucdavis.edu/issues/53/2/articles/53-2_Steinitz.pdf
-
-[^4]: Internal Revenue Service. (2022). "Federal Tax Gap Estimates for Tax Years 2014-2016." https://www.irs.gov/pub/irs-pdf/p5364.pdf
-
-[^5]: Beck, J. R. (2018). "The False Claims Act and the English Eradication of Qui Tam Legislation." *North Carolina Law Review*, 78(3), 539-642. Provides historical context for qui tam provisions and their evolution into modern whistleblower programs. https://scholarship.law.unc.edu/nclr/vol78/iss3/3/
-
-[^6]: U.S. Department of Justice. (2019). "Manhattan U.S. Attorney Announces Award Of $57.6 Million To Whistleblower In Swiss Bank Program Investigation." A record whistleblower payment in a tax evasion case. https://www.justice.gov/usao-sdny/pr/manhattan-us-attorney-announces-award-576-million-whistleblower-swiss-bank-program
-
-[^7]: May, J. R. (2003). "Now More Than Ever: Trends in Environmental Citizen Suits at 30." *Widener Law Review*, 10, 1-47. Documents how citizen-initiated environmental lawsuits have successfully enforced regulations when government agencies failed to act. https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1297524
-
-[^8]: European Commission. (2019). "Antitrust: Commission introduces new anonymous whistleblower tool." Press release describing the EU's system for financially incentivizing reporting of cartel behavior. https://ec.europa.eu/commission/presscorner/detail/en/IP_19_1594
-
-[^9]: Shepherd, J. M. (2020). "Ideal Versus Reality in Third-Party Litigation Financing." *Journal of Law, Economics & Policy*, 15(1), 53-75. Examines whether litigation finance benefits primarily wealthy clients or has broader accessibility. https://jlep.net/home/volumes/JLEP-Volume-15/
-
-[^10]: Coffee, J. C. (1983). "Rescuing the Private Attorney General: Why the Model of the Lawyer as Bounty Hunter Is Not Working." *Maryland Law Review*, 42, 215-288. Classic examination of private enforcement incentives. https://digitalcommons.law.umaryland.edu/mlr/vol42/iss2/3/
-
-[^11]: Abrams, D. S., & Chen, D. L. (2013). "A Market for Justice: A First Empirical Look at Third Party Litigation Funding." *University of Pennsylvania Journal of Business Law*, 15(4), 1075-1109. Quantitative analysis of case outcomes with third-party funding. https://scholarship.law.upenn.edu/jbl/vol15/iss4/4/
+[^1]: Abrams, D. S., & Chen, D. L. (2013). A Market for Justice: A First Empirical Look at Third Party Litigation Funding. *University of Pennsylvania Journal of Business Law, 15*, 1075.
+[^2]: Internal Revenue Service, [The tax gap](https://www.irs.gov/newsroom/the-tax-gap). The projected gross tax gap for 2022 is 696 billion dollars, and 606 billion after late payments and enforcement.
+[^3]: Internal Revenue Code, section 7623(b). See the [IRS Whistleblower Office](https://www.irs.gov/compliance/whistleblower-office).
+[^4]: [IRS pays whistleblower Bradley Birkenfeld 104 million](https://www.cbsnews.com/news/irs-pays-whistleblower-bradley-birkenfeld-104m), CBS News, 2012.
+[^5]: [Sprint agrees to pay 330 million in settlement over NY tax violations](https://www.law.com/newyorklawjournal/2018/12/21/sprint-agrees-to-pay-330m-in-settlement-over-ny-tax-violations/), New York Law Journal, 21 December 2018.
+[^6]: [The Growth of Litigation Finance in DOJ Whistleblower Suits](https://yalelawjournal.org/article/the-growth-of-litigation-finance-in-doj-whistleblower-suits-implications-and-recommendations), *Yale Law Journal*.
+[^7]: Competition and Markets Authority, [Blowing the whistle on cartels](https://www.gov.uk/government/news/blowing-the-whistle-on-cartels).

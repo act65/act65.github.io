@@ -1,262 +1,125 @@
 ---
 title: Freedom-Adjusted Life Years
-subtitle: Are We Solving the Right Problems?
+subtitle: You can be healthy in a cage
 layout: post
-description: "Are We Solving the Right Problems. We live in a world of finite resources. Every dollar spent on one problem is a dollar not spent on another."
+description: "DALYs count lost health. They don't count lost freedom. There should be some number for that, so here is a rough one, and a thought experiment with it."
 takeaways:
-  - "DALYs miss the suffering of lost freedom; a Freedom-Year Lost (FYL) metric, (10 - HFI score)/10 times affected population, puts it on a comparable scale."
-  - "By rough estimates, solution-oriented funding per unit of burden is far lower for freedom loss (~$0.94/FYL North Korea, ~$3 modern slavery) than for disease (~$45/DALY diabetes)."
-  - "The imbalance likely reflects biases: perceived tractability, no obvious recipient, weak constituencies, and freedom work being seen as a fragile rather than cumulative investment."
+  - "DALYs miss the suffering of lost freedom; a Freedom-Year Lost, (10 - freedom score)/10 per person per year, puts a rough number on it."
+  - "A table of six cases, with sourced burdens and rough funding figures, hints that some losses of freedom get very little money aimed at ending them. The funding numbers are too uncertain to say more."
+  - "How to compare a freedom-year with a health-year, what counts as funding a solution, and why the money goes where it does are left as questions."
 tags:
   - proposal
   - formalised
   - data
+  - open-question
   - measurement
   - rights
   - inequality
   - ethics
-  - mechanism-design
   - politics
 ---
 
 ![]({{ site.baseurl }}/assets/freedom.png)
 
-## Measuring What Matters
+If we want to decide which problems to work on, we first have to measure them. For health, the standard measure is the **Disability-Adjusted Life Year**, or DALY. One DALY is one year of full health lost.
 
-We live in a world of finite resources. Every dollar spent on one problem is a dollar not spent on another. This forces us to ask a difficult question: how do we decide what to fix? To answer that, we first need to measure the problems.
+- Someone who dies 30 years early has lost 30 DALYs.
+- Someone who lives 10 years with a condition weighted at 50% has lost 5.
 
-For decades, the gold standard for measuring the global burden of disease has been the **Disability-Adjusted Life Year**, or DALY.
+This lets you put very different diseases on one scale.
 
-### The DALY: A Powerful Tool for Health
+But a DALY only measures health. Picture someone in perfect health, locked in solitary confinement. They have lost zero DALYs. You can be healthy in a cage.
 
-A DALY is a unit that represents the loss of one year of "full health." It's a clever way to combine the years of life lost to premature death with the years lived with a disability. For example:
+I think lost freedom is suffering, and that it should be counted. There should be some number for it.
 
-*   A person who dies 30 years before their life expectancy has lost 30 DALYs.
-*   A person who lives for 10 years with a condition that has a 50% disability weight (like severe depression) has lost 5 DALYs (10 years * 0.5 disability).
+## A number for freedom
 
-This allows organizations like the WHO to compare the burden of vastly different conditions. It's a powerful tool for prioritizing health funding.
+The Human Freedom Index scores countries from 0 to 10, from 86 indicators of personal, civil and economic freedom. [^1] In the 2024 report Switzerland is top with 9.14, and Syria is bottom with 3.10.
 
-### The Blind Spot: You Can Be Healthy in a Cage
+Copying the DALY, define a **Freedom-Year Lost** (FYL):
 
-But here's the catch: DALYs only measure health.
+- Freedom lost per person per year = `(10 - freedom score) / 10`
+- Total FYLs = `people affected × freedom lost per person`
 
-Imagine a person who is in perfect physical health—no diseases, no disabilities. Now, imagine they are locked in a solitary confinement cell. They have zero DALYs lost, but would anyone describe their life as having a high quality?
+So a year lived at a score of 2 is 0.8 of a freedom-year lost.
 
-This is the blind spot of purely health-based metrics. They cannot capture the profound human suffering that comes from the loss of freedom. A life without agency, without choice, without the ability to move, speak, or work freely is a life of immense deprivation, regardless of one's physical condition.
+I don't know how to compare an FYL with a DALY. I am not claiming a year at score 2 is as bad as a year with a disability weighted 0.8. The point is to have a number at all, so that lost freedom shows up next to lost health.
 
-To measure this, we need a different tool.
+## A thought experiment
 
-### Quantifying Freedom: The Human Freedom Index
+How much does the world spend trying to end each problem, per unit of burden?
 
-The Human Freedom Index (HFI), a joint project of the Cato Institute and the Fraser Institute, is the most comprehensive attempt to measure this other dimension of life.[^1] It scores countries on a scale of 0-10 by combining 86 distinct indicators of personal, civil, and economic freedom.
+I picked three losses of freedom and four diseases, some I thought were well funded and some not. Malaria is there because it is one of the usual targets of effective altruism's global health work. I only count money aimed at ending the problem: research towards a cure, resettling a refugee, freeing someone from slavery. I leave out money that manages it, like insulin, or food for a refugee camp.
 
-The results paint a familiar picture. In the 2024 report:
-*   **Top-ranked:** Switzerland (9.14), New Zealand (9.08), Denmark (9.04)
-*   **Bottom-ranked:** Yemen (3.78), Myanmar (3.97), Iran (3.96), and at the very bottom, Syria (3.10).
+The burdens are mostly well sourced. The funding figures are rough, and some are guesses. The freedom scores for North Korea, slavery and the camps are my guesses too, because the index doesn't cover them. Read this as an illustration.
 
-This gives us a framework for quantifying the *formal* and *effective* freedoms a person has.
-
-### A New Metric: The "Freedom-Year Lost" (FYL)
-
-Inspired by the DALY, we can create a new metric: the **Freedom-Year Lost (FYL)**. The logic is simple. If a perfectly free life is a 10 on the HFI scale, then any score below 10 represents a loss.
-
-*   **Freedom Loss per Person** = `(10 - HFI Score) / 10`
-*   **Total FYLs** = `Affected Population * Freedom Loss per Person`
-
-While the HFI is a national-level tool, its categories provide a robust framework for estimating the loss of freedom in specific situations, even if a direct application is impossible. The FYL is therefore a new index *inspired by* the HFI, applied to people rather than states.
-
-This gives us a number, like DALYs, representing the total "full-freedom life-years" lost to a specific situation annually.
-
-### The Calculation: A Crisis vs. A Disease
-
-Let's apply this framework to several global challenges. For this comparison, we will only look at funding aimed at solving the root problem, not just managing its symptoms. We define a 'solution' as any intervention that permanently reduces the future DALY or FYL burden—such as R&D for a cure, resettlement for a refugee, or rescue for an enslaved person. To be clear, this excludes funding for ongoing management. Aid that keeps a refugee in a camp or insulin that helps a person manage diabetes are not counted, as they maintain the status quo rather than resolving the underlying condition.
-
-### The Bottom Line: Where Does the "Solution" Money Go?
-
-_What follows is an exercise in estimation. Precise figures for 'freedom loss' or 'solution funding' are impossible to obtain. However, by using established indices, credible reports, and conservative financial estimates, we can hopefully paint a broad-strokes picture._
-
-Let's put it all in a table, ordered by how much the world invests to solve one year of human suffering for each problem.
-
-| Problem | Total Annual Burden | Type of Funding | Est. Annual "Solution" Funding | **Funding per Unit of Burden (Solution-Oriented)** |
+| Problem | Burden per year | Funding per year (US dollars) | Dollars per unit | How good is the funding number? |
 | :--- | :--- | :--- | :--- | :--- |
-| **North Korean Population** | 21,200,000 FYLs | Advocacy, Defector Support | ~$20 Million | **$0.94** |
-| **Modern Slavery** | 45,000,000 FYLs | Rescue, Legal, Prevention | ~$150 Million | **$3.33** |
-| **Major Depressive Disorder** | 56,300,000 DALYs | Research & Development | ~$1 Billion | **$17.76** |
-| **Rohingya Crisis** | 850,000 FYLs | Legal, Advocacy, Resettlement | ~$30 Million | **$35.29** |
-| **Type 2 Diabetes** | 66,300,000 DALYs | Research & Development | ~$3 Billion | **$45.24** |
-| **Endometriosis** | 2,250,000 DALYs | Research & Development | ~$32 million | **$14.22** |
+| North Korea | 21 million FYLs | 15 to 30 million | about 1 | Rough, from a few sourced pieces |
+| Rohingya in Bangladesh | 1 million FYLs | 5 to 35 million | 5 to 35 | Rough, and it swings year to year |
+| Major depression | 56 million DALYs | 320 to 700 million | 6 to 12 | Two sources that disagree |
+| Modern slavery | 45 million FYLs | 400 to 450 million | about 10 | One study of aid records |
+| Endometriosis | 2.3 million DALYs | 28 million | about 12 | One report |
+| Malaria | 55 million DALYs | 0.7 to 4.7 billion | 13 to 85 | Well sourced, but depends on what counts |
+| Type 2 diabetes | 66 million DALYs | about 3 billion | about 45 | A guess |
 
-(see appendix for justifications of these numbers)
+The sources and the working are in the notes at the end.
 
-#### A Note on the Rohingya Anomaly
-Interestingly, the Rohingya crisis appears to be an outlier among freedom-related issues. It receives significantly more "solution" funding per FYL than addressing modern slavery or the oppression in North Korea. This is potentially due to two factors: the existence of a high-profile, fundable legal mechanism (the ICJ case) and a tangible, scalable intervention (resettlement), which fit more traditional funding models.
+What I take from this:
 
-### The Great Imbalance: What Our Spending Reveals
+- North Korea stands out. About a dollar a year per freedom-year lost.
+- The rest overlap. On these numbers slavery, depression and endometriosis all sit around 10 dollars per unit.
+- The answer moves a lot with what you count. If South Korea's support for resettling defectors counts, North Korea goes from about 1 dollar to about 4. If food and shelter for the Rohingya camps counted, that row would go from tens of dollars to about 500. For malaria, research alone is about 13 dollars per DALY. Add bed nets, spraying and treatment, which do prevent and cure cases, and it is about 85.
 
-The data reveals a staggering disparity. The world invests **$45** to solve one DALY of diabetes, but less than **one dollar** to solve one FYL of suffering for a person in North Korea. Is their suffering really 45x less important? Even issues well known to be underfunded (endometriosis and depression) are not close to our investments to recover life years lost via a lack of freedom. This isn't random; it points to powerful biases in how we allocate resources.
+So this is a hint that some losses of freedom get very little money aimed at ending them. It isn't more than a hint.
 
-1.  **Tractability and Perceived ROI:** We invest in problems that seem "solvable" with technology and capital. Medical research, while difficult, has a clear path and a robust industry. A political crisis like North Korea's is seen as intractable, with no clear "solution" to fund.
+## The Rohingya
 
-2.  **The "Recipient" Problem:** It is easy to write a check to a university lab to research a disease. It is impossible to give money to a single entity to "solve" the oppression in North Korea. The solution requires political will, which cannot be purchased.
+I included the Rohingya for a reason. About ten years ago they were in the news a lot. Then they weren't, and it seemed to me the world just forgot, while the suffering went on. There are now about 1.2 million Rohingya refugees in Bangladesh. They are not officially allowed to work, need permission to move, and have no real access to the courts.
 
-3.  **The Power of Constituency:** Diabetes and depression affect millions of people in the world's wealthiest countries, creating a powerful political and economic constituency that demands research funding. The victims of modern slavery and political oppression are often the most marginalized people on earth, with no powerful state actor advocating for their rights.
+In 2024 the world gave about 540 million dollars to keep the camps running, which was 64% of what was asked for. The money aimed at getting people out, through resettlement, the genocide case at the International Court of Justice, and diplomacy, was somewhere between 5 and 35 million.
 
-4.  **The Asymmetry of Risk:** There is a deep imbalance in how we perceive risk. Funding science is seen as a **cumulative investment**; a failed experiment still generates knowledge and is never a total loss. Funding a political solution is seen as a **fragile investment**; a peace treaty can be broken or a marketing campaign can be undermined by corruption, leaving you with absolutely zero return. This makes investing in freedom feel far riskier than investing in health.
+## Questions
 
-The world is willing to spend hundreds of millions of dollars a year to *manage* crises—to keep people alive in states of profound unfreedom. But it invests a pittance in the hard, political, and risky work required to restore that freedom.
+- How should a freedom-year be compared with a health-year? DALY weights come from asking people what they would trade. Could you ask the same about freedom?
+- Where is zero? On this formula a Swiss citizen loses about 9% of a freedom-year every year, and the average country's citizen loses about a third.
+- Does a score built for a country's laws mean anything for one person? A prisoner in Switzerland and a general in North Korea both get their country's score.
+- What should count as funding a solution? Is feeding someone in a camp for ten years really not part of one?
+- Why does so little go to North Korea? Is it that nothing fundable would work? That there is nobody to give the money to? Or that nobody with money or votes is affected?
+- Does money follow the people who are affected and can ask for it? Diabetes and depression are common in rich countries. Slavery and statelessness mostly are not. But neither is malaria, which mostly kills young children in Africa, and it gets at least as much per unit as depression or endometriosis. What is different about malaria?
+- Is funding research safer than funding politics? A failed experiment still teaches something. A failed peace deal might leave nothing.
+- Which other cases belong in the table?
 
-Metrics like DALYs are invaluable, but they don't tell the whole story. By expanding our view to include the burden of lost freedom, we get a clearer, and often more horrifying, picture of the world's priorities.
+## Notes on the numbers
 
-## Appendix: Case studies
+**North Korea.** Population 26.5 million (UN estimate for 2024). The index does not rank North Korea. I guessed a score of 2.0, below Syria's 3.10. That gives 26.5 million × 0.8 = 21.2 million FYLs. Funding: the US National Endowment for Democracy spent about 5 million dollars on North Korean human rights groups in 2023, the US State Department about 5 million a year, and South Korea's unification ministry somewhere between 2 and 12 million depending on what is counted. [^2] South Korea also spends about 65 million a year on settling defectors, which I left out of the table.
 
-### Case Study: The Population of North Korea
+**Rohingya.** 1.2 million refugees in Bangladesh (UNHCR, October 2026). [^3] I guessed a score of 1.5, below Myanmar's 3.97. That gives about 1 million FYLs. Funding: 239 people left Bangladesh for resettlement in 2023 and 3,195 in 2024, and the US programme was halted in January 2025. [^4] At roughly 9,000 dollars of administrative cost each, that is 2 to 30 million a year. The court case was expected to cost over 10 million in total. [^5] The UN special envoy's office costs about 1 million a year. The 2024 response plan asked for 852 million and received about 543 million. [^6]
 
-This represents perhaps the most extreme example of nationwide freedom deprivation. The Democratic People's Republic of Korea (DPRK) operates as a totalitarian state, exerting near-total control over the lives of its citizens.
+**Major depression.** 56.3 million DALYs in 2021. [^7] Funding: one study of research grants from 2015 to 2019 put depression research at about 320 million dollars a year worldwide. [^8] A figure I have seen for the US National Institutes of Health alone in 2023 is higher, about 675 million, which I have not been able to check against the NIH's own table.
 
-**Burden Calculation (FYLs):**
+**Modern slavery.** 50 million people on any given day in 2021: 28 million in forced labour and 22 million in forced marriage. [^9] I guessed a score of 1.0, giving 45 million FYLs. Funding: a study of aid records from 2000 to 2017 found less than 12 dollars per victim per year in official aid, and an earlier one found about 430 million a year by 2013. [^10] Both include child labour.
 
-*   **Population:** The estimated population of North Korea in 2024 is approximately **26.5 million** people.[^A]
-*   **Freedom Score Estimate:** The Human Freedom Index does not officially rank North Korea, likely due to the inability to gather reliable data from such a closed society. However, we can create a robust estimate. The lowest-ranked country in the 2024 HFI is Syria, with a score of 3.10. It is widely understood that the DPRK imposes even more severe restrictions on personal and economic freedom. The Heritage Foundation's 2024 Index of Economic Freedom, for instance, ranks North Korea last in the world with a score of just 3.3 out of 100.[^B] Given the total state control over movement, information, expression, and all economic activity, an estimated HFI score of **2.0 out of 10** is a conservative but realistic assessment.
-*   **Total Burden:** 26,500,000 people * ((10 - 2.0) / 10) = **21,200,000 FYLs**
+**Endometriosis.** 2.25 million DALYs in 2019. [^11] Funding: 28 million dollars of research funding worldwide in 2023, 90% of it from the NIH. [^12]
 
-**"Solution" Funding Calculation:**
+**Malaria.** 55.2 million DALYs in 2021. [^14] Funding: about 4.0 billion dollars went to malaria control and elimination in 2023, against a target of 8.3 billion, and about 0.7 billion to research. [^15] Whether nets and treatment count as ending the problem or managing it is a judgement call, so the table gives both.
 
-*   **Defining the "Solution":** A "solution" for the North Korean people is complex, but funding for it targets three main areas: breaking the state's information monopoly (e.g., radio broadcasts, smuggling USB drives), supporting defectors who escape (a permanent solution for those individuals), and international legal and diplomatic advocacy to hold the regime accountable.
-*   **Funding Estimate:** This work is funded by a small, fragile coalition of NGOs, private foundations, and inconsistent government grants, primarily from South Korea and the United States. Precise global figures are not compiled, but the scale is known to be small. For example, recent freezes in U.S. funding were reported to have sparked a major crisis for the key NGOs in the field, highlighting the precarious nature of their budgets.[^C] A generous, upper-bound estimate for the total global "solution-oriented" funding is approximately **$20 million annually**.
-
-This results in a funding allocation of just **$0.94 per FYL**, the lowest of any problem we analyzed.
-
-### **Case Study: Modern Slavery**
-
-This is a global crisis that represents an almost complete deprivation of individual liberty. The term "modern slavery" encompasses forced labor, debt bondage, forced marriage, and human trafficking.
-
-**Burden Calculation (FYLs):**
-
-*   **Population:** The 2023 Global Slavery Index, a comprehensive report by the human rights group Walk Free, estimates that on any given day in 2021, **50 million** people were living in situations of modern slavery.[^D]
-*   **Freedom Score Estimate:** A person living in modern slavery is subject to the near-total control of another. Their fundamental freedoms are systematically denied.
-    *   **Movement:** Severely restricted or eliminated entirely.
-    *   **Economic Freedom:** Non-existent. They cannot legally work, own property, or control their own earnings.
-    *   **Personal Freedom & Rule of Law:** They are denied legal protection and personal agency.
-    *   Given this catastrophic loss of liberty, an estimated HFI score of **1.0 out of 10** is a justifiable, if not generous, assessment of their condition.
-*   **Total Burden:** 50,000,000 people * ((10 - 1.0) / 10) = **45,000,000 FYLs**
-
-**"Solution" Funding Calculation:**
-
-*   **Defining the "Solution":** Funding for solutions is aimed at permanently ending an individual's state of enslavement and preventing future cases. This includes financing for rescue operations, providing legal services to prosecute traffickers, long-term support for survivors, and upstream prevention programs.
-*   **Funding Estimate:** There is no single global budget, but we can estimate the scale by looking at major contributors. The United States, through its Program to End Modern Slavery (PEMS), has allocated significant funds, such as $25 million in FY 2017.[^E] The UN's Voluntary Trust Fund on Contemporary Forms of Slavery has disbursed roughly $6 million over the last decade.[^F] Adding the contributions of other governments (like the UK, Australia) and major philanthropic bodies, a generous global estimate for annual "solution-oriented" funding is likely in the low hundreds of millions. We will use **$150 million annually** as a comprehensive, upper-bound estimate.
-
-This results in a funding allocation of just **$3.33 per FYL**.
-
-### **Case Study: Major Depressive Disorder**
-
-Major Depressive Disorder is one of the leading causes of disability worldwide, yet it is often perceived as a chronically underfunded and stigmatized health issue. Analyzing its funding-to-burden ratio provides a crucial health-based benchmark for our comparison.
-
-**Burden Calculation (DALYs):**
-
-*   **The Metric:** The Global Burden of Disease (GBD) study provides the most comprehensive data on the global impact of depression. Their DALY calculation includes not only years lived with the disability of an active depressive episode but also the years of life lost to suicide linked to the disorder.
-*   **The Number:** The most recent GBD 2021 data, published in *The Lancet*, found that depressive disorders (including Major Depressive Disorder and Dysthymia) were responsible for a staggering **56.3 million DALYs** globally.[^G]
-
-**"Solution" Funding Calculation:**
-
-*   **Defining the "Solution":** This includes foundational neuroscience and clinical research aimed at developing novel, more effective treatments (pharmacological and therapeutic), identifying biomarkers for early diagnosis, and creating interventions that can lead to lasting remission or prevention, rather than just ongoing symptom management.
-*   **Funding Estimate:**
-    *   **Government Research (~$500 Million+):** The U.S. National Institutes of Health (NIH) is the single largest funder of mental health research globally. Within the NIH, the National Institute of Mental Health (NIMH) is the lead agency. According to NIH's own categorical spending reports, the estimated funding for research specifically on depression was **$463 million** in fiscal year 2023.[^H] When accounting for similar public research bodies in the EU, UK, and elsewhere, a conservative global estimate for government-led "solution" R&D is at least **$500 million**.
-    *   **Pharmaceutical & Private R&D (~$500 Million+):** While exact figures are proprietary, we can make a logical estimate. R&D in psychiatry has been notoriously challenging, leading some pharmaceutical giants to pull back. However, with the advent of new psychedelic-based therapies and other novel approaches, investment is flowing back into the sector. Given the massive market for antidepressants, it is very conservative to assume that at least **$500 million** is dedicated globally to developing next-generation drugs and therapies.
-    *   **Total:** Combining these conservative estimates, the total global "solution-oriented" funding for depression is approximately **$1 Billion annually**.
-
-This results in a funding allocation of **$17.76 per DALY**.
-
-### **Case Study: The Rohingya in Cox's Bazar**
-
-The situation of the Rohingya in Bangladesh is a powerful case study in concentrated freedom deprivation. Cox's Bazar is the world's largest refugee camp, hosting nearly one million stateless Rohingya people who fled a brutal campaign of ethnic cleansing in Myanmar. They are confined to the camps, cannot legally work, and have no formal access to justice.
-
-**Burden Calculation (FYLs):**
-
-*   **Population:** Approximately **1 million** Rohingya live in the camps.[^I]
-*   **Freedom Score Estimate:** To estimate the freedom score, we cannot use the HFI for Myanmar (their origin) or Bangladesh (their location) directly. Instead, we must adjust Bangladesh's baseline HFI score (5.52) to reflect the specific, severe restrictions of camp life. The following back-of-the-envelope calculation, based on the HFI's core components, justifies the catastrophic loss of freedom.
-
-| HFI Category | Baseline (Bangladesh) | Estimate (Rohingya Refugee) | Justification for Estimate |
-| :--- | :--- | :--- | :--- |
-| **Personal Freedom** | **5.29** | **~2.5** | |
-| Rule of Law | ~4.5 | **1.0** | As stateless persons, they have no formal access to the national justice system and are subject to camp-specific, often arbitrary, governance. |
-| Security and Safety | ~7.0 | **2.0** | Camps are known to be dangerous, with high rates of crime, violence, and vulnerability to exploitation. Security is not guaranteed. |
-| Movement | ~6.0 | **0.0** | This is the most severe restriction. They are not permitted to leave the camps. Freedom of movement is effectively zero. |
-| **Economic Freedom** | **5.85** | **~0.5** | |
-| Legal System & Property Rights | ~4.8 | **0.5** | They cannot legally own property or land. Contracts are unenforceable in the formal legal system. |
-| Freedom to Trade | ~7.2 | **0.0** | They cannot legally engage in international or even national trade. |
-| Regulation (of business/labor) | ~6.1 | **1.0** | They are barred from legally starting a business, seeking formal employment, or accessing credit. |
-
-This detailed breakdown puts their HFI score at **1.5 out of 10**—a score less than half that of a citizen living in Syria, the lowest-ranked country in the world.
-
-**Total Burden:** 1,000,000 people * ((10 - 1.5) / 10) = **850,000 FYLs**
+**Type 2 diabetes.** 66.3 million DALYs in 2019. [^13] Funding: I could not find a worldwide figure. The NIH spends roughly 1.2 billion dollars a year on all diabetes research, which I have not checked against its table, and the three largest diabetes drug companies spend about 21 billion a year on research across all diseases. Three billion is a guess.
 
 ***
 
-**"Solution" Funding Calculation:**
-
-*   **Defining the "Solution":** It is critical to distinguish "solution" funding from the hundreds of millions in humanitarian aid (e.g., the $545.4 million in the 2024 Joint Response Plan[^I]) which manages the status quo. "Solution" funding targets a permanent resolution through legal action, diplomacy, and resettlement.
-*   **Funding Estimate (~$30 Million):**
-    *   **Legal Action (~$5 Million/year):** This is primarily for The Gambia's case against Myanmar at the International Court of Justice (ICJ), which seeks to establish legal accountability for genocide and create conditions for a safe return. The case is funded by the Organisation of Islamic Cooperation (OIC), and while the precise annual budget isn't public, a conservative estimate of **$5 million per year** for ongoing costs is reasonable for a case of this magnitude.[^J]
-    *   **Diplomacy & Advocacy (~$5 Million/year):** This includes the work of UN Special Envoys and the targeted advocacy of NGOs like Human Rights Watch and Fortify Rights to keep political pressure on for a resolution. A figure of **$5 million annually** is a plausible, if rough, estimate for this non-humanitarian work.
-    *   **Resettlement (~$20 Million/year):** In 2023, the United States began a significant resettlement program for Rohingya refugees from Bangladesh.[^K] The cost of resettling a refugee in the U.S. is estimated to be at least $20,000 per person.[^L] Resettling over 1,000 refugees represents a direct "solution" expenditure of approximately **$20 million**.
-
-This results in a funding allocation of **$35.29 per FYL**.
-
-### **Case Study: Type 2 Diabetes**
-
-Diabetes provides our primary health-based comparison. It is a well-known global health challenge with a massive, highly-funded research ecosystem aimed at developing better treatments and, ultimately, a cure.
-
-*   **Burden Calculation (DALYs):**
-    *   **The Complexity of DALYs:** Calculating the true burden of diabetes is more complex than it first appears. One might find a disability weight for uncomplicated diabetes (around 0.06, or a 6% loss of perfect health). However, this would be a dramatic underestimate. The total burden of a disease includes not only the base condition but also the full impact of its severe complications—blindness, amputation, kidney failure, heart disease—and the years of life lost to premature death.
-    *   **A Comprehensive Metric:** The Global Burden of Disease (GBD) study provides a far more accurate picture. Their analysis captures the entire spectrum of suffering caused by the disease. According to their 2019 data, published in *The Lancet*, Type 2 Diabetes was responsible for **66.3 million DALYs** globally.[^M]
-
-*   **"Solution" Funding Calculation:**
-    *   **Defining the "Solution":** This funding is focused on Research & Development (R&D) for a cure, prevention, or reversal of the disease. It is distinct from the much larger global market for *managing* the disease (e.g., insulin, glucose monitors, ongoing care).
-    *   **Funding Estimate (~$3 Billion):**
-        *   **Government Research (~$1.2 Billion+):** The largest single funder is the U.S. National Institutes of Health (NIH). In fiscal year 2023, the NIH's estimated budget specifically for diabetes research was **$1.15 billion**.[^N] When including public research bodies in the EU, UK, and elsewhere, the total government investment is even higher.
-        *   **Pharmaceutical Industry R&D (~$1.5 Billion+):** This is a massive driver of research. While exact R&D budgets for specific diseases are proprietary, the top diabetes drug companies—Novo Nordisk, Eli Lilly, and Sanofi—collectively spend over $20 billion on R&D annually across all diseases. Given that next-generation diabetes treatments (like GLP-1 agonists that can lead to remission) are a cornerstone of their business, it is a very conservative estimate that at least **$1.5 billion** of this is dedicated to developing novel diabetes therapies.
-        *   **Non-Profit & Charitable Research (~$300 Million+):** Major non-profits like JDRF (which also funds Type 2 research) and the American Diabetes Association (ADA) invest hundreds of millions of dollars globally in research grants each year.
-        *   **Total:** Adding these conservative estimates together ($1.2B + $1.5B + $0.3B) brings the total global "solution-oriented" funding for diabetes comfortably into the **$3 billion** range annually.
-
-This results in a funding allocation of **$45.24 per DALY**.
-
-### **Case Study: Endometriosis**
-
-Endometriosis is a debilitating chronic disease affecting an estimated 1 in 10 women of reproductive age worldwide. It occurs when tissue similar to the lining of the uterus grows elsewhere in the body, causing severe pain, infertility, and organ damage. It serves as a powerful example of a health issue that is widely considered to be historically overlooked and underfunded.
-
-**Burden Calculation (DALYs):**
-
-*   **The Metric:** The Global Burden of Disease (GBD) study quantifies the global impact of endometriosis, accounting for years lived with the disability caused by chronic pain, fatigue, and other severe symptoms.
-*   **The Number:** According to the GBD 2019 data, endometriosis was responsible for a global burden of **2.25 million DALYs**.[^O]
-
-**"Solution" Funding Calculation:**
-
-*   **Defining the "Solution":** This includes R&D for non-invasive diagnostics (to reduce the current 8-10 year average diagnostic delay), novel treatments that address the underlying cause of the disease (rather than just suppressing symptoms), and a potential cure.
-*   **Funding Estimate:**
-    *   **Government Research:** A 2023 paper in *Nature Communications* highlights the stark funding disparity. It reports that the U.S. National Institutes of Health (NIH), the world's largest single funder of biomedical research, allocated just **$16 million** to endometriosis research in 2022.[^P]
-    *   **Global Estimate:** To estimate the total global research funding, we can use the NIH figure as a baseline. A conservative and commonly used method is to roughly double the NIH budget to account for all other public and private research investment worldwide (from the EU, UK, pharmaceutical companies, and private foundations). This gives us a global "solution-oriented" funding estimate of approximately **$32 million annually**. The *Nature* paper notes this is disproportionately low compared to diseases with a similar economic impact, like Crohn's disease, which receives nearly six times the NIH funding.
-
-This results in a funding allocation of just **$14.22 per DALY**.
-
-
-***
-
-**References**
-
-[^1]: Vásquez, I., Mitchell, M. D., Murphy, R., & Sutter Schneider, G. (2024). *The Human Freedom Index 2024*. Cato Institute and Fraser Institute.
-[^A]: Central Intelligence Agency. (2024). *The World Factbook: Korea, North*. Retrieved from [https://www.cia.gov/the-world-factbook/countries/korea-north/](https://www.cia.gov/the-world-factbook/countries/korea-north/)
-[^B]: The Heritage Foundation. (2024). *2024 Index of Economic Freedom: North Korea*. Retrieved from [https://www.heritage.org/index/country/northkorea](https://www.heritage.org/index/country/northkorea)
-[^C]: Financial Times. (2024, January 26). "US funding freeze sparks crisis for North Korean rights groups."
-[^D]: Walk Free. (2023). *The Global Slavery Index 2023*. Retrieved from [https://www.walkfree.org/global-slavery-index/](https://www.walkfree.org/global-slavery-index/)
-[^E]: U.S. Department of State. *Program to End Modern Slavery (PEMS)*. This figure is cited in multiple congressional reports and press releases from the period.
-[^F]: United Nations Human Rights Office of the High Commissioner. *United Nations Voluntary Trust Fund on Contemporary Forms of Slavery*. Retrieved from [https://www.ohchr.org/en/slavery-fund](https://www.ohchr.org/en/slavery-fund)
-[^G]: The Lancet. (2024). "Global, regional, and national burden of depressive disorders, 1990-2021." *The Lancet*, 403(10438), P1781-1793.
-[^H]: National Institutes of Health (NIH). (2024). *Estimates of Funding for Various Research, Condition, and Disease Categories (RCDC): Depression*. Retrieved from [https://report.nih.gov/funding/categorical-spending#/](https://report.nih.gov/funding/categorical-spending#/)
-[^I]: United Nations High Commissioner for Refugees (UNHCR). (2024). *2024 Joint Response Plan for the Rohingya Humanitarian Crisis*. UNHCR and IOM.
-[^J]: Reuters. (2020, October 26). "Gambian minister says not enough funds for Rohingya case at top U.N. court."
-[^K]: U.S. Department of State. (2023, September 22). Press Statement, "Announcing Additional Humanitarian Assistance for the Rohingya Crisis."
-[^L]: Center for Immigration Studies. (2020). *The Cost of Resettling Refugees*. This source estimates the one-time cost per refugee at $21,946.
-[^M]: The Lancet. (2022). "Global, regional, and national burden of type 2 diabetes from 1990 to 2019." *The Lancet*, 400(10369), P2233-2249.
-[^N]: National Institute of Diabetes and Digestive and Kidney Diseases (NIDDK), "Estimates of Funding for Various Research, Condition, and Disease Categories (RCDC)," NIH.gov. Retrieved from [https://report.nih.gov/funding/categorical-spending#/](https://report.nih.gov/funding/categorical-spending#/) (Fiscal Year 2023 data for "Diabetes").
-[^O]: Jiang, Y., et al. (2022). "Global Burden of Endometriosis in 204 Countries and Territories from 1990 to 2019." *International Journal of Medical Reviews*. This paper uses the GBD 2019 dataset.
-[^P]: Gelfand, L.C., et al. (2023). "Time for global health policy and research leaders to prioritize endometriosis." *Nature Communications*, 14(7223).
+[^1]: Vásquez, I., Mitchell, M. D., Murphy, R., & Sutter Schneider, G. (2024). *The Human Freedom Index 2024*. Cato Institute and Fraser Institute. The scores are for 2022.
+[^2]: [North Korean human rights groups affected by Trump's aid freeze](https://www.koreatimes.co.kr/foreignaffairs/northkorea/20250319/north-korean-human-rights-groups-affected-by-trumps-aid-freeze), Korea Times, 19 March 2025.
+[^3]: UNHCR, [Bangladesh operational data portal](https://data.unhcr.org/en/country/bgd).
+[^4]: UNHCR, *Bangladesh Annual Results Report 2024*. Refugees International, [A Closing Window](https://www.refugeesinternational.org/reports-briefs/a-closing-window-how-aid-cuts-are-undermining-rohingya-possibilities/).
+[^5]: [Reported by BSS in the Daily Star](https://www.thedailystar.net/node/2006785), 6 December 2020.
+[^6]: UN OCHA Financial Tracking Service, Rohingya Humanitarian Crisis Joint Response Plan 2024.
+[^7]: Chen et al. (2025). *Depression and Anxiety*, 2025:5553491, from the Global Burden of Disease 2021 data.
+[^8]: Woelbert, E., et al. (2020). *The Inequities of Mental Health Research Funding*. International Alliance of Mental Health Research Funders.
+[^9]: Walk Free (2023), [Global Slavery Index](https://www.walkfree.org/global-slavery-index/). ILO, Walk Free & IOM (2022), *Global Estimates of Modern Slavery*.
+[^10]: United Nations University (2021). *Developing Freedom: The Sustainable Development Case for Ending Modern Slavery, Forced Labour and Human Trafficking*.
+[^11]: Feng, J., Zhang, S., Chen, J., Zhu, J., & Yang, J. (2022). *Clinical and Experimental Obstetrics & Gynecology, 49*(10), 235. The 2021 data give 2.05 million.
+[^12]: Impact Global Health, [A New Era for SRH](https://www.impactglobalhealth.org/insights/report-library/a-new-era-srh).
+[^13]: Liu, J., Bai, R., Chai, Z., Cooper, M. E., Zimmet, P. Z., & Zhang, L. (2022). *Diabetologia, 65*(8), 1339-1352.
+[^14]: [Global burden of malaria before and after the COVID-19 pandemic based on the global burden of disease study 2021](https://www.nature.com/articles/s41598-025-93487-3). *Scientific Reports* (2025).
+[^15]: World Health Organization, *World Malaria Report 2024* and *World Malaria Report 2025*. The research figure for 2023 is the 2024 figure of 736 million less the reported 25 million increase.
