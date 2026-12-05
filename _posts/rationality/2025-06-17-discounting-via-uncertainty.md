@@ -1,123 +1,140 @@
 ---
 layout: post
-title: Why are future rewards worth less than present rewards?
-subtitle: A Bayesian Derivation of Discounting
+title: "Why discount the future?"
+subtitle: A Bayesian argument for discounting via uncertainty
 categories:
     - research
-description: "A Bayesian Derivation of Discounting. In reinforcement learning, the discount factor, γ, is one of the first things we learn."
+description: "One way to derive the discount factor: a future reward is worth less because the agent may be wrong about the world between here and there. The discount can be read off the agent's posterior."
 takeaways:
-  - "The discount factor can be derived as the agent's posterior belief that the reward opportunity survives the action, rather than set as a hyperparameter."
-  - "A rational Bayesian agent should therefore have a state-and-action-dependent gamma, more patient where it understands the world and less patient under high epistemic uncertainty."
+  - "A discount can be derived as the posterior probability that the agent's plan to reach a reward actually works."
+  - "If each step of a plan is right with probability q, the discount factor is q: the less the agent knows, the more it discounts, and exploring raises it."
+  - "If the agent doesn't know how reliable its model is, the discount becomes hyperbolic, and the agent grows more patient with every step that goes as predicted."
 tags:
   - research
   - formalised
+  - open-question
   - uncertainty
   - reinforcement-learning
   - probability
 ---
 
-In reinforcement learning, the discount factor, γ, is one of the first things we learn. It's the knob we turn to tell our agent how much it should care about future rewards. We're often given two primary justifications for its existence:
+The discount factor $\gamma$ is one of the first things you meet in reinforcement learning. A reward $t$ steps away is multiplied by $\gamma^t$, so the future counts for less.
 
-1.  **Mathematical Convenience:** For continuing tasks, an infinite sum of rewards can diverge. Multiplying future rewards by γt ensures the sum converges. A neat mathematical trick.
-2.  **Survival Probability:** The agent might "die" at any step. γ is the probability it survives to the next step. A simple, intuitive model of risk.
+Two reasons are usually given. It keeps infinite sums finite. And the agent might die, with $\gamma$ the chance it survives each step.
 
-While useful, these explanations can feel incomplete. They frame γ as an external constraint we impose on the agent. But what if discounting isn't just a trick or a simple model? What if it's a fundamental consequence of making decisions under uncertainty?
+Here is another way of deriving it. I don't claim it is *the* way. The agent doesn't have to die for a future reward to be lost. It only has to be wrong about the world. The corridor it was counting on turns out to be a wall, and the **reward opportunity** is gone.
 
-In this post, we'll argue that the discount factor can be derived directly from a Bayesian perspective. It is not a hyperparameter we set, but an **emergent property of an agent that rationally accounts for its own uncertainty about the world.**
+<div markdown="1" class="code">
+**The running example.** An agent is in a maze it has only partly explored. It knows of two rewards.
 
-### The Bayesian Worldview: Embracing Uncertainty
+- A small one, worth 10, two corridors away. It has walked that route before.
+- A large one, worth 36, twenty corridors away, along a route it believes is there.
 
-A standard RL agent often assumes it knows the true model of the world (the MDP). A Bayesian agent is more humble. It knows it *doesn't* know the true MDP. Instead, it maintains a posterior probability distribution, $p(M_i \mid \mathcal{D})$, over a whole space of possible MDPs, $\{M_1, M_2, ...\}$, given the data, $\mathcal{D}$, it has seen so far.
+Which should it go for?
+</div>
 
-This posterior captures two types of uncertainty:
-*   **Aleatoric Uncertainty:** The inherent randomness within a given MDP (e.g., a coin flip).
-*   **Epistemic Uncertainty:** The agent's own uncertainty about which MDP is the true one (e.g., "Is the coin fair or biased?").
+![A partly explored maze. The agent is at the bottom left. A reward of 10 is two corridors away along a walked route. A reward of 36 is twenty corridors away; the last five corridors of that route are unexplored.]({{ site.baseurl }}/assets/discounting-via-uncertainty/maze.svg)
 
-Practical algorithms like Thompson Sampling leverage this posterior to explore the world efficiently, but our focus here is on what this uncertainty implies for the value function itself.[^1]
+*The maze after the agent has walked the first 15 corridors of the long route. The grey part is what it believes is there.*
 
-### A Better Frame: The "Reward Opportunity"
+## The discount is the chance the plan works
 
-The "survival of the agent" story is a good start, but it's brittle. A more general and powerful concept is the **"survival of the reward opportunity."**
+A Bayesian agent doesn't know which maze it is in. It keeps a posterior $p(M \mid \mathcal{D})$ over the mazes consistent with the data $\mathcal{D}$ it has seen.
 
-Think about it. An agent doesn't need to "die" for a future reward to become inaccessible. A path could be blocked, a resource could be depleted by a competitor, or a strategic advantage could be lost. The world is still there, the agent is still active, but the path to the reward you were counting on has vanished.
+It makes a plan to reach a reward $R$. In some of those mazes the plan works. In others it hits a wall. So the reward is worth
 
-Let's formalize this. For any state-action pair $(s,a)$, we can partition the agent's entire set of possible worlds into two groups:
+$$
+D \cdot R, \qquad D = \sum_{M} p(M \mid \mathcal{D})\;\mathbb{1}[\text{the plan works in } M]
+$$
 
-1.  **$\mathcal{M}_{good}(s,a)$**: The set of "good" MDPs. In these worlds, taking action $a$ in state $s$ keeps the path to our desired future reward open.
-2.  **$\mathcal{M}_{bad}(s,a)$**: The set of "bad" MDPs. In these worlds, taking action $a$ in state $s$ leads to a "dead end"—a transition to a state from which the future reward is permanently inaccessible.
+$D$ is the discount. It is the posterior probability that the plan works.
 
-The agent doesn't know which kind of world it's in. It only has its beliefs.
+This can be read straight off the posterior. Thompson sampling already draws mazes from it. Draw many, and $D$ is the fraction in which the plan reaches the reward.
 
-### The Derivation: Gamma as Posterior Belief
+## Why it grows with distance
 
-A rational Bayesian agent must calculate its Q-value by averaging over all possibilities, weighted by its posterior belief. The value of an action is the expectation of its value across all possible worlds:
+A plan of $t$ steps relies on $t$ predictions, one per step. Write $\gamma(s, a)$ for the posterior probability that taking action $a$ in state $s$ leads where the plan expects, given that the plan has worked so far. Then
 
-$$ Q^{\text{Bayes}}(s, a) = \mathbb{E}_{M_i \sim p(M_i\mid\mathcal{D})} [ \text{Value if } M_i \text{ is true} ] $$
+$$
+D = \gamma(s_0, a_0)\;\gamma(s_1, a_1)\cdots\gamma(s_{t-1}, a_{t-1})
+$$
 
-We can split this expectation over our two sets of models:
+Each $\gamma(s,a)$ is at most 1, so a longer plan is worth less. There are more places to be wrong.
 
-$$ Q^{\text{Bayes}}(s, a) = \sum_{M_i \in \mathcal{M}_{good}} p(M_i\mid\mathcal{D}) \cdot (\text{Value}_i) + \sum_{M_i \in \mathcal{M}_{bad}} p(M_i\mid\mathcal{D}) \cdot (\text{Value}_i) $$
+The simplest case: every corridor the agent has walked is known, with $\gamma = 1$, and every corridor it hasn't is open with probability $q$. A plan that crosses $t$ unexplored corridors has
 
-For the sake of a clear derivation, we'll make a simplifying assumption: in "bad" worlds, the future reward opportunity is gone, so its value is exactly zero. Let's call the value of the future reward stream in the "good" worlds $V_{future}$.
+$$
+D(t) = q^t
+$$
 
-The equation simplifies beautifully:
+This is ordinary exponential discounting, with $\gamma = q$. The discount factor is how far the agent can trust its map for one step.
 
-$$ Q^{\text{Bayes}}(s, a) = \left( \sum_{M_i \in \mathcal{M}_{good}} p(M_i\mid\mathcal{D}) \right) \cdot V_{future} + \left( \sum_{M_i \in \mathcal{M}_{bad}} p(M_i\mid\mathcal{D}) \right) \cdot 0 $$
+<div markdown="1" class="code">
+**The maze.** Take $q = 0.9$. The near reward is along a known route, so it is worth the full 10. The far reward depends on how much of its route is unexplored.
 
-$$ Q^{\text{Bayes}}(s, a) = \left( \sum_{M_i \in \mathcal{M}_{good}(s,a)} p(M_i \mid \mathcal{D}) \right) \cdot V_{future} $$
+| The agent has explored | Unexplored corridors | Chance the plan works | The far reward is worth |
+| :--- | ---: | ---: | ---: |
+| None of the route | 20 | 0.12 | 4.4 |
+| The first 15 corridors | 5 | 0.59 | **21** |
+| All of it | 0 | 1 | **36** |
 
-Look closely at the term in the parenthesis. It is the agent's total belief—its summed posterior probability—that it is currently in a "good" world where the reward opportunity will continue.
+New to the maze, the agent should take the near reward. Once it knows most of the route, it should go for the far one.
+</div>
 
-This is our emergent discount factor. We can define a state-and-action-dependent discount factor, $\gamma(s,a)$, as precisely this belief:
+So when the agent knows little, it discounts heavily. As it explores, the discount relaxes. And where it knows the maze completely there is no discount at all, which is as it should be. If you are certain about the future, why would you discount it?
 
-$$ \gamma(s,a) \equiv \sum_{M_i \in \mathcal{M}_{good}(s,a)} p(M_i \mid \mathcal{D}) $$
+There is a result that points the same way. When a model has been learned from limited data, planning with a *shorter* horizon than the true one gives better behaviour, and the best horizon grows as the data does. [^1]
 
-The Bellman equation for our rational Bayesian agent becomes:
+## Not knowing how good the map is
 
-$$ Q^{\text{Bayes}}(s, a) = \text{ImmediateReward}(s,a) + \gamma(s,a) \cdot V_{future} $$
+So far the agent knew $q$. Suppose it doesn't. It has a prior over $q$ and averages:
 
-The discount factor is no longer an external parameter. It is the agent's own rational, data-driven assessment of the risk that its plan will be invalidated.
+$$
+D(t) = \mathbb{E}\left[q^t\right]
+$$
 
-### An Example: The Two Caves
+With a uniform prior on $q$ this is
 
-Let's make this concrete. An agent stands at the entrance of a cave system. It knows from a tattered map that there are two possible layouts:
+$$
+D(t) = \frac{1}{1 + t}
+$$
 
-*   **Cave A (Model $M_A$):** A short path leads to a treasure of +100.
-*   **Cave B (Model $M_B$):** The path leads to a dead-end pitfall (future value 0).
+That is hyperbolic discounting. A prior that leans towards a good map gives $1/(1 + t/a)$ with a larger $a$. The same result is known for an unknown hazard rate, where it is offered as an explanation of why people and animals discount hyperbolically. [^2]
 
-The agent sees some claw marks on the entrance wall. Based on this data $\mathcal{D}$, it updates its posterior belief:
+Something else happens here. Each corridor that turns out to be open is evidence that the map is good. Starting from the uniform prior, after $n$ open corridors the chance that the next one is open is
 
-*   $p(M_A \mid \mathcal{D}) = 0.6$ (60% chance it's the treasure cave)
-*   $p(M_B \mid \mathcal{D}) = 0.4$ (40% chance it's the pitfall cave)
+$$
+\frac{n+1}{n+2}
+$$
 
-The agent considers the action "Walk forward."
-*   The set of "good" models for this action is $\mathcal{M}_{good} = \{M_A\}$.
-*   The set of "bad" models is $\mathcal{M}_{bad} = \{M_B\}$.
+That is 0.5 at the start, 0.86 after five and 0.95 after twenty. The agent gets more patient as its plan keeps working. One wall, and it gets less patient again.
 
-The effective discount factor for this specific action is the agent's belief that it's in the good cave:
+## Other shapes
 
-$$ \gamma(\text{entrance}, \text{walk}) = p(M_A \mid \mathcal{D}) = 0.6 $$
+| What the agent believes | $D(t)$ | Known as |
+| :--- | :--- | :--- |
+| Each unexplored step works with a known probability $q$ | $q^t$ | Exponential |
+| The same, with $q$ unknown, uniform prior | $1/(1+t)$ | Hyperbolic |
+| The same, with $q$ unknown, a Beta prior | falls like a power of $t$ | Power law |
+| Small errors grow with every step (chaos) | 1 up to a horizon, then 0 | Finite horizon |
 
-The rational value of walking forward is not the full +100. It is the value of the future reward, discounted by the agent's profound uncertainty about the world's structure:
+The last row is the weather. A small error in what you know now grows until the forecast is useless, at about two weeks. Knowing the present more precisely pushes the horizon out only slowly.
 
-$$ Q(\text{entrance}, \text{walk}) = 0.6 \times (+100) = 60 $$
+## What I take from it
 
-If the agent takes a step and sees a gold coin, its posterior for $M_A$ might jump to 0.95. Its γ for the *next* step would then become 0.95. The agent becomes more "patient" as its epistemic uncertainty reduces.
+If we are being Bayesian, I think the discount should come from the model's uncertainty. In times of high uncertainty about the world, the agent should discount the future heavily. In times of low uncertainty, it can look further ahead.
 
-### A More Rational Gamma
+A single fixed $\gamma$ says the agent trusts its map equally everywhere, and always will.
 
-This derivation reframes discounting from a simple heuristic to a cornerstone of rational agency.
+## Questions
 
-1.  **Source:** Discounting arises from the agent's **epistemic uncertainty** ($p(M\mid\mathcal{D})$) about the world's true model.
-2.  **Mechanism:** This uncertainty is resolved over underlying environments that contain **aleatoric uncertainty**, where reward opportunities can live or die.
-3.  **Dynamic Nature:** This stands in contrast to the single, fixed discount factor used in most RL algorithms. A constant γ implies the agent believes the risk of losing a reward opportunity is the same everywhere, for every action. The Bayesian perspective reveals that a truly rational agent should have a dynamic and nuanced sense of risk, becoming more "patient" (higher γ) in situations it understands well, and more "impatient" (lower γ) when facing high uncertainty.
-4.  **Result:** The discount factor $\gamma(s,a)$ is an **emergent property of Bayesian inference**. It is the agent's rational, data-driven assessment of risk for every single decision it makes.
-
-So the next time you set a `gamma` in your code, remember what it truly represents: a belief about the future. And perhaps the ultimate goal is not to tune γ, but to build agents that can learn their own γ from experience.
+- A discount that depends on where you are and what you know breaks the usual Bellman equation, which needs the same $\gamma$ at every step. What replaces it? Hyperbolic discounting is an average of exponentials, so one approach is to learn a value function for each of several $\gamma$ and combine them. [^3]
+- $\sum_t 1/(1+t)$ diverges. So the convenience reason for discounting comes back: when the agent doesn't know $q$, an endless stream of reward has infinite value.
+- Does this make an agent explore? The far reward becomes worth more once the route is known, so there is value in walking it.
+- If the reward is lost because the world changes, and not because the agent was wrong, is that the same arithmetic?
 
 ***
 
-#### References
-[^1]: For a thorough introduction to Thompson Sampling and its application in reinforcement learning, see "A Tutorial on Thompson Sampling" by Russo et al., 2018. It provides a great overview of how posterior sampling can be used to balance exploration and exploitation.
-[^2]: Dearden, R., Friedman, N., & Russell, S. (1998). "Bayesian Q-learning." Proceedings of the Fifteenth National Conference on Artificial Intelligence. This is a foundational paper on incorporating Bayesian methods directly into Q-learning.
-[^3]: Guez, A., Silver, D., & Dayan, P. (2012). "Efficient Bayes-Adaptive Reinforcement Learning using Sample-Based Search." Proceedings of the 26th Annual Conference on Neural Information Processing Systems. This paper explores practical methods for acting in a Bayes-optimal way.
+[^1]: Jiang, N., Kulesza, A., Singh, S., & Lewis, R. (2015). The Dependence of Effective Planning Horizon on Model Accuracy. *Proceedings of AAMAS 2015*, 1181-1189.
+[^2]: Sozou, P. D. (1998). On hyperbolic discounting and uncertain hazard rates. *Proceedings of the Royal Society B, 265*(1409), 2015-2020.
+[^3]: Fedus, W., et al. (2019). [Hyperbolic Discounting and Learning over Multiple Horizons](https://arxiv.org/abs/1902.06865).
