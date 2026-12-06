@@ -15,6 +15,7 @@ tags:
   - sketch
   - environment
   - physics
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/fusion-pollution/{{page.coverImage}})

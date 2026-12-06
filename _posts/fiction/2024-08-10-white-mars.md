@@ -13,6 +13,7 @@ tags:
   - sketch
   - society
   - biology
+license: CC0-1.0
 ---
 
 <!-- ![]({{site.baseurl}}/assets/mars.jpeg) -->

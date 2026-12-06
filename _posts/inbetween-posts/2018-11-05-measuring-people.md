@@ -17,6 +17,7 @@ tags:
   - measurement
   - society
   - technology
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/measuring-people/{{page.coverImage}})

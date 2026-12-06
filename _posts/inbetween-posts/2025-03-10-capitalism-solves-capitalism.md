@@ -17,6 +17,7 @@ tags:
   - power
   - economics
   - mechanism-design
+license: CC-BY-4.0
 ---
 
 Reading about money laundering often infuriates me. People steal, and then use the stolen money to pay expensive lawyers to defend them. Justice is supposed to be blind. In practice it can see your bank account.

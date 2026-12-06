@@ -1,4 +1,5 @@
 ---
+cite: true
 title: Freedom-Adjusted Life Years
 subtitle: You can be healthy in a cage
 layout: post
@@ -17,6 +18,7 @@ tags:
   - inequality
   - ethics
   - politics
+license: CC-BY-4.0
 ---
 
 ![]({{ site.baseurl }}/assets/freedom.png)

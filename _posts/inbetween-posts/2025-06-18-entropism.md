@@ -14,6 +14,7 @@ tags:
   - speculation
   - philosophy
   - physics
+license: CC-BY-4.0
 ---
 
 ![]({{site.baseurl}}/assets/candle.png)

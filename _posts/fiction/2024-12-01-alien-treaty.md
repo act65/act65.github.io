@@ -20,6 +20,7 @@ tags:
   - new-zealand
   - society
   - historical-fiction
+license: CC-BY-NC-4.0
 ---
 
 ## Foreword

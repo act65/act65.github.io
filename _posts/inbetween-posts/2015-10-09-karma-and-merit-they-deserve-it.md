@@ -19,6 +19,7 @@ tags:
   - society
 revisions:
   - "2024-10-05"
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/images/{{page.coverImage}})

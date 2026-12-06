@@ -543,3 +543,14 @@ pre.receipt {
   border-radius: 6px;
   overflow: visible;
 }
+
+// "Cite this post" block and licence line under a post
+.post-cite {
+  margin-top: 2em;
+  text-align: left;
+  font-size: 0.85em;
+  color: #666;
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-word; }
+}
+

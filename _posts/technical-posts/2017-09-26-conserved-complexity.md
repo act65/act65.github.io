@@ -19,6 +19,7 @@ tags:
   - information-theory
 revisions:
   - "2017-11-19"
+license: CC0-1.0
 ---
 
 What if there was a measure of complexity that was conserved over optimal solutions to the same problem? I am imagining that there is a fundamental complexity to a problem (such as sorting), and the set of optimal solutions lie in a set that conserves the underlying complexity.

@@ -18,6 +18,7 @@ tags:
 revisions:
   - "2024-01-17"
   - "2025-06-07"
+license: CC-BY-4.0
 ---
 
 ![]({{site.baseurl}}/assets/proving-anthopogenic-global-warming/{{page.coverImage}})

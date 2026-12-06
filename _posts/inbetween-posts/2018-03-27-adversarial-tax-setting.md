@@ -21,6 +21,7 @@ revisions:
   - "2020-09-14"
   - "2022-12-22"
   - "2024-11-20"
+license: CC-BY-4.0
 ---
 
 ## Introduction

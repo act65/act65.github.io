@@ -19,7 +19,29 @@ tags:
 revisions:
   - "2026-05-25"
   - "2026-08-15"
+license: CC-BY-4.0
 ---
+
+<!-- Moved to drafts 2026-12-05.
+
+Why: the post argues against its own subtitle. It was written (June 2025) to argue that robustness is a
+prerequisite for alignment; the 2026 revisions took that argument apart and left the teardown in the text,
+so most of it narrates its own mistakes. See also the Goal Hijacking draft (2025-06-16-reward-hijacking.md),
+which covers nearby ground.
+
+What is worth keeping if this is ever rewritten (about 1,500 words, no history):
+1. The nuke is not a bigger hammer. An outside attacker lowers the agent's reward; an agent seizing its own
+   reward channel raises it. They differ in sign, not size (outsider threat vs insider threat).
+2. So worst-case (maximin) defences don't transfer: they bound what happens when the corruption is against
+   the agent, and say nothing about when it is in the agent's favour.
+3. Reads vs writes: a policy that cannot see its reward channel can still write to it. The two-action
+   counterexample in the text is correct (return about gamma*M/(1-gamma) against R_max/(1-gamma)).
+4. The fix (make the objective, not the inputs, insensitive to tampering) is Everitt et al.'s, not this post's.
+
+Not done: the experiment the post describes (a gridworld with a writable reward register, checking that an
+input-masked agent tampers anyway). The thirty references look real but were not checked.
+-->
+
 
 How can we ever hope to build an Artificial General Intelligence (AGI) that won't outsmart humanity to our detriment, if we can't even build a narrow AI that a clever human can't trick?
 

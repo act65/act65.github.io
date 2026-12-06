@@ -17,6 +17,7 @@ tags:
   - economics
   - technology
   - society
+license: CC-BY-4.0
 ---
 
 ![Kutupalong refugee camp, Bangladesh]({{ site.baseurl }}/assets/offline-economy/kutupalong.jpg)

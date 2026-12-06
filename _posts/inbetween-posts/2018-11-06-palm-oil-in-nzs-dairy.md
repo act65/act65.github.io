@@ -17,6 +17,7 @@ tags:
   - environment
   - economics
   - new-zealand
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/palm-oil-in-nzs-dairy/{{page.coverImage}})

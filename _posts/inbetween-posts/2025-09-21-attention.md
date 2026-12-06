@@ -17,6 +17,7 @@ tags:
   - power
   - economics
   - society
+license: CC-BY-4.0
 ---
 
 <!--

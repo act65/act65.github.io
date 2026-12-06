@@ -1,5 +1,8 @@
 name: act65
 description: More questions than answers
+# Author name used in "Cite this post" blocks and scholarly metadata ("Last, First").
+# Only posts with `cite: true` use it. A post can override it with `author:`.
+citation_author: "Telfar, Alexander"
 avatar: "/assets/question-mark.png"    
 
 # Includes an icon in the footer for each username you enter

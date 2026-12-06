@@ -1,239 +1,265 @@
 ---
 layout: post
 title: In what sense is Bayesian updating optimal?
-subtitle: Minimizing Surprise Leads to Bayes' Rule
+subtitle: Minimising surprise leads to Bayes' rule
 permalink: /bayes-optimal/
 categories:
     - tutorial
-description: "Minimizing Surprise Leads to Bayes' Rule. You may have heard of Bayesian updating. We start with some prior beliefs, p(\\theta), we observe some data D..."
+description: "Bayes' rule is optimal in one precise sense: it is the smallest change to your beliefs, measured by KL divergence, that makes you certain of what you observed. The size of that change is how surprised you were."
 takeaways:
-  - "Bayes' rule is the smallest KL change to your joint beliefs over parameters and data that makes you certain of what you observed."
-  - "Constraining only the average log-likelihood yields a family of tempered updates, all equally coherent under sequential updating, so coherence alone does not pick out Bayes."
-  - "Deliberately deviating from Bayes is useful: guidance scale above 1 (classifier-free guidance) sharpens toward the condition; below 1 tempers untrusted or misspecified data."
+  - "Bayes' rule is the smallest KL change to your joint beliefs over parameters and data that makes you certain of what you observed, and the size of that change is the surprise of the data."
+  - "Asking only to agree with the data on average gives a family of updates, the likelihood raised to a power, all equally coherent under sequential updating. Coherence alone does not pick out Bayes."
+  - "A power above 1 sharpens towards the data, which is one way to read classifier-free guidance. A power below 1 tempers data you distrust, and for Gaussian noise it is exactly a noisier sensor."
 tags:
   - tutorial
   - formalised
+  - open-question
   - uncertainty
   - probability
   - information-theory
 revisions:
   - "2025-07-04"
   - "2025-07-24"
+license: CC-BY-4.0
 ---
 
-<!-- When updating your beliefs in light of new data, you should choose the new belief system that satisfies the data constraints while being as "close" as possible to your original beliefs. You should not add any extra information or assumptions beyond what the data forces you to conclude. -->
-
-You may have heard of Bayesian updating. We start with some prior beliefs, $p(\theta)$, we observe some data $D$, then we want to update our beliefs given this data;
+You may have heard of Bayesian updating. We start with some prior beliefs $p(\theta)$, we observe some data $D$, and we update:
 
 $$
-q(\theta) = \frac{p(D\mid\theta) p(\theta)}{p(D)}
+q(\theta) = \frac{p(D\mid\theta)\,p(\theta)}{p(D)}
 $$
 
-You may also have heard that Bayesian updating is "optimal." But what does that mean? If something is optimal, it must be minimizing or maximizing a specific metric. So, what is Bayes' rule actually optimizing?
+You may also have heard that this is "optimal". If something is optimal, it must be the best by some measure. So what is Bayes' rule the best at?
 
-It's not minimizing the error of a single prediction. Rather, Bayesian updating is optimal in the sense that it **minimizes the 'distance' from your prior beliefs while incorporating all the information from the data**. The smallest step your prior will allow, the largest step the data supports. 
+It is not about the error of any one prediction. The principle is this. When you update your beliefs in light of new data, choose the new beliefs that fit the data while staying as close as possible to the old ones. Don't add any information beyond what the data forces on you.
 
-<!-- It changes your beliefs by the minimal amount necessary to be consistent with new evidence. -->
+To make that precise we need a measure of "close", and a statement of what it means to "fit the data". The post takes them in turn.
 
-The 'distance' it minimizes is the **Kullback-Leibler (KL) Divergence**, which measures the information gained when updating from one distribution to another. This makes Bayesian updating the unique solution that adds no extraneous information beyond what the data provides. Let's dive in and prove this from the ground up using the calculus of variations.
+<div markdown="1" class="code">
+**The running example.** There are three coins in a bag. They come up heads with probability 0.25, 0.5 and 0.75. You pull one out without looking and flip it. It lands heads. Which coin do you think you have?
 
-### Background: The Tools We'll Need
+Before the flip you believe each coin is equally likely: $(0.33, 0.33, 0.33)$. Bayes' rule gives $(0.17, 0.33, 0.50)$ after it.
+</div>
 
-Before we get to the main proof, we need to understand two key concepts.
+## Background
 
-#### 1. Kullback-Leibler (KL) Divergence
+### KL divergence
 
-Imagine you have a set of beliefs, represented by a probability distribution $p(x)$. Then, you get some new information and update your beliefs to a new distribution, $q(x)$. The KL Divergence, $D_{KL}(q \parallel p)$, measures the "information gain" or "surprise" in moving from your prior beliefs ($p$) to your posterior beliefs ($q$).
-
-$$
-D_{KL}(q \parallel p) = \int q(x) \log\left(\frac{q(x)}{p(x)}\right) dx
-$$
-
-A key property is that $D_{KL}(q \parallel p) \ge 0$, and it is only zero if $q(x) = p(x)$ everywhere. Our goal will be to find a new belief distribution $q(x)$ that is as close as possible to our prior $p(x)$, meaning it minimizes this KL divergence. We want the least surprising update possible.
-
-<!-- *[Image Description: An abstract, artistic visualization of information theory. Two colorful, flowing probability distributions are shown, a blue one labeled 'Prior p(x)' and a green one labeled 'Posterior q(x)'. Glowing lines of light connect the two distributions, representing the 'distance' or KL divergence between them. The style is sleek and modern.]* -->
-
-Why does KL divergence measure "surprise"? Consider the term $\log\left(\frac{q(x)}{p(x)}\right)$. When $q(x) > p(x)$, we've increased our belief in outcome $x$—we've been "surprised" by evidence supporting it. The KL divergence is the expected value of this surprise under our new beliefs $q(x)$. It quantifies the total information (measured in nats or bits) we've gained from updating our beliefs.
-
-<!-- 
-**Why KL divergence?** We should explain why KL divergence is the "right" measure. We could mention:
-   - It's the unique measure satisfying certain axioms (like locality and chain rule)
-   - Connection to coding theory and compression
-   - It emerges from maximum entropy principles
- -->
-
-#### 2. Lagrangian Multipliers: Optimization Under Constraints
-
-Lagrangian multipliers are a powerful tool for solving optimization problems where you have constraints.
-
-Imagine you want to find the minimum value of a function $f(x)$, but you are constrained to points where another function $g(x)$ equals zero. The core idea is to introduce a new variable, the Lagrange multiplier $\lambda$, and create a new function, the Lagrangian $\mathcal{L}$:
+Say you believed $p(x)$ and now believe $q(x)$. The Kullback-Leibler divergence measures how far you moved:
 
 $$
-\mathcal{L}(x, \lambda) = f(x) + \lambda g(x)
+D_{KL}(q \parallel p) = \int q(x) \log\frac{q(x)}{p(x)}\,dx
 $$
 
-The brilliant insight is that the solution to the constrained problem can be found at a **saddle point** of the Lagrangian. We are looking for a point where the gradient is zero with respect to both $x$ and $\lambda$. This means we are simultaneously trying to minimize $\mathcal{L}$ with respect to $x$ and maximize it with respect to $\lambda$. The full optimization problem is:
+Look at the term $\log\frac{q(x)}{p(x)}$. Where $q(x) > p(x)$ you have raised your belief in $x$, and the term is positive. The KL divergence is the average of this, taken over your new beliefs. It is never negative, and it is zero only if $q = p$ everywhere. It is measured in nats, or in bits if the logarithm is base 2.
+
+### Why KL?
+
+There are many ways to measure the distance between two distributions. Everything below depends on choosing this one, so it is worth saying why.
+
+**It has a meaning.** Suppose you designed the shortest possible code for outcomes that follow $p$, and the outcomes really follow $q$. Your messages come out longer than they needed to be. $D_{KL}(q \parallel p)$ is exactly how many extra bits you pay per outcome. So it is the cost of holding the old beliefs in a world described by the new ones.
+
+**It doesn't depend on how you describe the outcomes.** Measure a length in metres or in feet and the KL divergence between two beliefs about it is the same. The obvious alternative, the squared difference between the two densities, changes when you change units.
+
+**Independent things add.** If your beliefs are about two unrelated questions, the KL divergence for the pair is the sum of the two. More generally it obeys a chain rule: the change in your beliefs about $(a, b)$ is the change about $a$, plus the average change about $b$ given $a$. The second derivation below rests on this.
+
+**The direction matters, and only one direction works.** KL is not symmetric. $D_{KL}(q \parallel p)$ averages over the new beliefs, and $D_{KL}(p \parallel q)$ averages over the old ones. Learning rules things out: after the flip, your new beliefs give zero probability to "tails", which the old ones thought possible. $D_{KL}(p \parallel q)$ is infinite whenever that happens. $D_{KL}(q \parallel p)$ stays finite. So the reverse direction can't be used to measure an update that learns anything for certain.
+
+**There is an argument that it is the only choice.** Shore and Johnson set out a few requirements that any method of updating should meet, such as giving the same answer however the problem is described, and treating independent systems independently, and argued that minimising this divergence is the only method that meets them all.[^shore] The argument has been criticised: a hidden assumption has been pointed out, and without it a wider class of measures qualifies. So I'd call it support and not a proof.
+
+So the answer to "optimal in what sense" will be "optimal for KL". With a different measure of distance you would get a different update rule.
+
+### Lagrange multipliers
+
+To find the minimum of a function $f(x)$ among only those $x$ that satisfy a constraint $g(x) = 0$, introduce a new variable $\lambda$ and form
 
 $$
-\min_{x} \max_{\lambda} \mathcal{L}(x, \lambda)
+\mathcal{L}(x, \lambda) = f(x) + \lambda\,g(x)
 $$
 
-By finding the point where $\nabla \mathcal{L} = 0$, we find the minimum of $f(x)$ that also satisfies the constraint $g(x)=0$. We will use a more advanced version of this, the calculus of variations, to find an entire *function* that optimizes our objective.
+The constrained minimum is at a point where the gradient of $\mathcal{L}$ is zero in both $x$ and $\lambda$. Setting the gradient in $\lambda$ to zero recovers the constraint, and setting the gradient in $x$ to zero balances $f$ against it. Below, the thing being chosen is a whole function $q(\theta)$, and the same recipe applies with derivatives taken with respect to $q$.
 
-<!-- *[Image Description: A 3D surface plot representing a Lagrangian function. The surface has a distinct saddle point. One axis is labeled 'Parameters x', another 'Lagrange Multiplier λ'. An arrow points to the saddle point, labeled 'Optimal Solution'. This visualizes the concept of finding a saddle point in a constrained optimization problem.]* -->
+## First attempt: agree with the data on average
 
-### The Proof: Minimizing Surprise Leads to Bayes' Rule
+**Objective.** Find the $q(\theta)$ that minimises $D_{KL}(q \parallel p)$.
 
-Our goal is to find the updated belief distribution $q(\theta)$ that minimizes the KL divergence from our prior $p(\theta)$, subject to what we learned from new data $D$.
+**Constraints.**
 
-**Objective:** Find $q(\theta)$ that minimizes $D_{KL}(q \parallel p) = \int q(\theta) \log\left(\frac{q(\theta)}{p(\theta)}\right) d\theta$.
-
-**Constraints:**
-1.  The new distribution $q(\theta)$ must be a valid probability distribution, meaning it must integrate to 1.
-
-    $$ \int q(\theta) d\theta = 1 $$
-    
-2.  The new distribution must be consistent with the observed data $D$. We enforce this by requiring that the average log-likelihood of the data under our new beliefs is equal to some constant value, $L_D$, that represents the information in our observation.
-
-    $$ \int q(\theta) \log(p(D\mid\theta)) d\theta = L_D $$
-
-Now, we build the Lagrangian functional using two multipliers, $\lambda_1$ and $\lambda_2$:
+1. $q$ is a probability distribution: $\int q(\theta)\,d\theta = 1$.
+2. $q$ is consistent with the data. As a first attempt, ask that the average log-likelihood of the data under the new beliefs reach some level $L_D$:
 
 $$
-\mathcal{L} = \int q(\theta) \log\left(\frac{q(\theta)}{p(\theta)}\right) d\theta + \lambda_1 \left( \int q(\theta) d\theta - 1 \right) + \lambda_2 \left( \int q(\theta) \log(p(D\mid\theta)) d\theta - L_D \right)
+\int q(\theta) \log p(D\mid\theta)\,d\theta = L_D
 $$
 
-To find the function $q(\theta)$ that minimizes this, we use the calculus of variations and set the functional derivative of the integrand with respect to $q(\theta)$ to zero. This simplifies to taking the partial derivative of the terms inside the integral with respect to $q$ and setting it to zero:
+The Lagrangian, with multipliers $\lambda$ and $\gamma$, is
 
 $$
-\frac{\partial}{\partial q} \left[ q\log q - q\log p + \lambda_1 q + \lambda_2 q\log(p(D\mid\theta)) \right] = 0
+\mathcal{L} = \int q \log\frac{q}{p}\,d\theta + \lambda\left(\int q\,d\theta - 1\right) - \gamma\left(\int q \log p(D\mid\theta)\,d\theta - L_D\right)
 $$
 
-$$
-(\log q + 1) - \log p + \lambda_1 + \lambda_2 \log(p(D\mid\theta)) = 0
-$$
-
-Now, we solve for $q(\theta)$:
+Take the derivative of what is inside the integrals with respect to $q$ and set it to zero:
 
 $$
-\log q(\theta) = \log p(\theta) - \lambda_2 \log(p(D\mid\theta)) - (1 + \lambda_1)
+\log q + 1 - \log p + \lambda - \gamma \log p(D\mid\theta) = 0
 $$
 
-Exponentiating both sides gives us the form of the solution:
+Solve for $q$:
 
 $$
-q(\theta) = \exp(\log p(\theta)) \cdot \exp(-\lambda_2 \log(p(D\mid\theta))) \cdot \exp(-(1+\lambda_1))
+q(\theta) = p(\theta)\,p(D\mid\theta)^{\gamma}\,e^{-(1+\lambda)}
 $$
 
-$$
-q(\theta) = p(\theta) \cdot p(D\mid\theta)^{-\lambda_2} \cdot C
-$$
-
-where $C = \exp(-(1+\lambda_1))$ is just a normalization constant.
-
-The constant $C$ is determined by the first constraint (that the distribution integrates to 1). This forces $C$ to be the reciprocal of the integral of the remaining terms:
+The last factor is a constant, fixed by the requirement that $q$ integrates to 1. So
 
 $$
-C = \frac{1}{\int p(\theta) p(D\mid\theta)^{-\lambda_2} d\theta}
+q(\theta) = \frac{p(\theta)\,p(D\mid\theta)^{\gamma}}{\int p(\theta')\,p(D\mid\theta')^{\gamma}\,d\theta'}
 $$
 
-The denominator is the definition of the marginal likelihood, or evidence, $p(D)$. Substituting this back in, we arrive at our final result:
+This is Bayes' rule with the likelihood raised to a power $\gamma$. With $\gamma = 1$ it is Bayes' rule, and the denominator is the evidence $p(D)$. With $\gamma = 0$ nothing is learned. Each value of the target $L_D$ gives a different $\gamma$, and nothing so far says what $L_D$ should be.
+
+<div markdown="1" class="code">
+**The coins, after one head.**
+
+| $\gamma$ | Belief in each coin (0.25, 0.5, 0.75) | Average log-likelihood | KL from the prior |
+| ---: | :--- | ---: | ---: |
+| 0 | 0.333, 0.333, 0.333 | $-0.789$ | 0 |
+| 0.5 | 0.241, 0.341, 0.418 | $-0.691$ | 0.024 |
+| 1 | 0.167, 0.333, 0.500 | $-0.606$ | 0.087 |
+| 2 | 0.071, 0.286, 0.643 | $-0.482$ | 0.268 |
+| 7.5 | 0.000, 0.046, 0.954 | $-0.306$ | 0.911 |
+
+A larger $\gamma$ fits the data better and moves further from the prior. Bayes is one row among many.
+</div>
+
+## Does coherence pick out $\gamma$?
+
+The obvious extra principle is coherence. If the data arrives in two batches, $D_1$ then $D_2$, you should end up in the same place whether you update twice or once.
+
+Updating twice:
 
 $$
-q(\theta) = \frac{p(D\mid\theta)^{-\lambda_2} p(\theta)}{\int p(D\mid\theta')^{-\lambda_2} p(\theta') d\theta'}
+q(\theta) \propto p(\theta)\,p(D_1\mid\theta)^{\gamma}\,p(D_2\mid\theta)^{\gamma}
 $$
 
-<!-- *[Image Description: A graph with three curves. The first, labeled 'Prior', is a flat horizontal line, representing uniform belief. The second, labeled 'Likelihood', is a curve that starts at zero, peaks at θ=0.75, and goes back to zero, representing the evidence from the data. The third, labeled 'Posterior', is a curve identical in shape to the likelihood (since the prior was flat), representing our new, updated beliefs.]* -->
-
-### The Crucial Question: How to Choose $\lambda_2$?
-
-We've arrived at a family of update rules parameterized by $\lambda_2$:
-
-$$q(\theta) \propto p(\theta)p(D\mid \theta)^{-\lambda_2}$$
-
-To pin down the specific value, we need one more principle. The obvious candidate is **coherence**, or consistency under sequential updating. It turns out not to do the job, and seeing why points at what does.
-
-#### Coherence isn't enough
-
-Imagine we observe data in two batches: first $D_1$, then $D_2$. We should get the same final beliefs whether we:
-1. Update on $D_1$ to get $q_1(\theta)$, then update on $D_2$ to get $q_{final}(\theta)$
-2. Update on both $D_1$ and $D_2$ together in one step
-
-Let's work through this. If our update rule is $q(\theta) \propto p(\theta)p(D\mid\theta)^{-\lambda_2}$, then:
-
-**Sequential updating:**
-- After $D_1$: $q_1(\theta) \propto p(\theta)p(D_1\mid\theta)^{-\lambda_2}$
-- After $D_2$: $q_{final}(\theta) \propto q_1(\theta)p(D_2\mid\theta)^{-\lambda_2} \propto p(\theta)p(D_1\mid\theta)^{-\lambda_2}p(D_2\mid\theta)^{-\lambda_2}$
-
-**Joint updating:**
-- After both: $q_{final}(\theta) \propto p(\theta)p(D_1, D_2\mid\theta)^{-\lambda_2}$
-
-For these to be equal, we need:
-$$p(D_1\mid\theta)^{-\lambda_2}p(D_2\mid\theta)^{-\lambda_2} = p(D_1, D_2\mid\theta)^{-\lambda_2}$$
-
-If the data observations are conditionally independent given $\theta$ (a standard assumption), then $p(D_1, D_2\mid\theta) = p(D_1\mid\theta)p(D_2\mid\theta)$. Substituting:
-
-$$p(D_1\mid\theta)^{-\lambda_2}p(D_2\mid\theta)^{-\lambda_2} = [p(D_1\mid\theta)p(D_2\mid\theta)]^{-\lambda_2}$$
-
-But this holds for *every* value of $\lambda_2$, since $(ab)^k = a^k b^k$. Tempered and sharpened updates are just as coherent as Bayes: whatever $\lambda_2$ is, updating in batches or all at once lands in the same place. Coherence rules out plenty of update rules, but not any member of this family.
-
-#### Being certain of what you saw
-
-The free parameter comes from the second constraint. It only asks that the *average* log-likelihood under $q$ hit some target $L_D$, and nothing in the setup says what $L_D$ should be. Each choice of $L_D$ gives a different $\lambda_2$. The constraint is too weak.
-
-A stronger version: hold beliefs about the parameters and the data *jointly*. Before observing anything, that joint belief is $p(\theta, D) = p(\theta)p(D\mid\theta)$. After observing $D_{obs}$, the new joint belief $q(\theta, D)$ should be certain of what was seen, $q(D_{obs}) = 1$ (taking the data to be discrete, to keep things clean). Now minimise $D_{KL}(q(\theta, D) \parallel p(\theta, D))$ subject to that. The chain rule for KL splits the objective in two:
+Updating once:
 
 $$
-D_{KL}(q(\theta, D) \parallel p(\theta, D)) = D_{KL}(q(D) \parallel p(D)) + \mathbb{E}_{q(D)}\left[D_{KL}(q(\theta\mid D) \parallel p(\theta\mid D))\right]
+q(\theta) \propto p(\theta)\,p(D_1, D_2\mid\theta)^{\gamma}
 $$
 
-The first term is fixed by the constraint, so there is nothing to choose there. The second is never negative, and is zero exactly when $q(\theta\mid D_{obs}) = p(\theta\mid D_{obs})$. So the minimum is
+If the batches are independent given $\theta$, which is the usual assumption, then $p(D_1, D_2\mid\theta) = p(D_1\mid\theta)\,p(D_2\mid\theta)$, and the two agree. But they agree for *every* $\gamma$, because $(ab)^\gamma = a^\gamma b^\gamma$. Coherence rules out plenty of update rules. It doesn't rule out any member of this family.[^bissiri]
 
-$$q(\theta) = \frac{p(D_{obs}\mid\theta)p(\theta)}{p(D_{obs})}$$
+<div markdown="1" class="code">
+**The coins, after a head and then a tail.**
 
-which is Bayes' rule, with no free parameter left over. [^3][^4]
+| $\gamma$ | Two steps | One step |
+| ---: | :--- | :--- |
+| 0.5 | 0.317, 0.366, 0.317 | 0.317, 0.366, 0.317 |
+| 1 | 0.300, 0.400, 0.300 | 0.300, 0.400, 0.300 |
+| 2 | 0.265, 0.471, 0.265 | 0.265, 0.471, 0.265 |
 
-So the sense in which Bayes is optimal: it is the smallest change, measured by KL, to your joint beliefs about parameters and data that makes you certain of what you observed. The $\lambda_2 \neq -1$ rules come from the weaker constraint, which only asks you to agree with the data on average.
+</div>
 
-<!-- thus we have arrived at Bayes updating!! -->
+## Second attempt: be certain of what you saw
 
-### Afterthought: Deviating from Optimality for Better Results
+The free parameter came from the constraint. Asking only to agree with the data *on average* is too weak.
 
-So if Bayes' rule ($\lambda_2 = -1$) is optimal, why would we ever choose anything else? In modern machine learning, we sometimes do, trading theoretical optimality for pragmatic goals.
+Here is a stronger version. Hold beliefs about the parameters and the data together. Before the observation the joint belief is $p(\theta, D) = p(\theta)\,p(D\mid\theta)$. After observing $D_{obs}$, the new joint belief $q(\theta, D)$ should be certain of what was seen: $q(D_{obs}) = 1$. (Take the data to be discrete, to keep this clean.) Now minimise $D_{KL}(q(\theta, D) \parallel p(\theta, D))$ subject to that.
 
-Let's define a guidance scale $\gamma = -\lambda_2$. The standard Bayesian update corresponds to $\gamma=1$.
+The chain rule for KL splits the objective in two:
 
-#### The Case for Stronger Guidance ($\gamma > 1$)
+$$
+D_{KL}\big(q(\theta, D) \parallel p(\theta, D)\big) = D_{KL}\big(q(D) \parallel p(D)\big) + \mathbb{E}_{q(D)}\Big[D_{KL}\big(q(\theta\mid D) \parallel p(\theta\mid D)\big)\Big]
+$$
 
-In large-scale generative models like Stable Diffusion or Imagen, the goal is to generate an output (an image) given a condition (a text prompt). The model must balance its prior knowledge of what "natural images" look like with the likelihood that an image matches the prompt.
+The first term is fixed by the constraint. Since $q(D)$ puts all its weight on $D_{obs}$, it equals $-\log p(D_{obs})$. There is nothing to choose there.
 
-Researchers found that using the "optimal" $\gamma=1$ often produced images that were plausible but uninspired or didn't match the prompt very well. By choosing $\gamma > 1$ (e.g., $\gamma=7.5$), they force the model to pay much more attention to the prompt. This "sharpens" the posterior, leading to images that are a much better fit for the text, even if it means sacrificing some of the diversity from the prior. This technique is known as **classifier-free guidance**.[^1][^2]
+The second term is never negative, and it is zero exactly when $q(\theta \mid D_{obs}) = p(\theta \mid D_{obs})$. So the minimum is at
 
-#### The Case for Weaker Guidance ($0 < \gamma < 1$)
+$$
+q(\theta) = p(\theta\mid D_{obs}) = \frac{p(D_{obs}\mid\theta)\,p(\theta)}{p(D_{obs})}
+$$
 
-What about the other direction? When would we want to trust the data *less*?
+This is Bayes' rule, with no free parameter.[^williams][^caticha]
 
-This corresponds to choosing $\gamma < 1$. We might do this if we have reason to distrust the source of our data. For example:
-*   The data comes from a noisy sensor.
-*   We suspect the data was produced by an adversary trying to fool our model.
-*   Our likelihood model $p(D\mid\theta)$ is known to be misspecified or overly confident.
+It also says how big the smallest change is:
 
-In these cases, we can temper the influence of the data by setting $\gamma < 1$, which pushes our posterior closer to our prior beliefs, effectively saying, "I see the data, but I'm taking it with a grain of salt."
+$$
+\min_q D_{KL}\big(q(\theta, D) \parallel p(\theta, D)\big) = -\log p(D_{obs})
+$$
 
-<!-- 
-**Alternative derivations**: Mention that Bayes' rule can also be derived from:
-   - Cox's theorem (consistency requirements for plausible reasoning)
-   - Dutch book arguments (avoiding sure losses in betting)
-   - Maximum entropy with moment constraints
- -->
+That is the surprise of the data: how improbable you thought it was. Bayes' rule moves your beliefs by exactly as much as you were surprised, and no further.
 
-### Conclusion
+<div markdown="1" class="code">
+**The coins.** You gave heads a probability of 0.5, so the surprise is $-\log 0.5 = 0.693$ nats. Among joint beliefs that are certain of heads:
 
-Bayesian inference isn't just a useful formula; it's the unique, mathematically optimal solution to the problem of learning from evidence. And, fascinatingly, by understanding exactly what it optimizes, we also understand how and why we might choose to deviate from it, giving us powerful tools to control the behavior of modern AI systems.
+| Belief about the coin | KL from the prior joint belief |
+| :--- | ---: |
+| Bayes, $\gamma = 1$ | 0.693 |
+| $\gamma = 0.5$ | 0.715 |
+| $\gamma = 2$ | 0.750 |
+| The best of 200,000 beliefs drawn at random | 0.693 |
 
----
-#### References
-[^1]: Ho, J., & Salimans, T. (2022). Classifier-Free Diffusion Guidance. *arXiv preprint arXiv:2207.12598*.
-[^2]: Saharia, C., Chan, W., Saxena, S., Li, L., Whang, J., Denton, E., ... & Norouzi, M. (2022). Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding. *arXiv preprint arXiv:2205.11487*.
-[^3]: Williams, P. M. (1980). Bayesian conditionalisation and the principle of minimum information. *The British Journal for the Philosophy of Science*, 31(2), 131–144.
-[^4]: Caticha, A., & Giffin, A. (2006). Updating probabilities. *AIP Conference Proceedings*, 872, 31–42. arXiv:physics/0608185.
+Nothing beats Bayes, and Bayes costs exactly the surprise.
+</div>
+
+So this is the sense in which Bayesian updating is optimal. It is the smallest change, measured by KL divergence, to your joint beliefs about parameters and data that makes you certain of what you observed. The other values of $\gamma$ come from the weaker constraint.
+
+## Away from $\gamma = 1$
+
+If $\gamma = 1$ is optimal in that sense, why would anyone use another value? In machine learning people do.
+
+### Sharpening: $\gamma > 1$
+
+A text-to-image model has to balance two things: what natural images look like, which is its prior, and how well an image matches the prompt, which is the likelihood. With $\gamma = 1$ the images tend to be plausible and a loose match to the prompt. Raising $\gamma$, to 7.5 say, makes the model attend much more to the prompt, at some cost in variety. This is classifier-free guidance.[^ho][^saharia]
+
+Reading guidance as a Bayes update with $\gamma > 1$ is one way to view it. It fits the equations, and the interpretation makes sense there: the prompt is treated as stronger evidence than the model's own likelihood says it is.
+
+### Tempering: $0 < \gamma < 1$
+
+In the other direction, $\gamma < 1$ trusts the data less than the likelihood says to. You might want that when:
+
+- the data comes from a noisy sensor,
+- you suspect the data was chosen by someone trying to fool you,
+- your likelihood is known to be wrong, or too confident.
+
+I think this is an interesting direction, and I hold it as a conjecture: that tempering is the right response to data you distrust. Two things I can say for it.
+
+For Gaussian noise it is exact. If a reading has noise variance $\sigma^2$, raising its likelihood to the power $\gamma$ gives the same posterior as an untempered reading with noise variance $\sigma^2 / \gamma$. Tempering by $\gamma = 0.5$ is believing the sensor is twice as noisy as it claims.
+
+And it is studied. Updates of this form, with $\gamma$ called a learning rate, have been proposed for exactly the case where the model is wrong, along with a method for choosing the rate from the data.[^grunwald]
+
+One thing against it. The joint derivation above suggests a different way of trusting the data less: be only partly certain of what you saw. If you are 80% sure the coin landed heads, the smallest change gives a *mixture* of the two posteriors, 80% of the one for heads and 20% of the one for tails. That is not the same as tempering.
+
+<div markdown="1" class="code">
+**The coins, trusting the flip less.**
+
+| | Belief in each coin |
+| :--- | :--- |
+| 80% sure it was heads (mixture) | 0.233, 0.333, 0.433 |
+| Tempering, $\gamma = 0.5$ | 0.241, 0.341, 0.418 |
+
+Close here, and not the same.
+</div>
+
+## Questions
+
+- Which is the right way to distrust data: a mixture or a power? Do they answer different kinds of distrust, a reading that might be a mistake against a sensor that is noisier than advertised?
+- What constraint, in the joint picture, gives the power update? Is there a statement like "be certain of what you saw" that leads to $\gamma \ne 1$?
+- How should $\gamma$ be chosen for data from an adversary?
+- Guidance works well in practice with $\gamma$ far above 1. Is that telling us the likelihoods these models learn are too weak?
+- What update rule comes out if "close" is measured by something other than KL?
+- Bayes' rule can also be reached from consistency requirements on reasoning, and from [betting]({{site.baseurl}}/uncertainty-via-bets/). Do those routes say anything about $\gamma$?
+
+The code for the coins is [here](https://github.com/act65/act65.github.io/blob/master/code/bayes-optimal/three_coins.py).
+
+***
+
+[^shore]: Shore, J. E., & Johnson, R. W. (1980). Axiomatic derivation of the principle of maximum entropy and the principle of minimum cross-entropy. *IEEE Transactions on Information Theory, 26*(1), 26-37.
+[^bissiri]: Bissiri, P. G., Holmes, C. C., & Walker, S. G. (2016). A general framework for updating belief distributions. *Journal of the Royal Statistical Society: Series B, 78*(5), 1103-1130.
+[^williams]: Williams, P. M. (1980). Bayesian conditionalisation and the principle of minimum information. *The British Journal for the Philosophy of Science, 31*(2), 131-144.
+[^caticha]: Caticha, A., & Giffin, A. (2006). Updating probabilities. *AIP Conference Proceedings, 872*, 31-42. arXiv:physics/0608185.
+[^ho]: Ho, J., & Salimans, T. (2022). Classifier-Free Diffusion Guidance. arXiv:2207.12598.
+[^saharia]: Saharia, C., et al. (2022). Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding. arXiv:2205.11487.
+[^grunwald]: Grünwald, P., & van Ommen, T. (2017). Inconsistency of Bayesian Inference for Misspecified Linear Models, and a Proposal for Repairing It. *Bayesian Analysis, 12*(4), 1069-1103.

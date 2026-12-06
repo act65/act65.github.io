@@ -40,10 +40,9 @@ Games, music tools, fiction and philosophy are on the [non-technical]({{ site.ba
 - [Global coordination problems via game theory]({{ site.baseurl }}/agi-game/): why AGI is not like climate change.
 
 **Decisions, learning and RL**
-- [Every Bias Names an Algorithm]({{ site.baseurl }}/approximate-reasoning/): cognitive biases and LLM failures as the signatures of specific approximation algorithms.
+- [Every Shortcut Leaves a Bias]({{ site.baseurl }}/approximate-reasoning/): fourteen approximation algorithms and the biases each one would produce, in people and in language models.
 - [In what sense is Bayesian updating optimal?]({{ site.baseurl }}/bayes-optimal/): minimising surprise leads to Bayes' rule.
 - [Why discount the future?]({{ site.baseurl }}/discounting-via-uncertainty/): a Bayesian argument for discounting via uncertainty.
-- [The Hammer and the Nuke]({{ site.baseurl }}/necessary-robust-rl/): on RL safety.
 
 **ML methods and tutorials**
 - [Score functions, denoising and diffusion]({{ site.baseurl }}/scoredd/): diffusion is stacked denoising score matching.

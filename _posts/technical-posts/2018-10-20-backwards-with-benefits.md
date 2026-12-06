@@ -16,6 +16,7 @@ tags:
   - abstraction
   - reinforcement-learning
   - computation
+license: CC0-1.0
 ---
 
 What can I gain if, rather than planning into the future, I can plan backwards from my goals (or both)?

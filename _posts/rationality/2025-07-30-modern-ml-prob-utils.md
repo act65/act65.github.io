@@ -1,140 +1,168 @@
 ---
 title: The Bayesian Computation Wishlist
-subtitle: The fundamental operations that define the practice of Bayesian inference — and the one integral that stops us doing any of them.
+subtitle: What a Bayesian wants to compute, and the one integral in the way
 layout: post
 categories:
     - proposal
-description: "The core quantities and operations that form the toolkit of a Bayesian practitioner, organised by what actually makes them hard: two primitives, one intractable integral, and a sharp line between what samples give you for free and what they never will."
+description: "A list of the things a Bayesian wants to compute, organised by what makes each one hard: two primitives, one integral, the things samples give you for free, and the things that hit the same integral again."
 takeaways:
-  - "Bayesian reasoning is close to non-optional: Wald's complete class theorem says every admissible decision rule is Bayes for some prior (Cox's theorem is suggestive, with known gaps)."
-  - "Expectations of known functions are cheap given posterior samples; entropy, KL, Bayes factors and expected information gain need the normalised log-density, so samples alone don't deliver them."
-  - "Expected information gain is the most valuable and hardest quantity, a nested integral; MAP is the cheapest summary but the least trustworthy in high dimensions."
+  - "Bayesian computation rests on two primitives, evaluating a likelihood and drawing samples, and is blocked by one integral, the evidence."
+  - "Anything that is an average of a known function over the posterior is cheap once you can sample. Entropy, KL divergence, Bayes factors and expected information gain are each an easy average plus the log evidence, so they are the same wall again."
+  - "The most probable value and the score (the gradient of the log density) need neither samples nor the evidence, because the evidence does not depend on the parameters."
 tags:
   - notes
   - formalised
+  - open-question
   - uncertainty
   - probability
   - machine-learning
+license: CC-BY-4.0
 ---
 
-This is a list of the core quantities and operations that form the toolkit of a Bayesian practitioner. It's a "wishlist" because, while these operations are what we *want* to do, performing them directly is often computationally intractable. The story of modern Bayesian methods is the story of finding clever ways to approximate these fundamental goals.
+This is a list of the things a Bayesian wants to compute. It is a wishlist because most of them can't be computed directly. I wrote it as an organising principle for myself, and it is aimed at other machine learning researchers. It is about what we want, and it stays away from particular methods.
 
-### The theorems that make this non-optional
+I hold that Bayesian reasoning is what coherent reasoning under uncertainty is. There are arguments for that: if your betting prices break the rules of probability, someone can take your money for certain, [which I wrote about here]({{site.baseurl}}/uncertainty-via-bets/), and Cox's theorem gets to probability from a few requirements of consistency, though with known gaps. [^cox] I won't defend the position further here. The question for this post is what it costs.
 
-It's worth being clear about why one would want this toolkit rather than some other one, because the answer is stronger than "it seems reasonable".
+## One equation
 
-**Bayes' theorem** itself is the easy part — it's an identity, not a discovery:
+$$
+p(\theta \mid D) = \frac{p(D \mid \theta)\,p(\theta)}{p(D)}, \qquad p(D) = \int p(D \mid \theta)\,p(\theta)\,d\theta
+$$
 
-$$p(\theta \mid D) = \frac{p(D \mid \theta)\, p(\theta)}{p(D)}, \qquad p(D) = \int p(D\mid\theta)\, p(\theta)\, d\theta$$
+$\theta$ is what we don't know, $D$ is the data, $p(\theta)$ is the prior and $p(\theta \mid D)$ is the posterior. Everything on the list follows from this equation. Everything hard on the list comes from its denominator, $p(D)$, called the evidence. It is an integral over every possible $\theta$.
 
-Everything below is a consequence of taking that seriously, and everything hard below is a consequence of that denominator.
+## How the list is organised
 
-What makes it more than a definitional rearrangement is a family of results saying that if you want to reason under uncertainty at all, you end up here whether you meant to or not:
+- **Two primitives.** Evaluating a likelihood, and drawing samples.
+- **One wall.** The evidence.
+- **The free tier.** Anything that is the average of a function you can evaluate. Once you have samples from the posterior, it is an average over them.
+- **Around the wall.** Two things that need neither samples nor the evidence, because the evidence doesn't depend on $\theta$.
+- **The wall again.** Anything that needs the posterior's density with its normalising constant. Samples don't give you these.
 
-- **Cox's theorem.** [^cox] If degrees of belief are real numbers, and you ask for a few consistency desiderata — that a belief depends only on the information you have, that it varies smoothly, that two valid routes to the same conclusion agree — then the calculus you get is probability theory, up to a rescaling. There are known gaps in Cox's original argument and in the desiderata as usually stated, [^halpern] so I'd treat this as suggestive rather than settled.
-- **The Dutch book argument.** [^definetti] If your betting quotients violate the probability axioms, there is a set of bets you'd each accept individually that together lose you money with certainty. This one is narrower but airtight.
-- **Wald's complete class theorem.** [^wald] This is the strongest of the three, and the one I find most persuasive. Under regularity conditions, every admissible decision rule — every rule not uniformly beaten by some other rule — is a Bayes rule with respect to *some* prior. You cannot escape being Bayesian by refusing to pick a prior; you can only be Bayesian with respect to a prior you didn't choose deliberately.
+| | Want | What it needs |
+| :--- | :--- | :--- |
+| 1 | Evaluate the likelihood $p(D \mid \theta)$ | A model you can write down |
+| 2 | Draw samples | A sampler |
+| 3 | The evidence $p(D)$ | The integral |
+| 4 | The posterior $p(\theta \mid D)$ | Samples, without the integral |
+| 5 | Expectations, means, variances | Posterior samples |
+| 6 | Marginals | Posterior samples |
+| 7 | Credible intervals | Posterior samples |
+| 8 | Predictions | Posterior samples |
+| 9 | The most probable $\theta$ | Optimisation only |
+| 10 | The score, $\nabla_\theta \log p(\theta \mid D)$ | Gradients of the likelihood and prior |
+| 11 | Entropy of the posterior | An average, plus the evidence |
+| 12 | How much the data taught us (KL divergence) | An average, minus the evidence |
+| 13 | Comparing models (Bayes factors) | The evidence, twice |
+| 14 | What to measure next (expected information gain) | The evidence, for every possible outcome |
 
-So the position is not "Bayesian inference is a nice framework". It is closer to: this is what coherent reasoning under uncertainty *is*, and the only open question is what it costs.
+<div markdown="1" class="code">
+**A running example where nothing is hard.** One unknown number $\theta$, with prior $\mathcal{N}(0, 1)$. Ten noisy readings of it, each $\mathcal{N}(\theta, 1)$, averaging 0.8.
 
-The answer is that it costs an integral over the entire parameter space, and the unifying theme of everything below is that **nearly every desirable operation reduces to a high-dimensional integral that is intractable with classical methods.** This is the wall we hit, and this is the wall that modern techniques from machine learning are designed to break down.
+This model is simple enough that every item on the list has a formula. So it can show what each item is, and check the claims below. Real models are not like this.
+</div>
 
-### How the list is organised
+## The primitives
 
-The original version of this list ran through the operations in roughly textbook order, which obscured the thing that actually matters. There are really only two capabilities, and then three tiers of consequence:
+**1. Evaluating the likelihood.** Given one setting of $\theta$, compute how probable the data is. This is how data gets to influence beliefs.
 
-- **Two primitives:** evaluating a likelihood, and drawing samples.
-- **One wall:** the evidence `p(D)`, the normalising integral.
-- **The free tier:** everything that is an expectation of a *known* function under the posterior. Once you have samples, these are averages. They are on the list for completeness, not because they're hard.
-- **The still-hard tier:** everything that needs the *normalised density itself* — entropy, divergences, evidence, information gain. Samples do not give you these, and this is the distinction the original list blurred.
+Some models can't do this. A climate model or an epidemic simulator is a piece of code: you can run it to produce data for a given $\theta$, but you can't write down the probability of the data you saw. That is its own field, simulation-based inference. [^sbi]
 
-That last split is the useful one. If you can write your quantity as `E[f(θ)]` for an `f` you can evaluate, you're done. If `f` involves `log p(θ|D)`, you're not, because you only ever know the posterior up to a constant — and that constant is the wall.
+**2. Drawing samples.** Produce values that follow a given distribution. If you can sample from a distribution you can estimate most things about it by averaging, with the exceptions in the last tier.
 
-### Category 0: The primitives
+## The wall
 
-Before we can even speak of inference, we need two fundamental abilities. Everything else is built on them.
+**3. The evidence.** $p(D)$ is the probability of the data under the model, averaged over everything $\theta$ might be. It is hard because the integral is over all of $\theta$, and almost all of its value comes from a tiny region you have to find.
 
-*   **1. Evaluating the Likelihood `p(D|θ)`**
-    *   **What it is:** The ability to compute the probability (or probability density) of our observed data `D` for a *single, specific setting* of our model's parameters `θ`.
-    *   **Why it's important:** The likelihood is the bridge from our parameters to our data. It's the component that allows data to "speak" and influence our beliefs. Without it, we can't perform Bayesian updating in its standard form.
-    *   **The ML Connection:** This is a core competency of many models. Normalizing flows are a class of generative models specifically designed to provide a tractable and computable likelihood for any data point, [^flows] which is a real advantage over generative models where the likelihood is intractable.
-    *   **When you don't have it:** For many interesting models — epidemiological simulators, climate models, anything defined by a piece of code rather than a formula — you can *simulate* `x ~ p(x|θ)` but never *evaluate* `p(D|θ)`. This is the domain of simulation-based inference: ABC, and more recently neural approaches that learn the likelihood, the likelihood ratio, or the posterior directly from simulated pairs. [^sbi] It's a large hole in the list above, and worth knowing exists.
+**4. The posterior.** This is the goal: what we believe about $\theta$ after seeing $D$. It has the evidence in its denominator. But the evidence is a constant, and methods for drawing samples only need the posterior up to a constant. So we can often get samples from the posterior without ever computing $p(D)$. That is why Bayesian inference is practical at all.
 
-*   **2. Sampling from a Distribution `x ~ p(x)`**
-    *   **What it is:** The ability to generate new samples that follow a given probability distribution.
-    *   **Why it's important:** Sampling is the language of modern computation. If you can draw samples from a distribution, you can approximate most quantities you care about — with the specific exception of the ones in Category 3 below. It turns hard calculus problems into easier programming problems.
-    *   **The ML Connection:** This is the flagship capability of modern generative AI. Diffusion models generate high-quality samples from complex, high-dimensional distributions, starting from noise and iteratively refining it. [^ddpm] Normalizing flows can also sample efficiently.
+<div markdown="1" class="code">
+**The example.** The posterior is $\mathcal{N}(0.73, 0.30^2)$. The log evidence is $-13.4$.
+</div>
 
-### Category 1: The wall
+## Free once you can sample
 
-*   **3. Calculating the Evidence (or Marginal Likelihood)**
-    *   **What it is:** Computing the normalisation constant `p(D) = ∫ p(D|θ)p(θ) dθ`.
-    *   **Why it's important:** It's the probability of the data *under our model*. A model that assigns higher probability to the data we actually saw is a better model, which makes this the cornerstone of model comparison. [^kass] But its real significance is structural: it is the single quantity that everything else in the list is trying to avoid.
-    *   **The Challenge:** A high-dimensional integral over all parameters, dominated by a region of parameter space that may be a vanishingly small fraction of the prior's volume. Usually the hardest single quantity here.
-    *   **The ML Connection:** More developed than it's often given credit for. Nested sampling reparameterises the integral by likelihood level-set volume; [^skilling] annealed importance sampling and thermodynamic integration bridge from prior to posterior through a sequence of tempered distributions, paying for the estimate in compute; [^neal-ais] and variational inference gives you the ELBO, which is a *lower bound* on `log p(D)` and is often used as a stand-in. None of these is cheap, and their error bars are hard to trust.
+Each of these is $\mathbb{E}[f(\theta)]$ for an $f$ you can evaluate. With samples $\theta_1, \dots, \theta_N$ from the posterior it is $\frac{1}{N}\sum_i f(\theta_i)$.
 
-*   **4. Bayesian Updating (Calculating the Posterior)**
-    *   **What it is:** Computing the posterior distribution `p(θ|D)` from the prior and the likelihood.
-    *   **Why it's important:** The central goal of Bayesian inference. The posterior represents our complete state of knowledge about `θ` after observing `D`.
-    *   **The Challenge & ML Connection:** This is the same wall as #3 — but with a way around it. Because MCMC and most variational methods only need the *unnormalised* posterior, they sidestep `p(D)` entirely, which is why they work at all. More recently, diffusion models can be guided during sampling: by injecting likelihood information at each denoising step, they can be steered to produce samples from the posterior rather than the prior. [^dps] It's an appealing route, though the guidance term is itself an approximation (the likelihood of a noised intermediate is not available in closed form), so it inherits an error that's hard to characterise. MCMC and VI remain the workhorses.
+**5. Expectations.** The mean is $f(\theta) = \theta$. The variance and any other summary work the same way.
 
-### Category 2: Free once you can sample
+**6. Marginals.** If $\theta$ has a million components and you care about one, keep that component of each sample and ignore the rest. This gives samples from the marginal. It doesn't give its density.
 
-Every item here is `E[f(θ)]` for a function you can evaluate. Given posterior samples `θ_i`, each is a one-line average. They are worth listing because they are what we actually want from the posterior — but they are not where the difficulty lives.
+**7. Credible intervals.** A 95% interval runs from the 2.5th to the 97.5th percentile of the samples.
 
-*   **5. Expectations.** `E[f(θ)] ≈ (1/N) Σ f(θ_i)`. Means (`f(θ) = θ`), variances, and any other summary you care to name.
-*   **6. Marginalisation.** `p(θ_1|D)` from the joint posterior. With joint samples this is: ignore the columns you don't want.
-*   **7. Credible intervals and CDFs.** The CDF is `F(x) = P(θ ≤ x)`, an expectation of an indicator function. A 95% interval is the 2.5th and 97.5th sample percentiles.
-*   **8. The posterior predictive.** `p(x_new|D) = ∫ p(x_new|θ)p(θ|D) dθ`. Draw `θ_i` from your posterior samples, then draw `x_new ~ p(x_new|θ_i)`. This is how predictions get made, and it's how model uncertainty gets into them. [^bda]
+**8. Predictions.** For each posterior sample, generate new data from the model. The spread of the results includes our uncertainty about $\theta$.
 
-The one genuine caveat is that "given posterior samples" is doing enormous work — it is exactly capability #2 applied to the hardest distribution in the problem. Monte Carlo error is `O(1/√N)` in the number of *effective* samples, and a badly mixing chain can give you a million samples worth about twelve.
+"Once you can sample" hides a lot. Sampling the posterior is primitive 2 applied to the hardest distribution in the problem, and the error falls only as $1/\sqrt{N}$ in the number of independent samples.
 
-*   **9. Finding Modes (Maximum a Posteriori)**
-    *   This one doesn't fit the pattern and deserves its own note. `argmax_θ p(θ|D)` needs neither samples nor the normalising constant — it's optimisation on the unnormalised log posterior, which is why it's the cheapest thing on this list and why it's what most of machine learning actually does. It is also the least trustworthy summary: in high dimensions the mode is typically nowhere near the region where the posterior mass lives.
+<div markdown="1" class="code">
+**The example.** The posterior mean is 0.73 and the 95% interval is 0.14 to 1.32.
+</div>
 
-### Category 3: Still hard, even with samples
+## Around the wall
 
-These involve the log-density of the posterior, not just functions of `θ`. Since we only know the posterior up to the constant `p(D)`, samples alone don't deliver them. This is the tier the original version of this list under-served.
+The evidence is a constant: it doesn't depend on $\theta$. So anything that only asks how the posterior *changes* with $\theta$ never meets it.
 
-*   **10. Entropy**
-    *   **What it is:** `H(p) = -∫ p(θ) log p(θ) dθ` — the total uncertainty or "volume" of a distribution.
-    *   **Why it's important:** A single number for how spread out our beliefs are. Sharp posterior, low entropy; diffuse prior, high entropy.
-    *   **The Challenge:** It's an expectation of `log p`, and `log p` is exactly what we don't know. Estimating it from samples requires density estimation, which is its own hard problem, and nearest-neighbour estimators degrade badly with dimension.
+**9. The most probable $\theta$.** Finding the peak of the posterior needs no samples and no evidence, only optimisation. It is the cheapest item here and it is what most of machine learning does. It is also the least trustworthy summary: in high dimensions the peak is usually nowhere near where most of the probability is. I wrote about why [here]({{site.baseurl}}/typicality/).
 
-*   **11. KL Divergence**
-    *   **What it is:** `D_KL(q‖p) = ∫ q(θ) log(q(θ)/p(θ)) dθ` — the information gained by moving from one distribution to another.
-    *   **Why it's important:** It measures what the data told us, as the divergence from prior to posterior. It's also the objective in variational inference. [^vi]
-    *   **The Challenge:** Same problem, twice over. In VI it works only because the intractable part of the objective is a constant with respect to the thing being optimised — which is a trick, not a solution.
+**10. The score.** The gradient of the log posterior with respect to $\theta$:
 
-*   **12. Bayes factors for model selection**
-    *   **What it is:** `K = p(D|M_1) / p(D|M_2)`.
-    *   **Why it's important:** The standard route to Bayesian model comparison, with a built-in Occam's razor: it penalises models that spread their predictive mass thinly. [^mackay]
-    *   **The Challenge:** Two evidence calculations, so twice #3. Also notoriously sensitive to the prior in a way the posterior isn't, which limits how much weight the answer deserves.
+$$
+\nabla_\theta \log p(\theta \mid D) = \nabla_\theta \log p(D \mid \theta) + \nabla_\theta \log p(\theta)
+$$
 
-*   **13. Expected information gain**
-    *   **What it is:** The mutual information between a future observation and the parameters: `EIG(d) = E_{x~p(x|d)}[ H(p(θ|D)) - H(p(θ|D, x)) ]`, the expected reduction in posterior entropy from running experiment `d`.
-    *   **Why it's important:** This is the one I'd most want and it wasn't on the original list, which was an omission. It is the formal answer to "what should I do next" — the basis of Bayesian experimental design and of active learning, and the quantity that justifies maintaining a full posterior rather than a point estimate. If you only ever report a mean, you never needed any of this machinery.
-    *   **The Challenge:** The worst on the list. It is a *nested* integral — an expectation over hypothetical future data of a quantity that itself requires a full posterior update, for every candidate experiment. Naive estimators are doubly-nested Monte Carlo with `O(1/√N)` bias as well as variance. The variational bounds that make it tractable at all are relatively recent. [^foster]
+The $\log p(D)$ term has gone, because its gradient is zero. The score says which way is uphill from any $\theta$, and many samplers are built on it. It is the one widely useful quantity about the posterior that is cheap for any model you can differentiate.
 
----
+<div markdown="1" class="code">
+**The example.** The score is $8 - 11\theta$. It is zero at the peak, $\theta = 0.73$, and at $\theta = 0$ it is 8: move right.
+</div>
 
-There's a companion to this post on [information geometry]({{site.baseurl}}/information-geometry-wishlist/), which has the same shape — a set of theorems saying there's a uniquely correct way to do something, and a computational wall that stops us. It may be the *same* wall: for an exponential family the whole geometry is the derivative tower of the log-normaliser, which is this post's `p(D)`.
+## The wall again
 
----
-### References
+These need the logarithm of the posterior density itself, constant included.
 
-[^cox]: Cox, R. T. (1946). Probability, frequency and reasonable expectation. *American Journal of Physics, 14*(1), 1–13.
-[^halpern]: Halpern, J. Y. (1999). A counterexample to theorems of Cox and Fine. *Journal of Artificial Intelligence Research, 10*, 67–85.
-[^definetti]: de Finetti, B. (1937). La prévision: ses lois logiques, ses sources subjectives. *Annales de l'Institut Henri Poincaré, 7*(1), 1–68.
-[^wald]: Wald, A. (1950). *Statistical Decision Functions*. Wiley. See also Berger, J. O. (1985). *Statistical Decision Theory and Bayesian Analysis*, 2nd ed., Springer, §8.
-[^flows]: Papamakarios, G., Nalisnick, E., Rezende, D. J., Mohamed, S., & Lakshminarayanan, B. (2021). Normalizing flows for probabilistic modeling and inference. *Journal of Machine Learning Research, 22*(57), 1–64.
-[^sbi]: Cranmer, K., Brehmer, J., & Louppe, G. (2020). The frontier of simulation-based inference. *Proceedings of the National Academy of Sciences, 117*(48), 30055–30062.
-[^ddpm]: Ho, J., Jain, A., & Abbeel, P. (2020). Denoising diffusion probabilistic models. *Advances in Neural Information Processing Systems, 33*, 6840–6851.
-[^kass]: Kass, R. E., & Raftery, A. E. (1995). Bayes factors. *Journal of the American Statistical Association, 90*(430), 773–795.
-[^skilling]: Skilling, J. (2006). Nested sampling for general Bayesian computation. *Bayesian Analysis, 1*(4), 833–859.
-[^neal-ais]: Neal, R. M. (2001). Annealed importance sampling. *Statistics and Computing, 11*(2), 125–139.
-[^dps]: Chung, H., Kim, J., McCann, M. T., Klasky, M. L., & Ye, J. C. (2023). Diffusion posterior sampling for general noisy inverse problems. *International Conference on Learning Representations*. The underlying score-based framework is Song, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., & Poole, B. (2021). Score-based generative modeling through stochastic differential equations. *ICLR*.
-[^bda]: Gelman, A., Carlin, J. B., Stern, H. S., Dunson, D. B., Vehtari, A., & Rubin, D. B. (2013). *Bayesian Data Analysis*, 3rd ed. CRC Press. (Chapter 7 covers posterior predictive checking.)
-[^vi]: Blei, D. M., Kucukelbir, A., & McAuliffe, J. D. (2017). Variational inference: a review for statisticians. *Journal of the American Statistical Association, 112*(518), 859–877.
-[^mackay]: MacKay, D. J. C. (2003). *Information Theory, Inference, and Learning Algorithms*. Cambridge University Press. (Chapter 28 on Bayes factors and Occam's razor.)
-[^foster]: Foster, A., Jankowiak, M., Bingham, E., Horsfall, P., Teh, Y. W., Rainforth, T., & Goodman, N. (2019). Variational Bayesian optimal experimental design. *Advances in Neural Information Processing Systems, 32*. See also Rainforth, T., Foster, A., Ivanova, D. R., & Bickford Smith, F. (2024). Modern Bayesian experimental design. *Statistical Science, 39*(1), 100–114.
+But we can evaluate the posterior up to its constant, since $p(\theta \mid D)\,p(D) = p(D \mid \theta)\,p(\theta)$ and both factors on the right are computable. So each of these splits into a free average and the log evidence.
+
+**11. Entropy.** How spread out our beliefs are.
+
+$$
+H = -\mathbb{E}\left[\log p(\theta \mid D)\right] = \underbrace{-\mathbb{E}\left[\log p(D \mid \theta) + \log p(\theta)\right]}_{\text{free}} + \log p(D)
+$$
+
+**12. KL divergence from prior to posterior.** How much the data taught us.
+
+$$
+D_{KL} = \mathbb{E}\left[\log \frac{p(\theta \mid D)}{p(\theta)}\right] = \underbrace{\mathbb{E}\left[\log p(D \mid \theta)\right]}_{\text{free}} - \log p(D)
+$$
+
+**13. Bayes factors.** To compare two models, take the ratio of their evidences, $p(D \mid M_1) / p(D \mid M_2)$. A model that spreads its predictions thinly over many possible datasets gets a low evidence for any one of them, so this penalises complexity without being told to. [^mackay] It is two evidence calculations. It is also sensitive to the prior in a way the posterior isn't. [^kass]
+
+**14. Expected information gain.** How much we expect to learn from an experiment $d$ before running it: the expected KL divergence from our current beliefs to our beliefs after seeing its outcome $x$.
+
+$$
+\text{EIG}(d) = \mathbb{E}_{x \sim p(x \mid d)}\left[D_{KL}\big(p(\theta \mid x, d)\,\|\,p(\theta)\big)\right]
+$$
+
+This is the formal answer to "what should I do next". It is also the worst item on the list. It needs the evidence of every outcome the experiment might have, and that for every experiment being considered. [^eig]
+
+So this tier is not a second kind of difficulty. It is the same wall, met once, twice or many times.
+
+<div markdown="1" class="code">
+**The example.**
+
+| | Free average | Log evidence | Result | Formula |
+| :--- | ---: | ---: | ---: | ---: |
+| Entropy | 13.646 | $-13.426$ | 0.220 | 0.220 |
+| KL divergence | $-12.417$ | $-13.426$ | 1.009 | 1.009 |
+
+The data favour this model over "$\theta$ is exactly 0" by a Bayes factor of 5.5. One more reading is expected to teach us 0.044 nats. A reading from an instrument three times noisier is expected to teach 0.005, so it is worth about a ninth as much.
+</div>
+
+The code for the example is [here](https://github.com/act65/act65.github.io/blob/master/code/bayes-wishlist/example.py).
+
+***
+
+[^cox]: Cox, R. T. (1946). Probability, frequency and reasonable expectation. *American Journal of Physics, 14*(1), 1-13. For the gaps, Halpern, J. Y. (1999). A counterexample to theorems of Cox and Fine. *Journal of Artificial Intelligence Research, 10*, 67-85.
+[^sbi]: Cranmer, K., Brehmer, J., & Louppe, G. (2020). The frontier of simulation-based inference. *Proceedings of the National Academy of Sciences, 117*(48), 30055-30062.
+[^mackay]: MacKay, D. J. C. (2003). *Information Theory, Inference, and Learning Algorithms*, chapter 28. Cambridge University Press.
+[^kass]: Kass, R. E., & Raftery, A. E. (1995). Bayes factors. *Journal of the American Statistical Association, 90*(430), 773-795.
+[^eig]: Rainforth, T., Foster, A., Ivanova, D. R., & Bickford Smith, F. (2024). Modern Bayesian experimental design. *Statistical Science, 39*(1), 100-114.

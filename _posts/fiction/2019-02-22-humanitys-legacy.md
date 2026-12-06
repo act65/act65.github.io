@@ -12,6 +12,7 @@ tags:
   - story-prompt
   - sketch
   - environment
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/humanitys-legacy/{{page.coverImage}})

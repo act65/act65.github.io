@@ -19,6 +19,7 @@ tags:
   - curiosity
 revisions:
   - "2024-10-05"
+license: CC-BY-4.0
 ---
 
 Our goal is to generate all graphs with $n$ nodes.

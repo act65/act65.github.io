@@ -18,6 +18,7 @@ tags:
   - measurement
   - economics
   - mechanism-design
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/regulating-markets-to-remove-inefficiencies/{{page.coverImage}})

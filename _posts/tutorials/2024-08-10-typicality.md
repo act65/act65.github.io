@@ -16,6 +16,7 @@ tags:
   - probability
   - information-theory
   - curiosity
+license: CC-BY-4.0
 ---
 
 > What is likely is not (necessarily) typical.

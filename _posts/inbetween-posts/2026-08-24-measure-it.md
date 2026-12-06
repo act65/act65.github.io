@@ -15,6 +15,7 @@ tags:
   - measurement
   - epistemology
   - meta
+license: CC-BY-4.0
 ---
 
 <blockquote class="epigraph">

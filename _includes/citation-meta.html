@@ -1,0 +1,15 @@
+{% comment %}
+  Scholarly metadata for posts marked `cite: true`, in the form Google Scholar
+  reads. Also a rel="license" link for posts that declare a licence.
+{% endcomment %}
+{% if page.cite %}
+    {% assign cite_author = page.author | default: site.citation_author %}
+    <meta name="citation_title" content="{{ page.title | strip_html | escape }}">
+    <meta name="citation_author" content="{{ cite_author | escape }}">
+    <meta name="citation_publication_date" content="{{ page.date | date: '%Y/%m/%d' }}">
+    <meta name="citation_fulltext_html_url" content="{{ site.url }}{{ site.baseurl }}{{ page.url }}">
+    {% if page.doi %}<meta name="citation_doi" content="{{ page.doi }}">{% endif %}
+{% endif %}
+{% if page.license and site.data.licenses[page.license] %}
+    <link rel="license" href="{{ site.data.licenses[page.license].url }}">
+{% endif %}

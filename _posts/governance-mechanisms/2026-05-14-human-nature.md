@@ -17,6 +17,7 @@ tags:
   - power
   - mechanism-design
   - philosophy
+license: CC-BY-4.0
 ---
 
 Anyone designing an institution has to make an assumption about what the people inside it are like. You cannot avoid it: a rule is a prediction about how people will respond to that rule, and predictions require a model.

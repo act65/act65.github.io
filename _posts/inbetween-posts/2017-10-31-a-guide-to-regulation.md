@@ -17,6 +17,7 @@ tags:
   - incentives
   - economics
   - mechanism-design
+license: CC0-1.0
 ---
 
 (Disclaimer: I have no experience in regulating anything other than the amount of time I spend on youtube - and I almost never meet my targets...)

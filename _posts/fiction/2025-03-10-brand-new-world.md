@@ -17,6 +17,7 @@ tags:
   - society
 revisions:
   - "2025-07-22"
+license: CC-BY-NC-4.0
 ---
 
 ## Foreword: Unsolicited Praise, Paid in Kind

@@ -21,6 +21,7 @@ tags:
 revisions:
   - "2026-05-15"
   - "2026-06-11"
+license: CC-BY-NC-4.0
 ---
 
 <style>

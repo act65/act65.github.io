@@ -11,6 +11,7 @@ tags:
   - tutorial
   - sketch
   - machine-learning
+license: CC0-1.0
 ---
 
 An introduction to deep learning that builds a framework for arbitrary feedforward neural networks. Implements layer-wise automatic differentiation and uses this for efficient optimisation.

@@ -17,6 +17,7 @@ tags:
 revisions:
   - "2023-01-16"
   - "2025-07-22"
+license: CC-BY-4.0
 ---
 
 _updated (22/07/25). Added refs, made assumption of linear model clearer_

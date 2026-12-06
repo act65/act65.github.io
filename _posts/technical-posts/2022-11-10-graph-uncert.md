@@ -15,6 +15,7 @@ tags:
   - uncertainty
   - probability
   - mathematics
+license: CC-BY-4.0
 ---
 
 _(edited 22/07/25: Used LLM to rewrite and add some refs.)_

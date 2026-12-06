@@ -17,6 +17,7 @@ tags:
 revisions:
   - "2024-12-30"
   - "2025-06-13"
+license: CC-BY-4.0
 ---
 
 **The Big Idea: Can the Mysteries of Quantum Mechanics Ride on a Classical Wave?**

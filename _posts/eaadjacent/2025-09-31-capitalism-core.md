@@ -16,6 +16,7 @@ tags:
   - incentives
   - economics
   - philosophy
+license: CC-BY-4.0
 ---
 
 I often end up arguing with people who say capitalism is broken. I agree with them. But parts of capitalism solve real puzzles, like how to get millions of strangers to do useful work for each other, and the alternatives on offer usually don't say how they would solve them. It is more complicated than "capitalism is bad".

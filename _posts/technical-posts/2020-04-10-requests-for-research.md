@@ -14,6 +14,7 @@ tags:
   - notes
   - open-question
   - machine-learning
+license: CC-BY-4.0
 ---
 
 To stay sane I needed to write down some of the _actionable_ ideas that occur to me.

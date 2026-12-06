@@ -17,6 +17,7 @@ tags:
   - economics
   - new-zealand
   - environment
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/divest-milk-and-the-nz-economy/{{page.coverImage}})

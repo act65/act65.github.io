@@ -21,6 +21,7 @@ tags:
   - epistemology
 revisions:
   - "2024-10-05"
+license: CC-BY-4.0
 ---
 
 ![]({{site.baseurl}}/assets/another-proposal-science/{{page.coverImage}})

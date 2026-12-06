@@ -18,6 +18,7 @@ tags:
   - measurement
   - economics
   - society
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/a-tripping-point/{{page.coverImage}})

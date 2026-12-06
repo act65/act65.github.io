@@ -17,6 +17,7 @@ tags:
   - power
   - ai-safety
   - economics
+license: CC-BY-4.0
 ---
 
 Three claims:

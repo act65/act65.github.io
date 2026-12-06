@@ -16,6 +16,7 @@ tags:
   - open-question
   - biology
   - computation
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/inference-via-interference/{{page.coverImage}})

@@ -1,4 +1,5 @@
 ---
+cite: true
 layout: post
 title: "Why discount the future?"
 subtitle: A Bayesian argument for discounting via uncertainty
@@ -16,6 +17,7 @@ tags:
   - uncertainty
   - reinforcement-learning
   - probability
+license: CC-BY-4.0
 ---
 
 The discount factor $\gamma$ is one of the first things you meet in reinforcement learning. A reward $t$ steps away is multiplied by $\gamma^t$, so the future counts for less.

@@ -14,6 +14,7 @@ tags:
   - abstraction
   - biology
   - computation
+license: CC-BY-4.0
 ---
 
 ![]({{site.baseurl}}/assets/notes-principles-of-neural-design/{{page.coverImage}})

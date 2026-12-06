@@ -14,6 +14,7 @@ tags:
   - rights
   - society
   - ethics
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/images/white-guy-in-a-suit.jpg)

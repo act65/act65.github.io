@@ -107,6 +107,27 @@ formal example by hand before trusting it: the social choice post's own example 
 what the post claimed. And a formula that the argument never uses is padding, not
 formalisation.
 
+## 13. Explaining a technical idea: setting, the proper way, the shortcut, the symptoms
+
+When a post explains an algorithm or a formal idea, I found the first redrafts "hard to read,
+too much jargon, too little explanation". The order I asked for:
+
+1. Introduce the setting first, "using a real world example to help make the problem concrete".
+2. The naive, complete version, and what it costs: "it's important to go over the naive version
+   to point out the terrible complexity of the problem".
+3. The more efficient version, and what it gives up.
+4. The symptoms: what that looks like in practice.
+
+"The key is working together the mathematical way of thinking about it (network, planning,
+junctions, ...) with how humans think about it." Plain words first, the technical name second.
+
+*In Every Shortcut Leaves a Bias, chunking became a walk home: sixty turn-by-turn instructions
+against "go via the ice cream place, then the pool, then home".*
+
+Also check which way a claim runs. That post once said you can work back from a bias to the
+algorithm; the map only goes from algorithm to bias, and it is not one to one. A pairing like
+that is "only plausible explanations, not necessarily the only explanation".
+
 ## Evidence
 
 All from one Claude session, 2026-12-01. Originals are in git.
@@ -119,3 +140,4 @@ All from one Claude session, 2026-12-01. Originals are in git.
 - Our Attention is a Multi-Billion Dollar Asset (`2025-09-21-attention.md`): the note in a comment (rule 11).
 - Adding up preferences (`2025-09-23-sct.md`): "a quick intro" (rule 7).
 - Rule 12 was stated outright later in the same session, while working on The Offline Economy.
+- Every Shortcut Leaves a Bias (`2025-03-25-approximate-reasoning.md`), 2026-12-05: rule 13.

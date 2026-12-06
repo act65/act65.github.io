@@ -17,6 +17,7 @@ tags:
   - uncertainty
   - economics
   - probability
+license: CC-BY-4.0
 ---
 
 The efficient market hypothesis (EMH) says that market prices reflect all available information. [^1] I think it leaves plenty of room for a price to be badly wrong, in certain cases, and there is a result that says which cases.

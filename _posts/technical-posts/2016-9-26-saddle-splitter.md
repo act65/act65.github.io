@@ -15,6 +15,7 @@ tags:
   - abstraction
   - machine-learning
   - mathematics
+license: CC-BY-4.0
 ---
 
 (updated with the help of a LLM 21/03/26)

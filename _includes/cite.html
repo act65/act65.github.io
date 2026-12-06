@@ -1,0 +1,41 @@
+{% comment %}
+  "Cite this post" block and licence line, shown under a post.
+
+  Frontmatter:
+    cite: true            show the BibTeX block
+    license: CC-BY-4.0    show a licence line (keys are in _data/licenses.yml)
+    doi: 10.xxxx/yyyy     optional; added to the BibTeX entry
+    author: "Last, First" optional; overrides citation_author in _config.yml
+{% endcomment %}
+{% assign cite_author = page.author | default: site.citation_author %}
+{% if page.cite or page.license %}
+<div class="post-cite">
+  {% if page.cite %}
+  {% assign cite_surname = cite_author | split: "," | first | downcase | replace: " ", "" %}
+  {% assign cite_year = page.date | date: "%Y" %}
+  {% assign cite_slug = page.slug | replace: "-", "" %}
+  {% assign cite_key = cite_surname | append: cite_year | append: cite_slug %}
+  <details>
+    <summary>Cite this post</summary>
+<pre><code>@misc{% raw %}{{% endraw %}{{ cite_key }},
+  author       = {% raw %}{{% endraw %}{{ cite_author }}{% raw %}}{% endraw %},
+  title        = {% raw %}{{{% endraw %}{{ page.title | strip_html }}{% raw %}}}{% endraw %},
+  year         = {% raw %}{{% endraw %}{{ page.date | date: "%Y" }}{% raw %}}{% endraw %},
+  month        = {{ page.date | date: "%b" | downcase }},
+  howpublished = {% raw %}{{% endraw %}{{ site.name }} (blog){% raw %}}{% endraw %},
+  url          = {% raw %}{{% endraw %}{{ site.url }}{{ site.baseurl }}{{ page.url }}{% raw %}}{% endraw %}{% if page.doi %},
+  doi          = {% raw %}{{% endraw %}{{ page.doi }}{% raw %}}{% endraw %}{% endif %}{% if page.revisions and page.revisions.size > 0 %},
+  note         = {% raw %}{{% endraw %}Revised {{ page.revisions | last | date: "%-d %b %Y" }}{% raw %}}{% endraw %}{% endif %}
+}</code></pre>
+  </details>
+  {% endif %}
+  {% if page.license %}
+    {% assign lic = site.data.licenses[page.license] %}
+    {% if lic %}
+  <p class="post-license">The text of this post is licensed under <a rel="license" href="{{ lic.url }}">{{ lic.name }}</a>.</p>
+    {% else %}
+  <p class="post-license">Licence: {{ page.license }}</p>
+    {% endif %}
+  {% endif %}
+</div>
+{% endif %}

@@ -19,6 +19,7 @@ revisions:
   - "2024-08-31"
   - "2024-10-05"
   - "2025-11-16"
+license: CC-BY-4.0
 ---
 
 > Mathematics can derive the truth,\

@@ -17,6 +17,7 @@ tags:
   - mechanism-design
   - mathematics
   - politics
+license: CC-BY-4.0
 ---
 
 A ballot is a design. It fixes which issues are decided together, which separately, and what each question may be contingent on. Yet nearly every voting system picks one of two extremes without asking: direct democracy decides every issue on its own; party or platform voting bundles everything into a few take-it-or-leave-it packages.

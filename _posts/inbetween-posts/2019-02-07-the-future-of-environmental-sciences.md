@@ -18,6 +18,7 @@ tags:
   - measurement
   - environment
   - technology
+license: CC0-1.0
 ---
 
 ![]({{site.baseurl}}/assets/the-future-of-environmental-sciences/{{page.coverImage}})

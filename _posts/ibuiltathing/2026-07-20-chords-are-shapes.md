@@ -16,6 +16,7 @@ tags:
   - mathematics
   - built
   - curiosity
+license: CC-BY-4.0
 ---
 
 On a piano, C major and D major are played with different hand-shapes: a different mix of

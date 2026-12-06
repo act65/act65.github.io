@@ -16,6 +16,7 @@ tags:
   - mathematics
   - computation
   - curiosity
+license: CC-BY-4.0
 ---
 
 Linear algebra is a powerful language! It turns out you can do some strange and fun things with it.

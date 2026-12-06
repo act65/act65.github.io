@@ -17,6 +17,7 @@ tags:
   - reinforcement-learning
 revisions:
   - "2020-05-09"
+license: CC-BY-4.0
 ---
 
 Imagine you want to make a twitter bot that is rewarded by likes, it adapts it's tweets in attempt to maximise its rewards.

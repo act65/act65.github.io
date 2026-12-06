@@ -15,6 +15,7 @@ tags:
   - tutorial
   - abstraction
   - reinforcement-learning
+license: CC-BY-4.0
 ---
 
 (This is my current focus - kinda - for my masters. The (art)work was done in prep for a conference poster)

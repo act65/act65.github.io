@@ -18,6 +18,7 @@ tags:
   - society
 revisions:
   - "2024-01-17"
+license: CC-BY-NC-4.0
 ---
 
 ![]({{site.baseurl}}/assets/outsourced/{{page.coverImage}})

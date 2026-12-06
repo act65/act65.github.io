@@ -17,6 +17,7 @@ tags:
   - rights
   - mechanism-design
   - probability
+license: CC-BY-4.0
 ---
 
 Here is a problem that shows up whenever a rule has to be written before the thing it governs can be observed.

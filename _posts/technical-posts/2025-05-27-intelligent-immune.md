@@ -4,11 +4,11 @@ layout: post
 subtitle: What if intelligence evolved within the immune system?
 categories:
     - play
-description: "What if intelligence evolved within the immune system. Like the nervous system, the immune system runs its own transport infrastructure through the body —..."
+description: "The immune system senses, remembers, learns and tells self from other. Why didn't it become a general intelligence, and what would one look like if it had? Six capabilities, three budgets, and a what-if."
 takeaways:
-  - "Neural and immune systems face the same computational needs, but physical budgets give each a different implementation: neurons win on speed and spatial precision, immune cells on molecular specificity, durability and freedom from wiring."
-  - "Autoimmunity is overfitting with the error-cost asymmetry inverted, so an immune-based intelligence could only grow by generalising safely."
-  - "Speculative: in a sessile, molecule-dominated niche an immune-branch intelligence could evolve; it would cultivate, synthesise and remember rather than dart, grab or flinch."
+  - "Nervous and immune systems face the same six problems and pay for their answers in energy, time and space. Neurons are favoured where speed matters, immune cells where the variety of molecular shapes does."
+  - "Each immune answer has a counterpart in machine learning: random features, a replicated store, population search, broadcast, and filtering against hard negatives before deployment."
+  - "Autoimmunity is overfitting with the costly error reversed, so an immune intelligence could only grow by generalising safely. Speculation: in a sessile, chemical niche it might."
 tags:
   - essay
   - speculation
@@ -17,210 +17,284 @@ tags:
   - computation
 revisions:
   - "2026-05-15"
+license: CC-BY-4.0
 ---
 
-## I. The immune system is already an information system
+## I. A morning in the Chemclave
 
-Like the nervous system, the immune system runs its own transport infrastructure through the body — lymphatic vessels, the bloodstream, chemical gradients, migrating cells, and nodes where information converges for processing. It is a distributed computational network, nearly as intricate as the brain, with learning, memory, and online adaptation of its own. It simply didn't turn into a general-purpose intelligence.
+Picture a warm, mineral-rich vent on the deep sea floor, in the dark, with a thick soup of life boiling up around it. Call it the Chemclave.
 
-Why not — and what would it look like if it had? The question factors into four:
+![]({{site.baseurl}}/assets/intelligent-immune/Chemclave.png)
 
-1. What computational capabilities does an intelligent agent need?
-2. What physical budgets does every biological implementation pay?
-3. What environmental pressures select for which implementation, and in what order?
-4. How does that path shape the *flavour* of the resulting intelligence?
+Anchored in the middle of it is a large, soft, colonial thing that does not move. It has no eyes, no muscles and no brain. Call it Luminaria. It has no sunrise. It has the vent, which surges and settles, and that is its day.
 
-## II. What an intelligent agent needs
+A clump of unfamiliar protein drifts in. Food or threat? Prospector cells swallow samples and take them apart. Nothing in the library matches exactly. Most of the pieces look like nutrients. One short stretch looks a little like part of a toxin it met four hundred years ago.
 
-Strip it to the minimum. Any learning agent has to:
+The payoff is high and the risk is low but not zero. So it eats, carefully. It makes enzymes cut to fit the protein. In a sandbox, it starts evolving an antidote to the toxin it suspects, in case. And it digests the first mouthful in a sealed compartment, ready to seal it for good if something nasty comes out.
 
-- **Sense** — extract relevant features from a high-dimensional environment.
-- **Remember** — persist useful information across time, against a substrate that's always turning over.
-- **Generalise** — apply learned patterns to novel input.
-- **Predict** — build forward models good enough to act on.
-- **Act** — influence the world and close the loop.
-- **Model itself** — separate self from environment, so the first five don't get confused.
+Luminaria is thinking. It is doing it with something like an immune system.
 
-Everything else is plumbing. The interesting design questions sit at each of these six points: what's the mechanism, and what does it cost?
+## II. Could this exist?
 
-## III. The three budgets every biological design pays
+Our own immune system is already an information system. Like the nervous system, it has its own transport network through the body: lymphatic vessels, the bloodstream, chemical gradients, migrating cells, and nodes where information is brought together. It learns, it remembers, and it adapts while running. It did not turn into a general-purpose intelligence.
 
-Every living system is priced against the same three budgets — **energy, time, and space** — and the two substrates pay them very differently. The idea of pricing biological designs in common currencies is broader than any one treatment; Sterling & Laughlin's *Principles of Neural Design* is the clearest worked example for the nervous system[^sterling].
+Why not? And what if it had?
 
-**Energy.** Every signal sent, bit stored, and molecule synthesised costs ATP. An organism's information budget is capped by its metabolic budget, so the unit that matters is bits per joule. The human brain is ~2% of body mass but burns ~20% of basal metabolism, most of it on the Na⁺/K⁺ ATPases that restore ion gradients after every action potential[^attwell]. The immune system pays differently: synthesising a cytokine or antibody is expensive once, but the molecule then amortises across every cell that binds it. One system pays per message *delivered*; the other pays per message *type*. If you need a high rate of one-off messages, dedicated wiring is cheaper per bit. If your useful messages repeat and spread across many receivers, broadcast is cheaper.
+This is a what-if, and I think a plausible one. To get back to Luminaria honestly I'll take it in steps.
 
-**Time.** A predator's strike takes a few hundred milliseconds; dodging it demands signalling on tens of milliseconds. A bacterial infection takes hours to days to become dangerous; an antibody response that matures over a week is still fast enough. The signalling infrastructure has to match the timescale of the decisions it supports — otherwise you pay for speed you can't use, or you're too slow for the threats you face.
+1. What does an intelligent agent need to be able to do?
+2. What does every biological design have to pay for?
+3. How do nerves and immune cells each solve the same problems, and why so differently?
+4. Where would the immune way win, and what would the winner be like?
 
-**Space.** Bodies have finite volume, and wires take up volume. The scaling limit on brains isn't cells but wiring: long-range axons compete with everything else in the skull, which is why connectomes evolved to minimise wire length and why mammalian cortex folds to pack more surface area into a constrained volume. Immune systems don't face this limit. Messages are molecules moving through fluid; "connections" exist only as long as two cells are in contact. The space cost is instead the volume to house and turn over a diverse lymphocyte repertoire (~10¹² cells in an adult) distributed through lymph nodes, spleen, and bone marrow — a cost that doesn't compound with the size or complexity of the receiver pool.
+### What an intelligent agent needs
 
-These three budgets are the substrate-level grammar. What an organism actually evolves depends on which environmental pressures make each capability worth paying for.
+Any learning agent has to:
 
-## IV. Each capability under pressure
+- **Sense**: pick out the relevant features of a complicated environment.
+- **Remember**: keep useful information over time, in a body whose parts are always being replaced.
+- **Adapt and generalise**: get better with experience, and apply what was learned to new cases.
+- **Signal**: move information from where it is sensed to where it is used.
+- **Model itself**: tell self from environment.
+- **Act**: change the world, and close the loop.
 
-For each capability: the pressure, the physics constraint it imposes, and the mechanism that's the only thing left standing once the constraint is taken seriously.
+For each one there are two questions. What is the mechanism, and what does it cost? Nerves and immune cells both do all six. Neither does them for free.
+
+## III. Three budgets
+
+Every living thing pays in **energy, time and space**. This way of looking at biological design I owe to Sterling and Laughlin's *Principles of Neural Design*, which works it through for the nervous system.[^sterling] The two systems spend the three budgets very differently.
+
+**Energy.** Every signal sent and every molecule made costs energy. The human brain is about 2% of body mass and uses about 20% of the body's energy at rest, much of it on pumping ions back across membranes after neurons fire.[^attwell] The immune system pays in another way. Making a signalling molecule is expensive once, and then every cell that meets it can read it. One system pays per message delivered. The other pays per kind of message. If you need a high rate of one-off messages, a wire is cheaper. If the same message is useful to many receivers, broadcasting is cheaper.
+
+**Time.** A predator's strike takes a few hundred milliseconds, and dodging it needs signals that travel in tens of milliseconds. A bacterial infection takes hours or days to become dangerous, and an antibody response that matures over a week is still in time. There is no use paying for speed you cannot use.
+
+How fast can a signal go for free? A molecule spreading by diffusion covers a distance $d$ in a time of about $d^2 / 2D$, where $D$ is its diffusion coefficient. The time grows with the square of the distance. For a small protein in water:[^diffusion]
+
+| Distance | Time by diffusion |
+| :--- | :--- |
+| 10 micrometres (a cell) | about a second |
+| 1 millimetre | about an hour and a half |
+| 1 centimetre | about six days |
+
+So diffusion is a fine way to signal to the cell next door and a hopeless way to signal across a body in a hurry.
+
+**Space.** Bodies have limited room, and wires take up room. What limits a brain is less the number of cells than the wiring between them. Brains are laid out in ways that keep the total wire short. The immune system has no wires. A message is a molecule in fluid, and a connection lasts only as long as two cells touch. What it needs room for is a very large and varied population of cells, kept in lymph nodes, spleen and bone marrow.
+
+## IV. Six capabilities, two answers
+
+The two systems solve the same six problems in different ways. Here is the whole comparison at once. The last column says what each difference looks like in the language of machine learning.
+
+| | Neurons | Immune cells | In learning terms |
+| :--- | :--- | :--- | :--- |
+| Sensing | fast conversion to electricity; few kinds of sensor | binding; a huge random set of receptors | learned read-out of fixed features, against random features with selection |
+| Memory | strengths of connections; fades | cells carrying DNA; lasts decades | weights, against a replicated key-value store |
+| Adapting | change connections in place | mutate, compete, copy | gradient-like updates, against evolutionary search |
+| Signalling | wires | molecules in fluid | point-to-point, against broadcast |
+| Self | running estimate, corrected | filter before release | online correction, against hard negatives before deployment |
+| Acting | muscle; fast, reversible | chemistry; slow, permanent | continuous control, against committed decisions |
+
+The rest of this section goes through the rows. For each one I give the pressure from the environment, the neural answer, the immune answer, and the comparison in learning terms. The aim is to see why each system ended up with the answer it has, because that tells us what an intelligence built from the other column would be good and bad at.
+
+The budgets explain a lot. I don't think they prove that each design was the only one possible, and where I say a design is favoured, I mean it is the cheap one.
 
 ### Sensing
 
-*Pressure.* Organisms have to detect features of their environment. What the environment offers — and what it requires — splits the problem in two:
+**The pressure.** There are two kinds of world to sense.
 
-- **Predator-prey life** runs on mechanical and optical features. A moving target's image translates across the retina at degrees per millisecond, a footfall is a pressure transient tens of milliseconds long, a fly's wingbeat is sub-millisecond. Detect-to-act has to clear in tens of ms — which means signals have to cross body-scale distances (cm) in single-digit ms. The input space is small: a handful of photoreceptor classes, a few mechanoreceptor types, are enough to cover the relevant physics.
-- **Pathogen/chemical life** runs on molecular shapes in extracellular fluid. No speed budget — molecules diffuse on their own slow clock — but the *input space is combinatorial*: thousands to millions of distinct biologically relevant shapes, most never seen by any individual. With ~2×10⁴ genes in the genome, a fixed sensor per shape isn't possible.
+- A world of predators and prey is mechanical and optical. Things move fast, so a signal has to cross a body in milliseconds. But there are few kinds of thing to detect: a handful of light receptors and touch receptors cover it.
+- A world of pathogens is molecular. Nothing needs to be fast. But the variety is enormous: millions of possible molecular shapes, most of which no individual has ever met. The genome has about 20,000 genes, so it cannot hold a separate sensor for each.
 
-The two pressures pick out incompatible physics. Take them in turn.
+**Neurons.** With speed the priority, a sensor's job is to turn something physical into an electrical change at the cell membrane as quickly as it can, because electricity is the only signal fast enough for the rest of the body to use. Hearing does this almost directly: a channel in the membrane is pulled open, within tens of microseconds. Vision goes through a chemical cascade first, and a rod cell takes around a tenth of a second to respond. Later stages, such as the edge detectors in visual cortex, re-code the same fast signal.
 
-*Neural — the speed pressure rules diffusion out, leaving membrane-bound electrical signalling as the only option.* At cm scale, diffusion takes hours (§III). So whatever carries the sensory signal cannot be diffusion. The cell has access to one fast intracellular medium: ion conductance across the membrane, which propagates on millisecond timescales. The job of a neural sensor is therefore to *transduce an external physical quantity into a change in ion conductance, as fast as possible.* The mechanisms are exactly what you'd build under that constraint: rhodopsin's conformational change on photon absorption directly gates ion flow within microseconds; mechanosensitive channels open under membrane tension in microseconds; G-protein-coupled odorant receptors couple binding to ion-channel state in milliseconds. Each is a protein machine optimised for *fast coupling of an external signal to the membrane's electrical state*, because that's the only intracellular currency the rest of the body can read on the required timebase. Downstream stages — local-contrast detectors in retinal ganglion cells, oriented-edge detectors in V1 — re-encode the same fast signal through further conformational machinery, each stage priced against the action-potential budget. The whole architecture is a chain of fast transductions because the predator hasn't waited.
+**Immune cells.** With variety the priority, the sensor is binding. A lymphocyte carries a receptor with a pocket of a particular shape. The weak forces between pocket and molecule (hydrogen bonds, charge, how well the shapes fit) add up to how tightly they stick. Bound or not bound is the output.
 
-*Immune — speed isn't a constraint, but combinatorial breadth is, which rules a neural approach out and forces shape-discriminative binding.* Trying to detect molecular shapes the neural way fails on two fronts. First, you'd need a dedicated receptor protein per shape — but the input space is 10⁶+ and the genome is 10⁴. Second, even if you could encode them, you'd need each detector hardwired to a central processor through a dedicated axon, multiplied across every site in the body where the molecule might appear. Volumetrically impossible; metabolically catastrophic. So neural physics is excluded by the budgets. What remains is the cheapest readout that discriminates 3D shape directly: binding affinity. A lymphocyte's surface receptor has a 3D pocket; the non-covalent forces between pocket and antigen — hydrogen bonding, hydrophobic packing, electrostatics, shape complementarity — sum to a dissociation constant; the cell uses bound-vs-not-bound as a one-bit output. No transduction step (the input is already in the molecular currency), no dedicated wire, no pre-anticipation of which shapes will arrive.
+The receptors cannot be designed in advance, so they are made at random. As each lymphocyte develops, the gene for its receptor is cut and rejoined in a way unique to that cell.[^vdj] One person carries something like a hundred million different receptors, out of a far larger number that could be made. Most never meet anything that fits. But for any new shape, the chance that some cell binds it is high.
 
-That last constraint — pre-anticipation is impossible — forces the random repertoire. The genome cannot encode each receptor; instead, during lymphocyte development the receptor-coding gene is physically rearranged, segments cut and religated to generate a unique receptor per cell, ~10⁹ shapes per individual[^vdj]. Most receptors never encounter a matching antigen, but for any incoming shape the chance of *some* cell binding it is high. The ML analogue is random feature methods: a fixed random projection of input space, with downstream "learning" happening through selection on which projections turn out useful, not through smooth updates to the projection itself.
+**What about smell?** Neurons do sense molecules. We have about 400 kinds of smell receptor, and tell apart a huge number of smells by which combination of them responds.[^smell] So it is not true that neurons can't do broad chemical sensing. I think the difference is narrower. The 400 receptors are fixed in the genome. They cover the space of molecules coarsely and the same way in everyone. An immune receptor can be built in one lifetime for a shape that no ancestor ever met, and then sharpened until it binds that shape and little else.
 
-The two substrates are answers to disjoint constraints. Trying to use one for the other's job breaks the physics: a neural shape-detector array is volumetrically impossible, and a diffusion-based predator-escape system is too slow by orders of magnitude.
+**In learning terms.** Smell is a small fixed set of features with a learned read-out. The immune repertoire is closer to random features: a huge fixed set of random detectors, where learning happens by selecting which detectors to keep and copy.
 
 ### Memory
 
-*Pressure.* Memory bridges time. What kind of bridging the rest of the system needs is what selects the mechanism, and the two systems need very different things.
+**The pressure.** The two systems need different things from a memory.
 
-Neural memory has to support behaviour-on-the-fly:
+- Behaviour needs recall within milliseconds. It needs recall by similarity: yesterday's predator has to be recognised in something slightly different today. And it needs to be written to all the time.
+- Recognising a pathogen years later can be slow, since the threat plays out over days. An exact match is enough. But the memory has to last for decades, which is longer than any protein and longer than most cells.
 
-- **Retrieval has to be fast** — single-digit ms — because the live signal and the retrieved one share a circuit, so the latter must be available within the same processing window.
-- **Generalisation across similar inputs is essential.** A predator pattern from yesterday has to fire on something like-but-not-identical today. Approximate similarity search, not exact match.
-- **Writes are continuous and online**, in flight with the live signal — no separate training phase.
-- **Capacity has to scale with experience** without adding cells.
+**Neurons.** A memory that must be recalled in milliseconds can't be fetched from somewhere else. The neural answer is to make the memory a change in how the circuit responds: strengthen or weaken the connections between neurons. There is no separate recall step. Spreading each memory across many connections also gives recall by similarity, because similar inputs use overlapping connections. The cost is upkeep, and unused memories fade. For behaviour that may be an advantage, since the world changes too.
 
-Immune memory has to support pathogen recognition years later:
+**Immune cells.** Holding a memory actively for fifty years would be very expensive. The immune answer is to store it in the most durable molecule the body has, DNA, and so the unit of memory is a cell that carries the rearranged receptor gene. The cell can be copied to replace losses. Immunity from some vaccines has been measured decades after a single dose.[^memory]
 
-- **Retrieval can be slow** (hours to mount an antibody response is fine — the threat plays out over days).
-- **Exact-match is sufficient.** Each pathogen is its own clone; no blending needed.
-- **Writes are batched** through germinal-centre rounds.
-- **Persistence has to extend across decades** — longer than any protein, longer than most cell lineages.
+**In learning terms.** Neural memory is like the weights of a network: distributed, content-addressed, good at similarity, and overwritten by new learning. Immune memory is like a replicated key-value store: one record per pathogen, exact lookup, many copies, and very durable.
 
-*Neural — the fast-retrieval-with-similarity requirement rules out any "stored elsewhere, fetch on cue" scheme, leaving the memory as a property of the live circuit itself.* If retrieval has to land within the live circuit's own ms-scale processing window, the memory cannot be stored at a separate address and read out — the round-trip cost wouldn't fit. The only physics that meets the constraint is one where the memory *changes how the live circuit responds to inputs.* Synaptic strength does this directly: modify the gain on existing connections and the circuit's response to a given input changes, with no retrieval step. Distributing memory across many synapses (rather than one synapse per memory) buys two more required properties at once — capacity quadratic in cell count, and similarity search for free, because similar inputs activate overlapping subsets of the same synapses. The biochemical implementation — AMPA receptor abundance gated by NMDA-receptor Ca²⁺ influx, with CaMKII autophosphorylation locking in the change — is the chemistry that realises the abstract requirement: local, activity-dependent, continuously writable, read-by-default. The metabolic cost is the price of holding the potentiated state actively, and the corollary is that unused memory fades. For online behaviour, fading is a feature: the statistics of the world shift on the same timescale.
+### Adapting and generalising
 
-*Immune — the decades-long persistence requirement rules out active maintenance, leaving DNA as the only medium and cells as the unit of memory.* Holding information actively for fifty years compounds the metabolic cost at every site, every day. No active-state biochemistry can be afforded over that horizon. The only molecular form that lasts effectively indefinitely without active rewriting is DNA, which forces memory to live in DNA, which forces the unit of memory to be a cell carrying that DNA. The cell can then be replicated to replace losses, indefinitely, at the per-cell cost of slow homeostatic cytokine support (IL-7, IL-15). Yellow-fever-specific T cells have been detected 50+ years after a single vaccination[^yellowfever]. Generalisation across similar inputs isn't required (each clone is a separate sufficient memory), and retrieval latency isn't required (the response unfolds over days anyway), so the substrate doesn't have to provide them — and doesn't.
+**The pressure.** The world keeps producing variants. To improve, a system has to change something in response to how well it did. Which part should change? This is the credit assignment problem. Two things decide how it can be solved: whether the part to be changed can be addressed individually, and whether an error signal can physically reach it.
 
-The two strategies are matched, point-for-point, to what each system actually needs. Trying to use immune-style memory for behaviour gives you exact-match recall on hour-long latencies; trying to use neural-style memory for fifty-year pathogen recognition exceeds any plausible metabolic budget.
+**Neurons.** The wires that carry signals can also carry the information needed to learn. A connection can be strengthened when the cells on both sides are active together. Turning that local rule into learning for the whole network needs some signal about how well things went, and wires and broadcast chemicals such as dopamine can deliver one. How the brain does this is not settled.
 
-### Generalisation and adaptation
+**Immune cells.** With no wires, there is nothing for an error signal to travel along. So the unit of change is the whole cell, and credit is assigned by who gets to reproduce. An activated B cell enters a structure called a germinal centre. There its receptor gene mutates about a million times faster than the rest of the genome.[^shm] The daughter cells compete for a limited supply of the target molecule. Those that bind it better get stronger signals to survive and divide. Over weeks the binding gets tighter, typically by somewhere between ten and a few thousand times. This is clonal selection.[^burnet]
 
-*Pressure.* The world produces variants — new pathogen strains, new predator tactics, new versions of familiar inputs. To improve with experience, the system must update *something* in response to outcomes, which is the credit-assignment problem: which parts to change to do better next time. Two physics questions decide the answer:
-
-- **Is the unit of change individually addressable?** If yes, hill-climb in parameter space. If no, hill-climb in population space — keep good copies, drop bad ones.
-- **Can an error signal physically reach the unit of change?** If the system is wired, yes; if not, only an indirect proxy (binding success, survival) can play the role.
-
-*Neural — wires already exist for signalling (§Signalling), so plasticity along those wires is essentially free.* Once the connectivity infrastructure is paid for, modifying connection gain costs almost nothing extra: the synapse is already there, just change its weight. The local rule is roughly Hebbian — coincident pre- and post-synaptic activity, sensed through NMDA-receptor Ca²⁺ influx, drives strengthening or weakening — and turning this local rule into *global* credit assignment requires error information to reach the synapses that need updating. The wire infrastructure makes that possible: candidate mechanisms include neuromodulatory broadcasts (dopamine, acetylcholine) gating whether local changes consolidate, feedback connections carrying local approximations to error gradients, and energy-based schemes like equilibrium propagation in which the network's settling dynamics implicitly encode a gradient. All of these are *only available because the network is connected* — they're consequences of the same infrastructure that solved signalling.
-
-*Immune — no wires, so an error signal has nothing to travel along, forcing the unit of change to be the whole cell with credit assigned via differential reproduction.* If two cells need to compare receptor quality, they can't exchange a comparison signal directly. The substitute is competition for a shared limiting resource: antigen displayed by follicular dendritic cells. When a B cell is activated, it enters a germinal centre; its receptor gene mutates at ~10⁶× the genomic background rate[^shm]; daughter cells with different mutated receptors compete for limited antigen; higher-affinity binders capture more, receive stronger survival signals, divide more. Over days, binding affinity climbs by two or three orders of magnitude. This is clonal selection[^burnet] — hill-climbing in receptor-sequence space, implemented as differential reproduction because the substrate cannot deliver a per-parameter update.
-
-The pattern is the same in both cases: the credit-assignment algorithm follows from whether wires exist. Where they do, plasticity lives in the wires. Where they don't, plasticity lives in populations.
+**In learning terms.** Neurons adjust parameters in place, which is in the family of gradient descent. The immune system runs an evolutionary search: mutate a population, score each member by how well it binds, keep and copy the best. It needs no gradient and no wiring, and it pays for that in time and in discarded cells.
 
 ### Signalling
 
-*Pressure.* Information has to move from sensors to effectors and between distant cells. Speed × distance × cost together set the budget, and the budget itself comes from the pressures on sensing and action:
+**The pressure.** Information has to get from sensors to effectors. The table in section III sets the terms. Escaping a predator needs centimetres in milliseconds, which diffusion cannot do. An immune response is limited by slow steps elsewhere, such as recruiting cells and making proteins, so signalling faster than seconds buys nothing.
 
-- Predator-prey life needs cm-in-ms latency. Fick's law (§III) excludes diffusion at that scale — a 1 mm diffusion path takes hours.
-- Pathogen response unfolds over hours to days. The rate-limiting steps elsewhere (cell recruitment, protein synthesis, division) are themselves slow, so any signalling faster than seconds buys nothing the rest of the response can use.
+**Neurons.** A neuron sends a self-renewing electrical wave along its membrane, at somewhere between half a metre and a hundred metres a second depending on the fibre. The price is the energy to reset the membrane afterwards, and the room the fibre takes up.
 
-*Neural — diffusion is too slow at body scale, leaving active propagation along a dedicated medium as the only physics that delivers the latency.* The chosen medium is the membrane, threaded with voltage-gated Na⁺ and K⁺ channels. A local depolarisation opens Na⁺ channels; influx further depolarises; a self-propagating wavefront — the action potential — travels at 0.5–120 m/s, set by axon diameter and myelination. The metabolic price for that speed is paid afterward by Na⁺/K⁺ ATPases pumping ions back to restore the gradient (~10⁻¹⁰ J per spike), and upfront by the volume cost of the axon itself. The whole infrastructure exists *because* nothing cheaper meets the latency requirement.
+**Immune cells.** Signals are molecules released into fluid. Diffusion handles short range. The bloodstream, which moves at centimetres a second, and cells that crawl through tissue extend the range. To receive a signal a cell only needs the matching receptor. There is no channel to build. And the vocabulary is large: each signalling molecule is its own word, and the body uses dozens.
 
-*Immune — the latency requirement is slack, so paying for active propagation would be wasted ATP, leaving free diffusion as the cheapest medium that suffices.* For a small protein with *D* ≈ 10⁻⁶ cm²/s, Fick's law gives characteristic time *d²/(2D)*: ~10 μm in a second, ~1 mm in hours, ~1 cm in days[^diffusion]. Bulk transport via the circulatory system (~cm/s) and active cell migration (~10 μm/min in tissue) extend the effective range, keeping round-trip latencies in the seconds-to-hours band — well within the response's own time constants. Reception requires only that a target cell express the matching receptor: no dedicated channel, no pre-existing connection. The infrastructure cost is near zero, and the vocabulary is large for free — each cytokine species is its own "word," with the body using dozens.
+**In learning terms.** A neuron is a point-to-point wire: fast, private, expensive, and fixed in where it goes. An immune signal is a broadcast: slow, cheap, and addressed by content. Whoever has the receptor is listening.
 
-Each substrate is the cheapest physics that meets its latency bar. A neural-style wired system for immune signalling would burn enormous metabolic resources on speed the response can't consume. A diffusion-based system for predator escape arrives hours after the predator.
+### Modelling the self
 
-### Self-modeling
+**The pressure.** A system that can cause damage has to tell self from other. How strictly depends on what a mistake costs.
 
-*Pressure.* A system whose effectors can damage itself has to distinguish self from non-self. How strictly that has to be enforced depends on the cost of a false positive:
+- For the nervous system a mistake about the body is brief. You bump into the wall, the model updates, you carry on.
+- For the immune system a mistake can destroy a tissue. In type 1 diabetes, immune cells kill the cells that make insulin. Recognition leads to destruction, and destruction is not undone.
 
-- For the nervous system, a body-schema error produces a brief mismatch: bump into a wall, update the model, move on. Errors are short-timescale and reversible.
-- For the immune system, a single false positive deletes a tissue. A cytotoxic T cell mistaking β-cells for foreign causes type 1 diabetes; a B cell mistaking myelin causes multiple sclerosis. Recognition leads directly to destruction, and destruction is irreversible. The cost asymmetry between false positive and false negative is inverted from typical learning.
+**Neurons.** Mistakes are cheap, so a running estimate is enough. When the brain sends a command to move, it also predicts what it will feel as a result, and subtracts that out. Only the unexpected gets through. This is the picture in Andy Clark's *Surfing Uncertainty*: the brain is a prediction machine, always guessing its own input and attending to the error.[^clark] The model of the body lives in the same circuits that control it and is corrected all the time.
 
-*Neural — errors are cheap and recoverable, so an online running estimate is sufficient; no special infrastructure is needed.* Motor commands produce efference copies sent to sensory regions; expected re-afferent input is subtracted out, so only unpredicted sensation carries information. A body schema built from proprioception and motor experience maintains a continuously updated estimate of limb positions. The model lives in the same circuits that drive motor control, and updates within the same ms-scale loop — because nothing about the cost structure demands more.
+**Immune cells.** Mistakes can't be afforded, so the filtering happens before anything is allowed to act. Newly made T cells are tested in the thymus against the body's own molecules. Cells that bind self strongly are killed. Cells that cannot even weakly recognise the molecules the body uses to display things are left to die. Only a few percent leave.[^thymus]
 
-*Immune — a single false positive is unrecoverable, ruling out online learning that might mistake self for non-self even once, leaving pre-deployment filtering as the only safe option.* You cannot afford to "learn from the mistake" when the mistake destroys a tissue. The only safe move is to filter the random repertoire *before* any cell can act. The thymus does exactly this: immature T cells are exposed to self-peptides presented on MHC molecules; T cells whose receptors bind above a threshold affinity are induced to apoptose; T cells that bind nothing at all are also eliminated; only T cells that bind *something* but not *self* enter circulation[^thymus]. The computational move — a curated set of hard negatives filtering a candidate population before deployment — is the same shape as contrastive pre-training in ML, but here the contrast set is fundamental to *safety* rather than to performance.
+**In learning terms.** The thymus filters a population of random candidates against a set of hard negatives before deployment. It resembles contrastive training, with one difference: the negatives are there for safety and not for accuracy.
 
-The strictness of the thymic filter is a direct consequence of the cost asymmetry. §V comes back to this — it's the central bound on how far an immune-based intelligence can scale.
+There is a connection here that I like. If the brain is a prediction machine, the immune system has a prediction task of its own, and a more intimate one: a detailed chemical model of *what counts as me*. Every molecule it meets is tested against that model. A molecule that doesn't fit is a prediction error, and has to be judged. Is it a threat, a resource, something harmless, or a part of me that has gone wrong, like a cancer cell?
 
-### Action
+### Acting
 
-*Pressure.* Close the loop in the environment. Two regimes mirror sensing:
+**The pressure.** Mechanical action, such as fleeing or grabbing, runs on the same millisecond budget as fast sensing. Chemical action, such as killing a microbe or calling in other cells, runs over hours and days. There, hitting the right target matters more than speed.
 
-- **Mechanical action** — flee, fight, manipulate — runs on the same ms-to-s budget as fast sensing. Body-scale speed again rules out diffusion; the actuator has to be drivable by a fast wire.
-- **Chemical action** — kill a microbe, recruit a partner cell, alter a microbial community — runs on hours-to-days. Speed isn't bought at any cost, but specificity (kill *this* cell, not that one) and irreversibility (kill = stay killed) often matter more.
+**Neurons.** The actuator is muscle, driven directly by the wire. The whole chain runs in milliseconds, and it is reversible. A muscle relaxes when the signal stops, so the command can be corrected continuously.
 
-*Neural — the mechanical-speed requirement forces an electrically-driven actuator coupled directly to the signalling wire.* The actuator is muscle, and the coupling is engineered for transduction at the same ms timebase as the rest of the system: a motor neuron's action potential releases acetylcholine at the neuromuscular junction; nicotinic receptors on the muscle fibre depolarise; Ca²⁺ release from the sarcoplasmic reticulum binds troponin, exposing actin-myosin binding sites; cross-bridge cycling contracts the fibre. The full chain runs in ms, matching sensing, and is reversible — the muscle relaxes when input stops, so corrective commands can be issued continuously.
+**Immune cells.** The actuators are molecules and cells. Antibodies tag things for destruction. Signalling molecules recruit other cells. Some cells kill their targets directly. This is slow, and much of it can't be undone, which is usually what is wanted. Over longer times the immune system also shapes the body's microbes, for example by choosing which gut bacteria to tolerate.
 
-*Immune — slow chemical effectors are sufficient because the threat timescale is hours-to-days, and irreversibility is acceptable (often desirable) given the nature of the targets.* Antibodies opsonise pathogens for phagocytic uptake; cytokines recruit and activate other immune cells; antimicrobial peptides disrupt microbial membranes; perforin and granzymes induce apoptosis in target cells. Deployment is slow (cytokine-mediated recruitment unfolds over hours) and much of it is irreversible — killed cells stay killed, which is what was wanted. At longer timescales, immune effectors are the organism's main interface for shaping its microbial environment: tuning IgA production to select gut commensals, signalling across the host-microbiome boundary.
+**In learning terms.** Neural action is continuous control with fast feedback. Immune action is closer to a sequence of committed, irreversible decisions, where being wrong is expensive and so the threshold for acting is high.
 
-Neural action projects into rapid, reversible, physical space. Immune action projects into slow, irreversible, chemical space. Each effector matches the timescale and the reversibility profile of the threat it answers.
+The problems are the same for both systems. The materials decide what is cheap, and the environment decides what is worth paying for.
 
----
+## V. It already steers behaviour
 
-Across all six capabilities the argument has the same shape: state the pressure, identify the physics constraint it imposes, and show that the implementation is what's left once the constraint is enforced. The computational problem is substrate-independent; the substrate decides which physics is even available; the environment decides which constraints get applied.
+The immune system is not only a defence. There are real cases of it changing what the whole animal does.
 
-## V. Where the immune path could lead
+- **Feeling ill.** When you are sick you are tired, you lose your appetite and you want to be left alone. The infection doesn't do that directly. Signalling molecules released by immune cells act on the brain and cause it.[^dantzer] It has been argued that this is an organised strategy and not a side effect: rest and fasting help the body fight.[^hart]
+- **Behavioural fever.** Cold-blooded animals can't raise their own temperature. An infected lizard or fish moves somewhere warmer.[^rakus] In one classic experiment, infected desert iguanas kept warm survived better than those kept cool.[^kluger]
+- **Learning to avoid a food.** Mice made allergic to a food learn to avoid it. Two studies found that this depends on antibodies and on immune cells called mast cells.[^florsheim][^plum] The immune system recognises a molecule and the animal's choices change. How the signal gets to the brain is not settled.
+- **Company.** Mice lacking the adaptive half of the immune system have been found to be less sociable, with an immune signalling molecule proposed as the link.[^filiano]
+- **Sneezing and coughing.** In an allergy, histamine acts on nerves in the nose and sets off a sneeze.[^sneeze]
 
-Physics tells us what each substrate *can* do. The environment tells us which capabilities *pay off*, and in what order.
+In every one of these the immune system does not move anything itself. It signals to the nervous system, and the nervous system acts. It borrows the wires. That fits the argument so far: fast action is what the immune side can't do alone. But it does show the immune system deciding something and the animal's behaviour following.
 
-Under the predator-prey regime that shaped animal bodies, neural signalling wins decisively: milliseconds matter, spatial targeting matters, and the volumetric cost of wiring is tolerable. The immune branch simply can't compete on that timescale. That's why general intelligence, in our lineage, evolved on the neural side.
+## VI. How it could get there
 
-But the immune profile — slow, diffusive, shape-specific, durable — matches a different kind of niche: one where threats are combinatorially diverse in shape rather than fast in motion, and where mistakes play out over days rather than seconds. In such a niche, a stepwise path from an extant immune system toward general-purpose computation becomes plausible, one capability at a time.
+Under the predator and prey pressures that shaped animal bodies, neurons are favoured. Milliseconds matter, and the cost of wiring is bearable. I think that is why general intelligence, in our lineage, grew on the neural side.
 
-### A. What bounds the path: the overfitting problem
+The Chemclave is a place where that doesn't hold. Its rules are the other way up.
 
-Every learning system has to balance specificity (recognise only what it's seen before) against generalisation (recognise novel things that resemble what it's seen). In typical ML settings, the two kinds of error cost roughly the same. For the immune system they don't: missing a pathogen that mimics self costs one infection; classifying your own pancreatic β-cells as foreign costs you the organism.
+- **The war is molecular, and it never stops.** The water is full of bacteria, viruses and odd organic molecules. Some are food, some are harmless, many are hostile. Pathogens aren't occasional visitors. They are the environment.
+- **Food is delivered, and dangerous.** Nutrients drift past all day. The problem isn't finding food. It is taking it apart safely.
+- **Moving is pointless.** There is nowhere to run to. The vent is an oasis in a desert. What pays is staying put and being very hard to poison.
+- **The language is molecules.** There is no light and the vent is noisy. The reliable information is in the taste of the water.
 
-Autoimmunity is the immune learner's overfitting problem with the asymmetry inverted — over-generalisation is catastrophic in a way under-generalisation isn't. Evolution keeps the decision threshold conservative as a result.
+This is not pure invention. Real vents have giant tube worms with no mouth and no gut, which live by housing bacteria that turn the vent's chemistry into food. Corals, sponges and mangrove roots run whole communities of microbes by chemical signal. What none of them has is anything like a mind on top.
 
-This is the central constraint on an immune-based intelligence. To generalise further, it has to generalise *safely*: test novel recognition patterns in compartments before deploying them; run them through multiple self-tolerance checkpoints; gate activation on context signals confirming a genuine threat (the costimulatory signals a T cell needs before firing already do this). Calibrated uncertainty and robustness to distribution shift aren't extras on an immune learner; they're load-bearing.
+Here the hero isn't the fast hunter. It is the master biochemist.
 
-### B. A sequence of pressures
+### What holds it back: overfitting, reversed
 
-The first three pressures below are already satisfied in extant immune systems. The later four are nascent — biological implementations exist but are weak — and extrapolating them is what gets to something like general intelligence.
+Every learner trades off being specific against generalising. In most machine learning the two kinds of error cost about the same. For the immune system they don't. Failing to recognise a pathogen costs an infection. Wrongly recognising your own tissue can cost the organism.
 
-**1. A large, varying pathogen population → broad recognition.** VDJ recombination generating a ~10⁹-shape repertoire. Done.
+So autoimmunity is the immune learner's version of overfitting, with the costs the other way round. Generalising too far is the catastrophic error, and the system stays conservative as a result.
 
-**2. Threats that recur over time → long-term memory.** Memory B and T cells. Done.
+I think this is the main limit on an immune intelligence. To generalise further it has to generalise *safely*: try new recognition patterns in a closed compartment first, pass them through several checks against self, and act only when other signals confirm a real threat. T cells already need a second, confirming signal before they act.
 
-**3. Threats that arrive together → associative memory.** If pathogen A reliably precedes pathogen B, priming for B on seeing A pays. Partially present: trained immunity epigenetically primes the innate response to unrelated later challenges for weeks to months[^trained], and cross-reactive T-cell memory provides some antigen-specific linkage. But nothing as rich as the associative learning neurons do. The missing piece is a flexible mechanism for linking specific memory populations. Plausible substrates exist — paracrine signalling between memory compartments, shared epigenetic states, follicular-dendritic-cell scaffolds co-presenting related antigens — but would need to scale into general-purpose associative machinery.
+So Luminaria starts out as an empiricist. It doesn't theorise about a strange molecule. It walls it off and pokes it.
 
-**4. Rapidly-evolving threats → generalisation to novel variants.** Fast-mutating pathogens defeat exact-match memory. The biological answer is broadly-neutralising antibodies — receptors binding regions conserved across variants. They exist (notably against HIV and influenza) but are rare and take years to develop, because the conserved pathogen region often resembles self, and the generalised receptor has to be shepherded past tolerance checkpoints by iterated germinal-centre rounds on variant antigens. This is the specificity/generalisation tradeoff made concrete: the system *can* generalise, but only via costly pathways that bleed off autoreactive variants along the way. Routine generalisation would require this machinery scaled up — parallel lineages with separate self-tolerance thresholds, or architectural separation of "exploratory" and "deployed" recognition.
+### A ladder of pressures
 
-**5. Temporally structured environment → prediction.** Pathogens on seasonal or diurnal schedules select for pre-emptive defence. The immune system already cycles weakly on a 24-hour clock — neutrophil traffic, cytokine production, and response intensity all vary with circadian rhythm. Extending to longer and richer periodicity requires plugging environmental sensors into the regulatory networks that already gate immune activation. Mechanistically, the wiring is already there.
+The first two rungs are met by immune systems today. The rest exist weakly, and extending them is the speculation.
 
-**6. Novel chemistry → sandboxed experimentation.** An organism confronting unknown molecules benefits from testing them in isolated compartments before committing systemically. Germinal centres already do exactly this at the receptor level — a protected sandbox for directed evolution on receptors. Generalising the same principle to other machinery (digestive enzymes, signalling molecules) is an architectural change, not a new mechanism.
+1. **Many kinds of pathogen: broad recognition.** The random receptor repertoire. Done.
+2. **Threats that come back: long-term memory.** Memory cells. Done.
+3. **Threats that arrive together: association.** If pathogen A usually comes before B, it pays to prepare for B on seeing A. A little of this exists. After some infections, parts of the immune system stay on a raised footing against unrelated threats for weeks to months.[^trained] Nothing like the associative learning of neurons, though. This is the rung I find hardest to imagine.
+4. **Fast-changing threats: generalising to new variants.** Exact-match memory fails against a pathogen that mutates quickly. The answer is antibodies that bind a part of the pathogen which doesn't change. They exist, against HIV and influenza, but only a minority of infected people make them, and they take years to develop. One reason is that the unchanging parts often resemble self, so such antibodies run into the safety checks.
+5. **A world with rhythms: prediction.** Immune activity already varies over the day. A vent that pulses, or a bloom of bacteria that arrives every season, would reward preparing in advance.
+6. **New chemistry: experiments in a sandbox.** A germinal centre is already a protected place for trial and error on receptors. Luminaria uses the same trick on everything: enzymes, toxins, signals.
+7. **Shaping the surroundings: acting towards a goal.** Releasing molecules to suppress competitors or attract partners means choosing an action by its predicted result. That needs a memory linking actions to outcomes, which is rung 3 pointed outwards.
 
-**7. Proactive niche construction → goal-directed action.** Shaping the environment — secreting molecules to suppress competitors, recruit symbionts, remodel local chemistry — requires selecting actions from predicted outcomes. Elements exist: biofilm formation, quorum sensing, host-microbiome signalling. What's absent is an explicit forward model — "if I secrete X, [Y] falls, and the consortium I prefer will thrive." Building one requires associating action with outcome via memory, which is capability (3) pointing outward rather than inward.
+Climb all seven and you have most of what a learning agent needs.
 
-Run the full sequence and you have diverse recognition, long-term memory, associative memory, motif-level generalisation, prediction, sandboxed experimentation, and goal-directed action. Most of what any learning agent needs.
+## VII. What Luminaria can do
 
-### C. Where the niche is
+Back to the creature. For each ability, the real thing it grows from.
 
-The immune route to general intelligence gets selected for only where:
+**It designs drugs.** Luminaria meets a new toxin. It takes a sample into a sealed compartment, picks its nearest existing antidote, mutates the gene for it a few thousand ways, keeps the variants that bind best, and repeats. A day later it has a custom molecule. *The real version:* this is what your germinal centres do with antibodies. And the method is general. Animals can raise antibodies against man-made chemicals that never existed in nature.
 
-- The dominant selection pressure is molecular, not mechanical — pathogens, symbionts, and chemical resources matter more than predators and prey.
-- Macroscopic movement is unhelpful: sessile, colonial, or ultra-slow lifestyles.
-- The environment is dense with molecular information and temporally structured, so prediction and memory pay off.
-- Threats arrive in combinatorial diversity, forcing continued investment in recognition breadth.
+**It eats almost anything.** A strange, half-poisonous food arrives. Luminaria sends exploratory enzymes, reads off what the pieces are, and evolves a way to digest it, with the antidote ready in case. *The real version:* your liver's detoxifying enzymes already handle compounds no ancestor met, by being broad and sloppy. Luminaria's are aimed.
 
-Real-world analogues that meet most of these: hydrothermal vent communities, coral holobionts, bivalve-chemosymbiont systems, mangrove root microbiomes, deep biofilms. These already host sophisticated chemical signalling and ecological engineering. What they lack — and what the sequence above would have to provide — is centralised model-based decision-making layered on top.
+**It lies, chemically.** By choosing which molecules to wear on its surface it can look like nothing at all, or like a friend, or like food. *The real version:* parasites do this to us. Some coat themselves in their host's own molecules. Some caterpillars smell enough like ant larvae to be carried into the nest and fed.
 
-## VI. The flavour of an immune-branch intelligence
+**It farms.** It releases molecules that feed the microbes it wants and poison the ones it doesn't, and keeps gardens of bacteria that make things it can't. *The real version:* leafcutter ants grow a fungus and carry bacteria that make antibiotics to protect it. Your own gut does a quieter version, choosing which bacteria to tolerate.
 
-What would such an organism actually be? Not what our nervous system does well. Real-time motor control, fast sensory discrimination, predator evasion — the physics rule them out.
+**It reads the water.** It tells apart thousands of kinds of molecule at vanishing concentrations, and notices when the mix changes. A faint trace means the vent is about to surge, or that a virus is upstream. *The real version:* the receptor repertoire, plus the daily rhythms immune systems already keep.
 
-What it *would* do is the chemistry of its environment, at scale and over time. Discriminate thousands of molecular species. Maintain self-integrity across centuries. Design and deploy novel compounds via directed evolution. Engineer its microbial neighbourhood strategically rather than reactively. Its agency runs on minutes-to-days time constants, with memory stretching to decades. It wouldn't dart, grab, or flinch; it would cultivate, synthesise, and remember.
+**It doesn't get old.** Much of ageing is damage that goes unrepaired and cells that go wrong. An organism whose whole talent is spotting what is not right and replacing it could keep itself going for a very long time. *The real version:* some deep-sea corals and sponges are thought to be thousands of years old. And if you can live that long, learning all the while, there is less reason to reproduce. Luminaria may be less a species than a library.
 
-The recurring idea: the computational needs don't change. Sensing, memory, generalisation, prediction, action, self-modeling — any learner has to solve all six. The substrate decides what's cheap. The environment decides which capabilities are worth paying for, and in what order. Neurons win on speed and spatial precision; immune cells win on molecular specificity, durability, and freedom from wire constraints. Intelligence is what you get when something has to solve the whole list.
+**It hands down what it knows.** When it does bud off a piece, the piece carries a share of its memory. *The real version:* bacteria store fragments of the viruses that attacked them in their own DNA, and their descendants inherit the list. Mothers pass antibodies to their babies.
 
----
+## VIII. The rest of the day
 
-**References**
+We left Luminaria at breakfast, eating something new very carefully.
 
-[^sterling]: Sterling & Laughlin, *Principles of Neural Design*, MIT Press, 2015.
-[^attwell]: Attwell & Laughlin, "An Energy Budget for Signaling in the Grey Matter of the Brain", *JCBFM* 21(10), 2001.
-[^diffusion]: Diffusion time scales as d²/(2D); in tissue, effective D is typically an order of magnitude lower than in water because of obstacles and binding, so these are optimistic.
-[^yellowfever]: Akondy et al., *Nature* 552, 2017 — yellow-fever-specific memory T cells traced in humans decades after a single vaccination.
-[^burnet]: Burnet, "A modification of Jerne's theory of antibody production using the concept of clonal selection", *Australian Journal of Science* 20, 1957.
-[^vdj]: Estimates vary with how junctional and pairing diversity are counted; ~10⁹ is a conservative figure for the measured circulating repertoire in an adult, with theoretical potential ~10¹¹ or higher.
-[^thymus]: Klein et al., "Positive and negative selection of the T cell repertoire", *Nat. Rev. Immunol.* 14, 2014.
-[^shm]: Somatic hypermutation runs at ~10⁻³ per base per cell division in germinal centres, vs. ~10⁻⁹ for most of the genome.
-[^trained]: Netea et al., "Trained immunity: A program of innate immune memory in health and disease", *Science* 352, 2016.
+**Midday.** Luminaria has a project. It needs molybdenum, a trace metal that one of its key enzymes can't work without, and there is never enough. For some decades it has been improving the molecule it uses to grab molybdenum from the water. Version 7.1 is the standard. Today it field-tests version 7.2.
+
+Fabricator cells make a batch. Prospectors carry 7.1 and 7.2 to a molybdenum-rich corner of the Chemclave and report back. The result: 7.2 grabs the metal 15% faster and falls apart sooner in the hot, acid water. Luminaria notes it and starts on 7.3, which should keep the speed of one and the stability of the other. It is running a research and development department, staffed by itself. (Real soil bacteria do release molecules that grab molybdenum for them. They just don't iterate on the design.)
+
+**Afternoon.** Sensor cells at the edge pick up a virus. It is a known one, with something new in it. The stockpiled defences go out at once and hold the line. Meanwhile samples go to the sandboxes, where the stored design for the old defence is mutated and tested against the new virus. A better one turns up. The fabricators make it in bulk. Repair cells patch what was damaged and take apart the cells that were lost.
+
+Then the important step. The new design goes into memory cells, and the virus's new signature goes into the library. It will not need to work this out again.
+
+**Evening.** The vent settles. Luminaria consolidates. The new protein is now food. Chelator 7.2 is a dead end, with a lesson in it. The virus is one step further along a path Luminaria can begin to predict. It moves some resources to the chelator project, and starts something new: a scavenger cell tuned to a rare metal it has been running short of.
+
+Then it does it all again, for another thousand years.
+
+## IX. What it is like
+
+It is not good at what our nervous system is good at. It has no fast movement and no quick reactions. It wouldn't dart, grab or flinch. It would cultivate, synthesise and remember.
+
+And I wonder what it would be like to be it. If our sense of self comes from a brain predicting its own body, Luminaria's would come from predicting its own chemistry. Its whole existence is one question, asked of every molecule, all the time: is this me?
+
+Maybe that is enough to build a self on. It would be a strange kind of self-awareness, made out of the constant business of telling what it is from what it isn't. I don't know if that counts. I like the idea.
+
+## Questions
+
+- Why don't we see this kind of intelligence? One guess is that it would be slow to evolve. A neural learner can try something and see the result within a second. An immune learner's trials take days, so it gets far fewer in a lifetime, and the long-lived, slow organisms that suit it have long generations too. Is that enough to explain it?
+- Is there a seventh capability I have missed? Planning? Attention?
+- With no wires, can a system bind information together, so that this smell goes with that place? What would stand in for a synapse? Immune cells do make brief, specific contacts with each other, which immunologists call immunological synapses.
+- Could an immune intelligence have anything like a central model, or would it always be a population with no one in charge?
+- Would safe generalisation be enough, or does intelligence need the freedom to be wrong cheaply?
+- Plants have immune systems, no neurons, and don't move. Are they a counter-example, or the first step?
+- What would machine learning built this way look like: random features, selection, broadcast signals, and a filter against harm before anything is deployed?
+
+***
+
+[^sterling]: Sterling, P., & Laughlin, S. (2015). *Principles of Neural Design*. MIT Press.
+[^attwell]: Attwell, D., & Laughlin, S. B. (2001). An Energy Budget for Signaling in the Grey Matter of the Brain. *Journal of Cerebral Blood Flow & Metabolism, 21*(10), 1133-1145.
+[^diffusion]: With a diffusion coefficient of 10⁻⁶ cm² per second. In tissue it is lower, because of obstacles and binding, so these times are optimistic.
+[^vdj]: This is called V(D)J recombination. Measured counts of distinct T cell receptors in one person are around 10⁸. Estimates of how many are possible start above 10²⁰.
+[^smell]: Malnic, B., Hirono, J., Sato, T., & Buck, L. B. (1999). Combinatorial Receptor Codes for Odors. *Cell, 96*(5), 713-723.
+[^memory]: Hammarlund, E., et al. (2003). Duration of antiviral immunity after smallpox vaccination. *Nature Medicine, 9*(9), 1131-1137.
+[^shm]: Somatic hypermutation runs at about 10⁻³ per base per cell division, against about 10⁻⁹ for most of the genome.
+[^burnet]: Burnet, F. M. (1957). A modification of Jerne's theory of antibody production using the concept of clonal selection. *Australian Journal of Science, 20*, 67-69.
+[^clark]: Clark, A. (2016). *Surfing Uncertainty: Prediction, Action, and the Embodied Mind*. Oxford University Press.
+[^dantzer]: Dantzer, R., O'Connor, J. C., Freund, G. G., Johnson, R. W., & Kelley, K. W. (2008). From inflammation to sickness and depression: when the immune system subjugates the brain. *Nature Reviews Neuroscience, 9*(1), 46-56.
+[^hart]: Hart, B. L. (1988). Biological basis of the behavior of sick animals. *Neuroscience & Biobehavioral Reviews, 12*(2), 123-137.
+[^rakus]: Rakus, K., Ronsmans, M., & Vanderplasschen, A. (2017). Behavioral fever in ectothermic vertebrates. *Developmental & Comparative Immunology, 66*, 84-91.
+[^kluger]: Kluger, M. J., Ringler, D. H., & Anver, M. R. (1975). Fever and survival. *Science, 188*(4184), 166-168.
+[^florsheim]: Florsheim, E. B., et al. (2023). Immune sensing of food allergens promotes avoidance behaviour. *Nature, 620*, 643-650.
+[^plum]: Plum, T., et al. (2023). Mast cells link immune sensing to antigen-avoidance behaviour. *Nature, 620*, 634-642.
+[^filiano]: Filiano, A. J., et al. (2016). Unexpected role of interferon-γ in regulating neuronal connectivity and social behaviour. *Nature, 535*(7612), 425-429.
+[^sneeze]: Baraniuk, J. N., & Kim, D. (2007). Nasonasal reflexes, the nasal cycle, and sneeze. *Current Allergy and Asthma Reports, 7*(2), 105-111.
+[^thymus]: The figure of a few percent is from mice. Klein, L., Kyewski, B., Allen, P. M., & Hogquist, K. A. (2014). Positive and negative selection of the T cell repertoire: what thymocytes see (and don't see). *Nature Reviews Immunology, 14*(6), 377-391.
+[^trained]: Netea, M. G., et al. (2016). Trained immunity: A program of innate immune memory in health and disease. *Science, 352*(6284), aaf1098.

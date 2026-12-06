@@ -15,6 +15,7 @@ tags:
   - luck
   - philosophy
   - epistemology
+license: CC-BY-4.0
 ---
 
 ![]({{site.baseurl}}/assets/conductor.png)

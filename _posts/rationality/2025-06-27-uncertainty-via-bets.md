@@ -16,6 +16,7 @@ tags:
   - uncertainty
   - probability
   - philosophy
+license: CC-BY-4.0
 ---
 
 Probability is usually explained in one of two ways.

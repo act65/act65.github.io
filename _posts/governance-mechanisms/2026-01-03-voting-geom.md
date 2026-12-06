@@ -20,6 +20,7 @@ revisions:
   - "2026-02-15"
   - "2026-05-25"
   - "2026-08-15"
+license: CC-BY-4.0
 ---
 
 Before a voting system can add up what people want, it has to record what they want. The ballot is the recording device, and it can only hold so much. When it holds less than the electorate's range of opinion, the people it fails to record are not a random sample. They are the small groups whose mix of views cuts across the main political dividing line. This post outlines that argument and what I'll call the right to be heard: everyone should be able to cast a vote that says what they mean.

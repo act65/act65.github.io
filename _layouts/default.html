@@ -12,6 +12,8 @@
     <!-- External includes for metadata, math rendering, etc. -->
     {% comment %} Includes additional meta tags, possibly for social media or SEO {% endcomment %}
     {% include meta.html %}
+    {% comment %} Scholarly metadata and licence link, for posts that ask for them {% endcomment %}
+    {% include citation-meta.html %}
     {% comment %} Includes MathJax for rendering LaTeX math formulas {% endcomment %}
     {% include mathjax.html %}
 
