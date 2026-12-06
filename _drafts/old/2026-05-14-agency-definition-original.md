@@ -1,10 +1,10 @@
 ---
-title: Agency as the candidate objective
+title: Agency as the candidate objective (original)
 subtitle: Deriving a social utility function from four toy worlds
 layout: post
 categories:
     - economic
-permalink: /governance-mechanisms/agency/
+permalink: /governance-mechanisms/agency-original/
 description: "Deriving a social utility function from four toy worlds. Two drivers want the last parking space."
 takeaways:
   - "Anonymity, monotonicity, continuity, separability, Pigou-Dalton and difficulty invariance force the social objective to be a sum of log ratios of goal-achievement probability versus a no-institution baseline."
@@ -20,6 +20,8 @@ tags:
   - philosophy
 license: CC-BY-4.0
 ---
+
+<!-- Superseded Dec 2026 by the rewrite at _drafts/governance-mechanisms/2026-05-14-agency-definition.md. This is the earlier AI-drafted version, kept for reference. -->
 
 Two drivers want the last parking space. Whatever rule the car park runs, one of them will not get it — and how the rule distributes that disappointment is the entire content of "the car park should serve its users well." A lottery and first-come-first-served produce identical totals and different societies.
 

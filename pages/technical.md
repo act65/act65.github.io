@@ -34,8 +34,6 @@ Games, music tools, fiction and philosophy are on the [non-technical]({{ site.ba
 ## Technical writing highlights
 
 **Governance and AI**
-- [Designing behind the veil]({{ site.baseurl }}/governance-mechanisms/): a research programme linking political philosophy, governance and AI safety through mechanism design. *If you can't write down what a society should want, what do you build instead?*
-- [Minimality from uncertainty]({{ site.baseurl }}/minimality-from-uncertainty/): how much should a constitution rule out before anyone can learn?
 - [The Geometry of Governance]({{ site.baseurl }}/voting-geom/): vote aggregation as a rate–distortion problem.
 - [Global coordination problems via game theory]({{ site.baseurl }}/agi-game/): why AGI is not like climate change.
 
@@ -48,4 +46,4 @@ Games, music tools, fiction and philosophy are on the [non-technical]({{ site.ba
 - [Score functions, denoising and diffusion]({{ site.baseurl }}/scoredd/): diffusion is stacked denoising score matching.
 - [Typicality]({{ site.baseurl }}/typicality/): in high dimensions, typical is unintuitive.
 - [The behaviour of neural flows]({{ site.baseurl }}/si-in-practice/): why networks struggle with simple flows.
-- [Bayesian Belief Bellman equations]({{ site.baseurl }}/bbb-ids/): a non-standard introduction, with information-directed sampling.
+- [The Bayesian Bellman equation]({{ site.baseurl }}/bbb-ids/): planning when you don't know the rules, through three small mazes solved exactly.

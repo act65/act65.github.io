@@ -1,10 +1,10 @@
 ---
-title: Designing behind the veil
+title: Designing behind the veil (original)
 subtitle: How to choose institutions when you don't know what people will want
 layout: post
 categories:
     - economic
-permalink: /governance-mechanisms/
+permalink: /governance-mechanisms-original/
 description: "How to choose institutions when you don't know what people will want. Every answer anyone has given to \"what should society maximise\" was written by..."
 takeaways:
   - "Betting a durable institution on a substantive conception of the good is a bad bet, mainly because whoever writes the specification writes their own preferences into it."
@@ -21,6 +21,8 @@ tags:
   - philosophy
 license: CC-BY-4.0
 ---
+
+<!-- Superseded Dec 2026 by the rewrite at _drafts/governance-mechanisms/2026-05-14-framework.md. This is the earlier AI-drafted version, kept for reference. -->
 
 Every answer anyone has given to "what should society maximise" was written by someone who then turned out to be in it. Salvation of souls, the workers' paradise, aggregate happiness, the coherent extrapolated volition of humanity — each was proposed by people whose own preferences the answer conspicuously served, and each has aged badly in a characteristic way.
 
