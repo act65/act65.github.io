@@ -1,0 +1,58 @@
+---
+layout: null
+permalink: /llms.txt
+sitemap: false
+---
+{%- comment -%}
+  An index of the blog for language models, following https://llmstxt.org.
+  Built entirely from frontmatter, so it never needs editing by hand:
+    - topics come from the theme pages in pages/categories/ (title, description, filter_tags)
+    - posts come from _posts/<section>/, newest first, with `description` and `takeaways`
+  To add a post section, add a "folder|Heading" entry to `sections` below.
+{%- endcomment -%}
+{%- assign sections = "technical-posts|Technical posts (machine learning, mathematics, research)
+tutorials|Tutorials
+governance-mechanisms|Governance mechanisms (voting, institutions, mechanism design)
+rationality|Rationality and epistemics
+eaadjacent|EA-adjacent
+personal-posts|Essays and personal posts
+inbetween-posts|In-between posts (shorter notes and sketches)
+ibuiltathing|Things I built
+papers|Papers
+fiction|Fiction" | split: "
+" -%}
+# {{ site.name }}
+
+> {{ site.description }}. The personal blog of Alexander Telfar ({{ site.url }}): essays, sketches and formal write-ups on machine learning, mathematics, probability, economics, mechanism design, politics, ethics and philosophy, plus some fiction.
+
+Each post below is listed as `[title](url) (date): description`, followed by its main takeaways — the claims or conclusions the post argues for, in brief. Tags `sketch`, `essay` and `formalised` indicate how worked-out a post is.
+
+## Topics
+
+Theme pages that collect posts across sections:
+{% assign topics = site.pages | where_exp: "p", "p.layout == 'category_listing'" | sort: "title" %}
+{%- for t in topics %}
+- [{{ t.title }}]({{ site.url }}{{ t.url }}): {{ t.description }}
+{%- endfor %}
+{% for entry in sections %}
+{%- assign parts = entry | split: "|" -%}
+{%- assign prefix = "_posts/" | append: parts[0] | append: "/" -%}
+{%- assign section_posts = site.posts | where_exp: "p", "p.path contains prefix" -%}
+{%- if section_posts.size > 0 %}
+
+## {{ parts[1] }}
+{% for post in section_posts %}
+- [{{ post.title }}]({{ site.url }}{{ post.url }}) ({{ post.date | date: "%Y-%m-%d" }}): {{ post.description | default: post.subtitle }}
+{%- if post.tags.size > 0 %} Tags: {{ post.tags | join: ", " }}.{% endif %}
+{%- for t in post.takeaways %}
+  - {{ t }}
+{%- endfor %}
+{%- endfor %}
+{%- endif %}
+{%- endfor %}
+
+## Optional
+
+- [About]({{ site.url }}/about/)
+- [CV]({{ site.url }}/cv/)
+- [All posts, newest first]({{ site.url }}/posts/)
