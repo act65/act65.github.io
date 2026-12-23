@@ -5,11 +5,11 @@ layout: post
 permalink: /alien-treaty/
 categories:
     - fiction
-description: "A Story of First Contact, Good Intentions, Discrimination and Lost Heritage. In Aotearoa New Zealand, the Treaty of Waitangi (Te Tiriti o Waitangi), signed..."
+description: "A first-contact story modelled on Te Tiriti o Waitangi. A linguist helps write the human text of a treaty, and spends fifty years finding out which text was law."
 takeaways:
   - "A first-contact story modelled on Te Tiriti o Waitangi: when a treaty exists in two non-equivalent texts, the stronger party's version is the one that binds."
-  - "Well-meaning, paternalistic 'optimisation' can erase a culture without malice, through small helpful changes no one notices."
-  - "Preserving a culture as archived artifacts is not keeping it alive; culture is lived practice, not data."
+  - "Equal treatment under a standard built for someone else is not equal. Given 'all the rights and duties' of Federation citizens, every human turns out to be a minor."
+  - "Keeping a culture as a record is not the same as keeping it. But the record may be all that is left to start again from."
 tags:
   - fiction
   - historical
@@ -21,17 +21,1158 @@ tags:
   - society
   - historical-fiction
 license: CC-BY-NC-4.0
+image: /assets/alien-treaty/cover.jpg
 ---
 
-## Foreword
+<style>
+.gloss {
+  border-bottom: 1px dotted #b0744a;
+  cursor: help;
+  position: relative;
+  text-decoration: none;
+}
+.gloss[data-tip]:hover::after,
+.gloss[data-tip]:focus::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a2620;
+  color: #f5e9d0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.82em;
+  font-style: normal;
+  font-weight: normal;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  white-space: normal;
+  max-width: 320px;
+  width: max-content;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  pointer-events: none;
+  line-height: 1.4;
+  text-align: left;
+}
+.gloss[data-tip]:hover::before,
+.gloss[data-tip]:focus::before {
+  content: '';
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%) translateY(5px);
+  border: 5px solid transparent;
+  border-top-color: #2a2620;
+  z-index: 100;
+}
+pre.doc { overflow: visible; }
+.reader-note {
+  font-size: 0.9em;
+  color: #888;
+  font-style: italic;
+  border-left: 3px solid #b0744a;
+  padding: 6px 12px;
+  margin: 16px 0;
+  background: rgba(176,116,74,0.06);
+}
+</style>
 
-In Aotearoa New Zealand, the Treaty of Waitangi (Te Tiriti o Waitangi), signed in 1840 between the British Crown and numerous Māori rangatira (chiefs), remains a cornerstone of the nation's identity and a subject of ongoing, vital debate. Recent discussions, such as those surrounding proposed 'Treaty principles bill', highlight its enduring significance and the complexities of its interpretation and application.
+<p style="text-align:center"><img src="{{ site.baseurl }}/assets/alien-treaty/cover.jpg" alt="Cover: a world with a koru unfurling inside it, half in ink on paper and half in blocks of light, signed twice" style="max-width:min(100%, 420px); height:auto;"></p>
 
-This story, "The Treaty of Wai-terra", draws thematic inspiration from Te Tiriti o Waitangi, attempting to explore, in a first-contact themed science-fiction, some of the dynamics surrounding its drafting, its differing interpretations, and its profound, often devastating, consequences for Māori. The parallel is, of course, imperfect. The historical reality of colonialism, particularly the actions of the British Crown and settlers in New Zealand, involved deliberate strategies of dispossession, military force, legal manipulation, and systematic oppression aimed at undermining Māori sovereignty (tino rangatiratanga), and alienating them from their lands (whenua), language (te reo Māori), and cultural treasures (taonga).
+<p class="reader-note">Phrases with a dotted underline carry a hover-tip (tap on mobile). Each gives the Māori, or the moment in New Zealand's history, that the line is borrowed from. There is an afterword on the history at the end.</p>
 
-The Treaty itself is a complex document, most notably existing in two versions – one in English and one in Māori – which are not direct translations of each other. Key concepts diverged significantly: where the English text speaks of Māori ceding "sovereignty," the Māori text refers to granting "kawanatanga" (governance or governorship), with many rangatira understanding that they retained tino rangatiratanga. Similarly, the guarantee of "undisturbed possession" of "properties" in English differed from the Māori text's assurance of tino rangatiratanga over "o ratou wenua o o ratou kainga me o ratou taonga katoa" (their lands, their villages, and all their treasures – a term encompassing far more than mere physical property, including language, cultural practices, and sacred knowledge). These differences in understanding and intent laid the groundwork for generations of conflict, grievance, and loss.
+## First Light
 
-This story portrays the Galactic Federation as largely well-meaning, albeit culturally insensitive and operating from a position of immense power. This reflects a facet of colonial history where many individual colonizers, and indeed the imperial apparatus itself, often operated under a paternalistic belief in their own civilizing mission, earnestly convinced they were bringing progress, order, and salvation to peoples they deemed "less advanced." The Federation in this narrative genuinely believes it is aiding humanity's advancement, yet its methods, born from a vastly different understanding of existence and value, inadvertently lead to the erosion of cultural heritage and the imposition of alien norms, without full comprehension or consent regarding what is being lost.
+Sarah Chen leaned back from her monitor and rubbed her eyes. The signal pulsed on the screen, the same pattern every 127 seconds.
+
+"Look at this," she said, and pointed to a sequence. "Zoom in and it has the same shape as when you zoom out. Blocks inside blocks."
+
+Ben, her research student, wheeled his chair over. The office in Berkeley's SETI group had been her second home since the signal was picked up a week ago. Coffee cups and takeout boxes covered the desk.
+
+"So it's a language."
+
+"It's structured. Whale song is structured. So is a dripping tap, if you record it for long enough." She had been at it for a week and could not have told him one thing it said. "I can show you where the pieces start and stop. That's all I've got."
+
+Her phone buzzed. Then every phone in the building did. Someone ran down the corridor.
+
+"Turn on the news!"
+
+A shape hung in the sky above Shanghai. It had edges, but the camera could not seem to decide how many. There was another over New York, over London, over Lagos.
+
+The next forty-eight hours were briefings. Sarah was pulled out of the university and into a task force that had not existed on Monday. The ships kept their places and went on broadcasting.
+
+"I can't translate it," she told the committee on the third day. "Nobody can. There's nothing to hold it up against. When you meet a human language cold, you at least know the speaker has hands, and a mother, and gets hungry. You point at a rabbit and they say a word. I don't know what these would point with."
+
+"Can you break it down into something we can understand?" a general asked.
+
+She had been asked that, more or less, since she was nine. At the bank on Clement Street the form had a box for First Name and a box for Last Name, and her grandmother, Chen Meilan, went into them backwards and came out as Ms. Meilan on every statement for thirty years. Sarah had not known, at nine, that you could argue with a box. She had stood between Nainai and the landlord of the shop, too. The landlord said, "Tell her she's got till Friday or she's out." Sarah said, in Shanghainese, "He asks if Friday is possible." Nainai paid on Thursday and thought well of him until she died.
+
+"I'm trying," Sarah said to the general.
+
+A new signal came in while she was speaking. It was shorter and it was very simple. One pulse, then a block. Two pulses, then a different block. Three. Five. Seven.
+
+"Primes," somebody said.
+
+"No. Well, yes. But look what comes after each one." She was out of her chair. "A number, and then a block. A number, and then a block. That's not them showing us they can count. That's a number and their word for it."
+
+After the numbers came the wavelength of hydrogen, and a block. Then two numbers side by side with a block between them, and a third number after.
+
+"It's a primer," she said. "It's a children's book. They've been listening to us, they've worked out what we can follow, and they've written down to it."
+
+The committee began to argue about what that implied. Sarah had stopped listening. By morning she had fourteen words. Twelve of them were numbers. The other two she thought were "and" and "makes".
+
+At dawn she stepped outside. Her mother had left a voicemail: she had seen Sarah on television, the back of her head anyway, and was she eating. In the recording a teaspoon rattled against a saucer the whole time her mother talked. It had been doing that for two years.
+
+Her phone buzzed with another meeting. She went back in.
+
+## Early Traders
+
+The ships over the cities were not the ones sending the primer, and they did not wait for anyone to finish it. They had been listening to Earth for eighty years. They had learned its languages from what Earth sent up, which was television.
+
+The first to land came down in a car lot in Phoenix and opened with, "But wait. There's more." It had learned English from late-night shopping channels. In Shanghai a trader addressed the deputy head of the port authority as "Your Majesty" and asked after the health of the Empress Dowager. One over London began every sentence with the shipping forecast, which it took to be a blessing.
+
+They wanted to buy things, and <span class="gloss" tabindex="0" data-tip="Kororāreka, Bay of Islands, 1830s: whalers, traders and land buyers arrive ahead of any government">people sold them</span>.
+
+A startup in Silicon Valley handed over all of its data, personnel files included, for a crystalline cube. Within a week it could read any encrypted message it was sent. <span class="gloss" tabindex="0" data-tip="The Musket Wars, from the 1810s: iwi with muskets overrun iwi without, and everyone has to trade for them">By the spring nine governments had a cube, and the rest were selling whatever it took to get one.</span>
+
+A curator at the Hermitage gave away copies of the whole collection for what she called "a window into alien aesthetics". Nobody who looked through it agreed on what they had seen.
+
+A man in Nevada had been selling one-acre plots of the Moon by mail order for forty years, with a certificate. <span class="gloss" tabindex="0" data-tip="February 1840: Sydney speculators claim to have bought most of the South Island from a handful of Ngāi Tahu chiefs">A trader bought the whole of it from him, paid in full</span>, and the following month sent every government with a coastline a bill for the tides. A second trader then produced a contract for the Pacific, signed by the same man.
+
+A farmer's cooperative outside Tokyo traded its futures for "better rice". The rice was better. It grew in a day and fed the prefecture. It would not stop, and by June it was coming up through the platforms at Ueno.
+
+A man in Leeds sold his surname. He found afterwards that his bank, the electoral roll and his wife's solicitor all agreed with the buyer.
+
+In Sydney a man who was not an elder sold recordings of stories that were not his. A programmer in Bangalore traded a copy of every song ever put online for a box he had been told was a translator. It turned out to be a lamp, though a very good one.
+
+Some trades went worse. A Shanghai company's headquarters was found empty except for a device that made people nauseous. A clinic in Manila offered a cure for tremor. Sarah's mother sent her the link. A week later a man who had been to the clinic was on the news. His hands were still. He could not be made to stop smiling.
+
+"Don't," Sarah said on the phone.
+
+"I wasn't going to," her mother said. The teaspoon rattled.
+
+---
+
+At the UN's new First Contact office, Sarah's screen showed a dot for every reported trade. Her team could not classify them as fast as they appeared. On her other screen was the primer. She had two hundred words now, and she did not know how to say any of them.
+
+"Who's buying?" she asked.
+
+"That's the thing," Ben said. "They're not one lot. The ones in the Pacific want marine biology. The ones over Europe want history. They undercut each other."
+
+"And the grey ones?"
+
+In the second month a different kind of ship had arrived. They were small and grey and they did not trade. The primer, it turned out, had been theirs. Each one, on arriving, broadcast a single word over and over. It was not one of the primer's words. Sarah wrote it down the way it sounded: *kessa*.
+
+Nobody knew what it meant. Everybody could see what they did. Twice now a grey ship had put itself between a trader and a harbor and stayed there until the trader left. The newsreaders started calling them wardens, and Sarah wrote that down too, next to the word, with a question mark.
+
+"<span class="gloss" tabindex="0" data-tip="James Busby, British Resident from 1833: sent to keep order among British subjects, with no troops and no power of arrest">The wardens watch</span>," Ben said. "They wrote to the Hermitage. In English. Good English, actually, a bit formal. They said they accepted responsibility. They said they had no power to make anyone give it back."
+
+"They accepted responsibility? For something a trader did?"
+
+"That's what it says."
+
+She thought it was an odd thing to write, and put it down to manners.
+
+---
+
+Above Earth, Junior Attaché Ven-X compiled the hourly report.
+
+"Unlicensed exchange continues. Sellers frequently lack title to what they sell. No register of title exists. Recommend a framework."
+
+Through the observation window Ven watched a trader's skiff settle beside a boat in the South Pacific. The boat was playing music. Ven had the recording within the minute and listened to it four times. The players did not seem to have agreed beforehand what they were going to play.
+
+"Additional note: request permission to study the form called 'jazz'."
+
+Ven had prepared for the posting. Most of the delegation had taken their English from drama. Ven had chosen eleven years of a regional weather service, because it was about rain.
+
+---
+
+The Security Council's emergency session went into its fourth month.
+
+"We've lost control," the Secretary-General said. "Every company and university and private collector is making its own deal."
+
+"Perhaps the market should decide," one of the permanent members said.
+
+Sarah's team came in with the morning's list. Trader devices on twelve power grids. A school in Switzerland where the children had been "improved" with their parents' consent and nobody else's. The Moon.
+
+"They're competing," Sarah said. "For access. The wardens can move a ship. They can't do anything about a cube that's already been sold."
+
+---
+
+Ven's last report of the cycle was short. "Human institutions are failing under unregulated contact. The people are worth the Council's attention. Request authority to go down and treat."
+
+The reply came at once. "Proceed. Standard instruments."
+
+## Lessons
+
+The wardens sent down a delegation of six, and the UN gave them the fourth floor. They served something they called the Federation, and its Council read one language, which the delegation called Standard. Their English was good and they would not treat in it. Sarah's team was told to learn Standard. It took two years.
+
+The junior one came to her office on the first morning.
+
+"Good evening," Ven said. "I am Ven-X. Expect me to be pleased to meet you, continuing through the afternoon."
+
+Sarah laughed. It was the first time in a month. A band of pale light ran down Ven's body, and she did not know yet what that meant.
+
+Ven's English got better faster than her Standard did. For a long time it stayed odd in the same places. Ven could not see what "the" was for. Ven said "please" as though it were something you did to a person. And Ven came into the office one day lit up like a dashboard.
+
+"A woman in the corridor has accepted responsibility for my standing on her foot."
+
+"She said sorry."
+
+"Yes. Why would she do this? I was the one standing."
+
+"It's not— she doesn't mean it's her fault. It's just what you say."
+
+"In Standard, if I say it, the Council may ask me about it afterwards." Ven thought. "Your people accept responsibility many times a day. The Canadian delegate did it to a door."
+
+Sarah remembered the wardens' letter to the Hermitage, and went and found it, and read it again.
+
+Her own mistakes were worse, and took longer to find. Standard had sounds that her ear put in one bin and Ven's put in three. For five weeks she greeted the delegation each morning with a phrase she had built herself from the primer. On the Monday of the sixth week, Ven took her aside.
+
+"You are saying, 'I surrender the morning.' We have all enjoyed it. The senior delegate asks me to tell you before you say it to the Envoy."
+
+And there was the light. A Standard speaker did half the work with their skin: how sure they were, and whether they were joking. Sarah had no way to do it. "You speak like a dark room," Ven told her, meaning it kindly. Ben went out at lunch and came back with a bicycle light and three colored gels. After that she could do sure, not sure, and joking. The delegation told her this was very clear. She saw two of them go pale with the effort of not laughing.
+
+She kept cards. One word to a card: the Standard as near as she could spell it, the English, and where she had heard it. By the end of the first year there were three thousand cards in shoe boxes, and Ben had typed them up, and every other human being who was learning Standard was learning it from the typed copy. It went out with her mistakes in it. Nobody was in a position to check them.
+
+Some cards she got right by getting them wrong first.
+
+It was raining on First Avenue, and she said so, in Standard, to practice. She used the word for rain and the ending for "now".
+
+"Who is?" Ven said.
+
+"Who is what?"
+
+"Raining."
+
+"Nobody. It's just raining."
+
+"You have not finished the sentence. There is a place at the front. Something goes in it."
+
+She went back through four months of transcripts that night. Ven was right. Every sentence had it, and she had been reading it as a kind of throat-clearing. There was no way in Standard to say that a thing had happened and leave out who had done it. A cup did not get broken. Somebody broke it.
+
+"So who does rain?" she asked the next day. "What do you put?"
+
+"In Standard, 'the sky'. It is a convention." Ven's light went a color she had not got a gel for. "On my grandmothers' world there were eleven hundred answers. It depended on the rain. There was a song for each."
+
+She made the card. *Front slot: who answers for it. Cannot be left empty.* She underlined *cannot*.
+
+A month later she found out about "we". She had the delegation to dinner at her apartment, with Emily, who was five, and she stood up and said in Standard that we would now eat. Six bodies went dim. Ven explained it afterwards in the kitchen. Standard had two words. One meant *we, and you as well*. The other meant *we, and not you*. She had told her guests that she and her daughter were about to have dinner.
+
+And once Ven asked how old she was.
+
+"Thirty-two."
+
+Ven's light went out altogether for a second. "And your mother knows that you are here?"
+
+"My mother's fifty-six. She watches me on television."
+
+"Fifty-six," Ven said. They seemed to be doing a sum. "I am two hundred and six. I am the junior. It is why they send me to the corridors."
+
+She laughed, and made a card for the word Ven had used of themself. It meant something like *of few years*. On the same card she put the two small words the delegation used whenever they spoke to the senior delegate. She took them for a courtesy, like "the honorable", and wrote that. She put the card in the shoe box and did not think about it again.
+
+## The Great Debate
+
+Ven had asked to meet "somewhere ordinary humans gather", so at midnight Sarah was in the UN cafeteria explaining coffee. Outside, the crowds on First Avenue had been there for a week. The vote on whether to treat with the Federation at all was in the morning.
+
+"This is for productivity," Ven said. A band of pale light moved down their body as they studied the cup. Sarah knew that one by now. It was interest.
+
+"Partly. Mostly I like it." She turned the mug in her hands. "The smell. Having something warm to hold at midnight."
+
+"There is a Standard word for that," Ven said. "It is not a kind word. I will look for a better one."
+
+Ven's English had mostly come off the forecast by then.
+
+"The rain songs," Sarah said. "Do you know them?"
+
+"My grandmothers' world joined the Federation four generations ago." The light on Ven's body brightened. "I have heard all eleven hundred. They are kept."
+
+A ship crossed the window, low and slow. Sarah watched Ven watch her watch it.
+
+"A hospital ship," Ven said. "Not a trader's clinic. Ours. Most of your diseases would not last ten years."
+
+"Tremor?"
+
+"The kind your mother has? A season."
+
+Sarah had not told Ven about her mother. She supposed it was in a file. She found that she did not mind as much as she should have.
+
+"People out there are afraid of what it costs," she said.
+
+"It costs order. Someone must be answerable. At present, on your world, when a thing is taken there is no one to ask."
+
+A group of delegates passed, arguing about technology transfers. Ven waited until they had gone.
+
+"I was a child of the uplift," Ven said. "I am not hungry. I have not been ill. I wish the same for you. I do not know how to say it so that it does not sound like a threat."
+
+"That was fine," Sarah said. "That's how you say it."
+
+---
+
+She was given four minutes in the General Assembly. She was one of nine people on Earth who could hold a conversation in Standard, and the other eight had learned it from her cards.
+
+"<span class="gloss" tabindex="0" data-tip="Tāmati Wāka Nene to the rangatira at Waitangi, 5 February 1840">I've heard it said in this room that we should send them away</span>," she said. "I'd like to know which of them. The ones who bought the Hermitage? They're gone, and they took it with them. The ones over the grids? We can't reach them. That argument was for the first week. In the first week we were selling."
+
+Somebody laughed, and stopped.
+
+"The traders are here and they are not leaving. The only question we get to answer is whether anyone stands between us and them. There are people up there offering to do that. I have sat with one of them. I say let them stay, <span class="gloss" tabindex="0" data-tip="Nene to Hobson: remain for us 'a father, a judge, a peacemaker'">as a judge and a keeper of the peace</span>, and let's get it in writing."
+
+Ben found her in the corridor afterwards. She was reading a message from her mother, who said she had looked very thin.
+
+"You said 'in writing'."
+
+"Yes."
+
+"Whose?"
+
+"Both," Sarah said. "That's the job."
+
+"Who checks it?"
+
+"I do."
+
+"And who checks you?"
+
+She did not have an answer to that. There were eight other people, and they had her cards.
+
+## The Ambassador
+
+The Federation's draft arrived in Standard. Ven carried it into the room themself, on a tablet too wide for a human hand, and set it on the table between them.
+
+They worked in a windowless office in Geneva for eleven weeks. The method was Sarah's, and it was the only one she could think of. Ven read a clause of the Standard aloud. Sarah said, in English, what she took it to mean. Ven listened to her English and said, in Standard, what they took *that* to mean. If Ven's second Standard matched the first, she wrote her English down. If it did not, they stopped.
+
+Down the hall were five more desks, for Mandarin, Arabic, French, Russian and Spanish. They worked from her English. Not one of them could read the tablet.
+
+They stopped often.
+
+The third clause of the preamble had a word she had on a card as *protect*. She said "protect". Ven said it back in Standard, and it matched, and she nearly wrote it down. But she had only ever heard the word twice.
+
+"Use it in another sentence. Any sentence."
+
+Ven thought, and gave her one about their grandmothers' world. It had an animal in it, and a fence.
+
+"That's 'tend'. That's what you do to goats."
+
+"It is what one does for those who cannot do it for themselves."
+
+"We're not signing that."
+
+They were three days on it. She found another word in the cards that she thought meant *shield*. Ven's light did something complicated, and they explained that it meant the plating on a hull. "You would have us bolt you to the outside of a ship." On the third day Ven offered a phrase instead of a word: *to stand in front of*. She said it back as "protect", and Ven said that back as *stand in front of*, and she wrote it down.
+
+*Community* took a morning. The Standard was a counting word, *the number of persons at a place*. Ven had by then been to a wedding in Carouge, and understood the objection, and went away and came back with an older word from one of the member worlds. A delegate from Japan sent up a note about 間, the space between things. The Standard had nothing for it at all. Ven sat with an interpreter from Kyoto for an afternoon and came back quiet.
+
+There was a verb form she had never seen. Ven called it the closed form. It was for things that were done and would not be looked at again. A debt paid was in the closed form, and so was a death. The giving in Article the First was in it. She tried "permanently", and "finally", and Ven's say-back kept coming out too weak. In the end she wrote *wholly and for always*, and it matched.
+
+Each catch made her surer of the method.
+
+"Article the First," Ven read, and she followed it on the tablet with her finger. *The peoples of Earth give to the Council*, closed form, and then the word from the grey ships, with two endings on it.
+
+"*Kessa*," she said. "The wardens."
+
+"The office of one. That is the first ending."
+
+"And the second? I've got it as 'at'. *Kessa at Lagos harbor.*"
+
+"At. For. It is the same ending."
+
+"Which is it here?"
+
+"Both. A kessa is at the place they answer for. How could they answer for a place they were not at?"
+
+She looked at her card. *Kessa: warden. Keeps traders off. Cf. grey ships.* It had a question mark on it from the first year, and she had never taken it off.
+
+"What does a kessa do? Exactly."
+
+Ven's light moved while they thought. "A kessa is the one who answers. If there is disorder in a place, the Council asks the kessa why."
+
+"So, policing."
+
+"If you like."
+
+"Give me the range. What's the smallest kessa?"
+
+"One ship, at a harbor."
+
+"And the largest?"
+
+"The Council itself is kessa, of everything."
+
+Ben looked up from the end of the table. "That's sovereignty. The top of that range is just sovereignty. Why not write that?"
+
+"Because the bottom of it is a harbor patrol," Sarah said. "If I write 'sovereignty' I've translated one end. If I write 'policing' I've translated the other. Either way I'm putting in something that isn't there."
+
+"So what do you write?"
+
+She wrote it on the pad and turned it round. <span class="gloss" tabindex="0" data-tip="kāwanatanga: 'governorship', a word the missionaries had built from kāwana (governor). It is what te Tiriti gives the Queen, where the English text says 'sovereignty'">*Kessaship.*</span>
+
+"That's not a word."
+
+"It is now. It means whatever theirs means. No more and no less."
+
+She said it to Ven. Ven said it back in Standard: *kessa*, with the first ending. It matched. It could hardly have failed to.
+
+The Mandarin desk sent a note that afternoon. The obvious characters for the sound were 凯撒, and those were already taken. They spelled Caesar. The desk had chosen two others.
+
+Ben did not let it go. In the tenth week he came in with a folder.
+
+"I asked forty delegates what Article One gives away. I didn't lead them. I just asked."
+
+"And?"
+
+"Thirty-eight said the grey ships. The right to turn traders back. Two said they didn't know and they'd ask you." He put the folder on the tablet. "People hear what they've seen. That's all that word is to anyone out there."
+
+"That's what it is."
+
+"That's the small end, and you know there's a big one. Brief them. Put a note on it."
+
+"If I put a note on one word I put a note on four hundred. And then it's my treaty, Ben, it's what I think it means. I'm the translator. I'm not the campaign."
+
+"You were the campaign in March."
+
+She had no answer to that. She was tired, and it was the tenth week, and <span class="gloss" tabindex="0" data-tip="mana: the word for sovereign authority in He Whakaputanga, the 1835 Declaration of Independence. It does not appear in te Tiriti">the other word</span> would have ended the treaty in an afternoon. She told herself those were separate facts.
+
+Article the Second took longer.
+
+*The Council confirms*, she read, and then a word she had as *people of a place*, with a plural on it, and then *that it will* and a verb.
+
+"That verb. I've got it as 'keep'."
+
+"Yes."
+
+"Keep how?"
+
+Ven considered. "Keep. As the rain songs are kept."
+
+"In an archive."
+
+"Yes."
+
+"No," Sarah said. "Not kept. Ours. Ours to run." She wrote: *the full authority of the peoples of Earth over their lands, their homes and all that they treasure.* She was pleased with it. At nine she had not known you could argue with a box. Here she was doing it for a planet.
+
+Ven read the English twice. "'Treasure' is a verb here."
+
+"It's both."
+
+"In Standard a holding is a noun. I can get near it," Ven said, and wrote for some time.
+
+Then it was her turn. She read Ven's new sentence off the tablet with her finger under it. There was the word for *confirms*. There was *full*, and a word she had as *say-so*, and *lands* and *houses*, and a long word at the end that Ven said was the nearest thing to *whatever one would not sell*.
+
+"*The Council confirms to the peoples of Earth the full authority over their lands, their homes and all that they treasure*," she said.
+
+Ven said it back, in Standard. It was the sentence on the tablet.
+
+Article the Third was the short one. They came to it on the last afternoon. *In return the Council will stand in front of the people of Earth*, and she was glad to see that phrase again, *and gives them the place of members*. Then two small words. She knew them. She had them on a card from the first year.
+
+"Members of standing," she said. "Full members. Not associates. Not a protectorate."
+
+"Members," Ven said. "As I am. As the Envoy is."
+
+"With the same rights."
+
+"And the same duties. There is one law for members. The Council is proud of this."
+
+She wrote: *gives them all the rights and duties of the Federation's own citizens.* She said it to Ven. Ven said it back in Standard, and it was the sentence on the tablet.
+
+"What are the duties?" Ben said.
+
+"The same as theirs. That's the point of the article, Ben. It's the one that says we're equal."
+
+It had taken ten minutes. The preamble had taken three days.
+
+She initialed the page. There was nobody to check it but the two of them. Down the hall, five desks were checking theirs against hers.
+
+## The Signing
+
+The English text was printed on paper because the delegates had asked for paper.
+
+<pre class="doc">
+THE HIGH COUNCIL OF THE GALACTIC FEDERATION, regarding with
+their Distinguished Consideration the Nations and Peoples of
+Earth, and being desirous to stand in front of their
+rightful Interests and to secure for them the benefits of
+Peace and Good Order, has deemed it necessary, in
+consequence of the great number of Traders already settled
+about the Earth, and of the evils which must result from the
+absence of Law among them, to invite the Nations of Earth to
+agree to the following Articles.
+
+Article the First
+The Nations of Earth give to the Council, wholly and for
+always, the <span class="gloss" tabindex="0" data-tip="te Kawanatanga katoa o o ratou wenua: 'the complete government over their land' (te Tiriti, article one)">kessaship</span> of their world.
+
+Article the Second
+The Council confirms to the Peoples of
+Earth <span class="gloss" tabindex="0" data-tip="te tino rangatiratanga: 'the unqualified exercise of their chieftainship' (te Tiriti, article two)">the full authority</span> over their lands, their homes and
+<span class="gloss" tabindex="0" data-tip="o ratou taonga katoa: 'all their treasures' (te Tiriti, article two)">all that they treasure</span>.
+
+Article the Third
+In consideration thereof the Council will stand in front
+of the people of Earth, and gives them <span class="gloss" tabindex="0" data-tip="nga tikanga katoa rite tahi ki ana mea ki nga tangata o Ingarani: 'the same rights and duties of citizenship as the people of England' (te Tiriti, article three)">all the rights and
+duties of the Federation's own citizens</span>.
+
+(signed) Zyx-427, Envoy of the High Council
+</pre>
+
+The Standard text was on a tablet beside it. Both were on the table in the General Assembly hall and both had been published a month before. Anyone could look at either. Nine people could read both, and one of them had taught the rest.
+
+The hall lights had been turned up for the Federation delegation in the galleries. The human delegates squinted at their papers.
+
+The Envoy spoke in Standard. Sarah stood at the second microphone and gave the English a sentence behind, with the bicycle light in her jacket pocket.
+
+"Representatives of Earth. We do not come to take. There has been taking, and we come to end it. Sign, and there is someone to ask."
+
+The first delegate came forward, signed the paper, and pressed a thumb to the tablet. The Envoy inclined toward her and said three words. Sarah heard which "we" it was.
+
+"<span class="gloss" tabindex="0" data-tip="'He iwi tahi tatou': William Hobson to each rangatira who signed, as William Colenso recorded it. Waitangi, 6 February 1840">*We are one people now*</span>," she said, into the microphone. In English there was only the one word for it.
+
+The Envoy said it to every signatory, and Sarah said it after them.
+
+Ben was at the staff table with his folder. She had seen him bring it in. Somewhere around the thirtieth signature he stood up. He had no standing to speak.
+
+"<span class="gloss" tabindex="0" data-tip="William Colenso, mission printer, interrupts Hobson at the signing: Waitangi, 6 February 1840">Envoy. I've asked forty of the people in this room what the first article means. May I ask whether you believe they understand what they're signing?</span>"
+
+Sarah had to put it into Standard for him. There was nobody else to do it. She got it right.
+
+The hall went quiet. The Envoy's color did not change.
+
+"If they do not, the fault is not mine. I have given them my text. Dr. Chen has made them theirs, and she tells me the two say one thing." The Envoy turned. "Dr. Chen?"
+
+She translated that as well, including her own name. Every face in the hall was toward her. A third of them had signed. Her mother would be watching.
+
+She had done it clause by clause for eleven weeks. She had not let one through that did not come back the same.
+
+"They say the same thing," Sarah said, in English and then in Standard.
+
+Ben sat down.
+
+There were empty seats. Eleven nations had refused to send anyone. Sarah counted them twice.
+
+"What happens to the ones who don't sign?" she asked Ven at the reception.
+
+"<span class="gloss" tabindex="0" data-tip="Hobson's proclamations of 21 May 1840 declare British sovereignty over all of New Zealand, including iwi who had not signed and some who never would">The Envoy will proclaim for the whole world tomorrow</span>. A kessa cannot answer for half a harbor." Ven's light was the brightest she had seen it. "They are protected too. They need not do anything." And then: "Did you hear? The Envoy used the 'we' that takes you in. To every one of them. An Envoy does not have to."
+
+"I heard."
+
+A string quartet was playing in one corner. In another, a Federation instrument was playing what its makers thought went with a string quartet. Sarah stood where she could hear both.
+
+"To the future," Ven said. They had learned about toasts and were holding a glass they could not drink from.
+
+"To the future," Sarah said, her voice cautious, but excited.
+
+## Early Days
+
+Her office in the third year was in the Joint Development Center, in what had been the Presidio. The window looked onto a gravity lane. Her own car, a self-driving thing she had been proud of once, edged along beneath the lane like a dog under a table.
+
+Ben had gone back to Berkeley the month after the signing. He wrote at New Year, on paper.
+
+"Dr. Chen." Ven was at the door with a cup. "I brought you something."
+
+The coffee machine on her floor had been replaced in the spring by a dispenser that did not do coffee.
+
+"Where did you get this?"
+
+"I had the synthesizer learn your blend. I changed two things. It no longer does what it did to your stomach."
+
+She drank some. For three years she had been taking an antacid with her second cup. This was better coffee than she had ever made. She finished it and wanted another, and was annoyed at how much.
+
+"Thank you," she said.
+
+"The medical figures," Ven said, and put them in the air between them. The Center's staff were meant to take these through the interface. Sarah did not have one, so Ven drew them for her by hand. Malaria gone. Childhood leukemia gone. She looked for the line she wanted and found it.
+
+Her mother had been in the second cohort. She had rung afterwards and said nothing for a while, and Sarah had listened to the nothing. There was no teaspoon in it.
+
+"She's planting tomatoes," Sarah said. "At Nainai's house. In the front, where everyone can see. She says the cages are crooked and it's nobody's fault but hers."
+
+Ven's light did something she had not seen before and did not ask about.
+
+Her own annual check had come back the same week. It was a Federation form now. Under *Visual range* it said *deficient*, and under *Atmospheric tolerance*, *deficient*, and at the bottom, *Unmodified baseline. Advise correction.* There was a line for *Years*, where it said 37, and a line under it for *Standing*, where it said nothing. She was thirty-seven and ran four miles on Saturdays.
+
+The lights in the building had been raised again. She had put in three requests for her office to be set to the old spectrum. All three came back stamped *comfort, non-essential*. The all-staff meeting had moved to the Federation's active period, which in San Francisco began at two in the morning.
+
+"I have to go," she said. "Emily's school."
+
+---
+
+The school wanted Emily to have an interface. The new curriculum ran through it. Children without one would be taught separately, the letter said, in the old wing, as resources allowed.
+
+That was not what the law said. California had passed a measure in the spring: a child without an interface was to be taught the same as a child with one. Sarah said so to the administrator. He was a kind man with a new interface, and his eyes kept going to something in the middle distance. He gave her a printout. It was in Standard. She read it standing at his desk with her finger under the line, the way Nainai had read the gas bill.
+
+<pre class="doc">
+<span class="gloss" tabindex="0" data-tip="1842: Maketū, a young Māori man, is tried and hanged under British law. Two years after the Treaty, it is the first major test of that law against Māori, and the colony's first execution">KESSA OF EARTH. In the matter of the California Schools
+Measure. Year 3 of the Treaty.</span>
+
+The legislature of California has made a rule for the
+instruction of the young. Its members are not of standing.
+The instruction of the young is a matter of order, and the
+kessa answers for order on this world.
+
+The measure is set aside.
+</pre>
+
+She read it twice. There was a phrase in the second sentence that she had as a courtesy, and she could not see what it was doing there. And there was not a trader in it anywhere, nor a ship, nor a harbor. It was a school in the Sunset.
+
+Emily was nine. She sat on a plastic chair in the office with her knees together and watched her mother read the consent form.
+
+"Everyone's got one," Emily said. "Priya's had hers since Christmas."
+
+"I know, bao."
+
+The form was a Federation form in English. It had a field for *Designation of child* and it took one name. Sarah typed *Emily Chen-Okafor* and the form kept *Emily*. She tried it the other way and it kept *Chen*. There was a field for *Holder of consent*. It also took one name. There was nowhere to put a father.
+
+"There's a problem with the form," she told the administrator.
+
+"It's the standard form."
+
+"It hasn't got room for her name."
+
+"It only needs a designation. It's not her legal name. It's just for the system." His eyes went to the middle distance and came back. "Most parents put the first name."
+
+Emily was rubbing her forehead. She did that now by the end of every school day. The lights in the new wing were set the same as the lights in Sarah's office.
+
+"Does your head hurt?"
+
+"It's fine."
+
+Sarah looked at the box. She thought about the old wing, as resources allowed. She typed *Emily*, and in the other box, *Sarah*, and signed.
+
+That night she got the card out. *Kessa: warden. Keeps traders off. Cf. grey ships.* She did not cross anything out. She took off the question mark, and wrote a second line under the first in pencil, and put the card back in the shoe box.
+
+She asked Ven about the other phrase the following week.
+
+"It means they are not the ones who answer for it," Ven said. That was true as well, and she left it there.
+
+By the end of that year the legislatures had stopped passing measures. They still met. They sent advice to the kessa, and some of it was taken.
+
+---
+
+On the way home they went to the Cultural Center, because Emily's class had been and she wanted to show it off. It was in the old symphony hall.
+
+In the foyer a quartet of music students was playing Beethoven beside a chamber where a Federation instrument was playing Beethoven. Emily pulled her toward the chamber. Sarah sat with the students. The cellist came in late twice. Through the wall she could hear the other version, and she found she was listening to that.
+
+Upstairs there was a kitchen. An old man from Shanghai was making hong shao rou on a gas ring. Beside him a synthesizer was making it from nothing.
+
+"Try both," the attendant said.
+
+Nainai had made it on Sundays. It had always been a little too salty and Sarah's father had always said so.
+
+The old man's was too salty. The pork was fatty and the sauce had caught slightly on the bottom of the pan. Sarah stood holding the bowl and was nine years old.
+
+Then she tried the other. The salt was right and the fat had been rendered properly. It was the dish Nainai had been trying to make for forty years.
+
+Emily had finished hers. "Can I have yours?"
+
+Sarah gave her the old man's bowl and ate the rest of the other one. She did not look at the old man while she did it.
+
+## Generation Gap
+
+<pre class="doc">
+HIGH COUNCIL — MINUTE ON THE TENDING ORDINANCE
+Year 19 of the Treaty
+
+By Article the Third the people of Earth are members, under
+the one law of members. By that law a member comes of
+standing at one hundred and twenty years, or sooner by
+examination. No human now living is of standing.
+
+The Council is reminded of what these people did with their
+holdings in the years before the Treaty, when there was no
+one to advise them. <span class="gloss" tabindex="0" data-tip="Covenant of the League of Nations, 1919, article 22: 'peoples not yet able to stand by themselves under the strenuous conditions of the modern world', whose well-being is 'a sacred trust of civilisation'">It would be a failure of our duty to
+them to leave them untended.</span> The kessa is to appoint a
+tender for each. Their holdings are to be gathered into a
+Trust and prudently kept for them until they are of
+standing.
+</pre>
+
+The notice came to Sarah's apartment in the twenty-second year. It was in Standard. Nothing came in English any more unless you paid for it.
+
+The Office had begun with the young and worked upward. Emily had had a tender for two years, and Sarah had thought of it as a thing that was done to the young.
+
+She could speak Standard. The Office's Standard was another matter. It marked the light in the margins, and she read it the way her grandmother had read English, with a finger and her lips moving. She had read the treaty that way once. She got as far as her own name and called through to the kitchen.
+
+"Maya. Come and read this for Grandma."
+
+Maya was eight. She had been born into Standard and learned English in this kitchen. She took the notice and read it at the speed she read everything.
+
+"It's from the Office of Standing. It says you're getting a tender." She looked up. "Like I've got Mom. Except yours is called K'tal."
+
+"At my age?"
+
+"It's for people who aren't of standing yet. They look after your stuff and say yes or no to things." She read on. "<span class="gloss" tabindex="0" data-tip="William Colenso to Hobson at the signing, 6 February 1840: 'the natives are quite children in their ideas'">It says you're a child, Grandma.</span>"
+
+"I'm fifty-six."
+
+"It says you're a child until you're a hundred and twenty. Or you can do the exam." Maya turned it over to see if there was more. "Mom's one too. I didn't know that. Is that why K'tal signs my trip forms?"
+
+"Does it say that? Or are you making it sound nicer?"
+
+"That's what it says. Why would I make it nicer?"
+
+Sarah took the notice back. There were two words in the second line that she had on a card from the first year. She had heard the senior delegates addressed with them and had taken them for a courtesy.
+
+She found the card that night. *Honorific. Cf. "the honorable".* It was in her handwriting. She wrote to the Office of Standing, in English and then in Standard, to say that the English text of the treaty said *citizens*. The reply came in a week. It thanked her, and said that the English rendering was a courtesy.
+
+---
+
+K'tal came on a Tuesday and was courteous. They would not sit, having seen the chairs.
+
+"I have forty wards in this district, Dr. Chen. I will say to you what I say to all of them. Nothing is taken. Everything is kept. What you have goes into the Trust under your name, and the Trust does better with it than you could, because the Trust may deal off-world and you may not. You will have an allowance. On the day you are of standing it is all returned, with what it has earned."
+
+"When I'm a hundred and twenty."
+
+"Or your heirs, when they are. It is not lost." K'tal's light was steady. "I have read about the Hermitage. A woman gave away what was not hers for a window. A village sold its harvest for a weed. I do not say this to shame you. My own people did worse. We are only asking you not to sign things for a little while."
+
+"I signed the treaty."
+
+"You helped with a text. Yes. It was well done, for your years."
+
+They went through her holdings. She had savings and a pension, and those went to the Trust. There was a car that no longer ran. And there was the house on Ninth Avenue. Nainai had bought it in 1971 and left it to Sarah. Sarah's mother lived in it now and grew tomatoes in the front.
+
+"Four bedrooms," K'tal said. "One elderly minor. It earns nothing and costs a good deal. <span class="gloss" tabindex="0" data-tip="From the 1880s the Public Trustee, and later the Native Trustee, administer Māori reserves on the owners' behalf, and lease them to settlers on perpetually renewable terms, with the rent reset only every 21 years">A prudent tender would let it</span> to a family who could use it, and house your mother somewhere suitable."
+
+"She's lived there since she was twenty-two."
+
+"I know. It is in the file. I have not decided. If the house could be shown to earn its keep, I would have something to say to the Office."
+
+Sarah rang her mother that night. Her mother was eighty. She laughed for some time. Then she asked who exactly was going to tell her what to do, because she would like to see them try.
+
+---
+
+Sarah sat the examination in the spring.
+
+It was held on the Ring, which Maya's generation called upstairs. The sittings ran through the Federation's active period. She was called at what her body said was three in the morning, to a bench built for something with more spine than she had.
+
+There were two examiners. One was Ven. Ven was Registrar of Standing that year. It was a promotion.
+
+"I may not help you," Ven said. "I am sorry." Then their light went green at the edges, because they had heard themself say it.
+
+The examination did not ask what she knew. It asked how she chose. The first examiner put the questions.
+
+"A trader offers you a window for the contents of a museum. Say what you would need to know before you answered."
+
+She answered for ten minutes. Whose the contents were. Who else had a say. What the window did, and who had looked through one before, and whether she could ask them. What could not be undone. She had been thinking about that question for twenty-four years, and she answered it well. She saw Ven go bright.
+
+"And the second part?" the examiner said.
+
+"There wasn't a second part."
+
+There was a silence. She had the bicycle light in her pocket. She had brought it for luck.
+
+"It was asked with the first," the examiner said gently. "It is always asked so. One part is put in sound and the other in light. A member must be able to hold both at once. That is a good deal of what standing is."
+
+"I can't see it. You know I can't. It's outside what my eyes do."
+
+"Yes."
+
+"I've spoken Standard for twenty-four years. I wrote the first dictionary."
+
+"Is your study of it logged?"
+
+"It's on cards. In shoe boxes."
+
+The examiner turned to the clerk. "Unlogged. Note it. I cannot weigh it." And to Sarah: "I do not doubt you."
+
+<pre class="doc">
+OFFICE OF STANDING — RESULT OF EXAMINATION
+Year 22 of the Treaty
+
+Candidate:      Sarah
+Years:          56
+Sound component:   answered. Of merit.
+Light component:   no response.
+Prior learning:    unlogged recall; not weighed.
+
+Result:         NOT OF STANDING.
+
+The candidate may sit again after correction of the visual
+range. Fee, charged to the candidate's holdings in the
+Trust: 4,400.
+</pre>
+
+Ven walked her to the shuttle. On the Ring the ceilings were high, and Ven did not have to fold.
+
+"It is a small correction, Sarah. An afternoon. Most of Maya's class will have it by the summer."
+
+"And then I'd see the second part."
+
+"Then you would see everything. You have been talking to me for twenty-four years and hearing half." Ven's light did the thing she had no gel for. "My mother sat it four times. She was a hundred and three when she passed. She said it was the best day of her life. I was already of standing by then. I had been signing for her for nine years."
+
+"What did she have to have corrected?"
+
+"I do not know what you mean."
+
+"Before she could pass. What did they change?"
+
+Ven took some time over it. "She could not hear the upper register. Our old speech did not use it."
+
+"And the rain songs? Were they in the upper register?"
+
+"No."
+
+"So after the correction, she could hear Standard properly. Could she still hear them the same?"
+
+"I never asked her," Ven said.
+
+---
+
+Emily wanted Maya's eyes corrected before the new year. She did not think it was a hard question.
+
+"I can't sign Maya's trip forms, Mom. I'm twenty-eight. I've got a doctorate, and a stranger signs my daughter's forms." She was washing up in Sarah's kitchen with her back turned. She was a hydrologist, and she wrote her reports in Standard. She had failed the light component twice. The interface she had worn since she was nine read the light out to her, and the examiners did not count what was read out. "I'm not doing my own eyes. It's too late for mine, they say the adult ones don't take properly. But she's eight. If she has it now she'll pass at sixteen, and nobody will ever sign anything for her again."
+
+"And her headaches will stop."
+
+"Yes. That too."
+
+Sarah had argued about it in this kitchen for most of October. She had lost the argument and had deserved to. She was the one who held the child's head on the bad days.
+
+Maya turned nine in November. Her school had dropped its English stream that autumn. The district's tender had looked at the budget. The letter explained that for the same money every child could have a second hour of Federation mathematics, which was examined.
+
+Sarah made hong shao rou the old way. Emily had asked her not to go to the trouble. There were four of them at the table, with Sarah's mother, and a cake with candles.
+
+They sang. Emily sang the way she always had, a little flat. Sarah's mother sang louder than anyone. Maya's voice came out exactly in tune and did not sound like her. It stayed like that right to the end of *to you*.
+
+"What's wrong with your voice?"
+
+"Nothing." Maya touched the place behind her ear. "It's just on. The interface fixes it."
+
+"Fixes what?"
+
+"<span class="gloss" tabindex="0" data-tip="In later decades children were sometimes punished at school for speaking te reo Māori">Kael says I've got a lilt.</span> He says you can hardly follow it." She looked at her plate. "Everyone has it on, Grandma. It's not a big thing."
+
+"Turn it off for me. Just for the wish."
+
+Maya turned it off. She shut her eyes and wished for something, and blew, and didn't say what it was. Her voice was back on by the time the cake was cut.
+
+---
+
+There was a tea house off Clement Street that had come through the rebuilding. Sarah went there on Thursdays. Ven folded themself through the door and settled across from her.
+
+"K'tal has written to the Office about the house. They will let it in the new year unless it can be shown to earn."
+
+"I know."
+
+Ven set a recorder the size of a plum stone on the table. "The Archive pays readers. A minor may be paid for reading. It counts as schoolwork." Their light flickered at that, and steadied. "I am making a collection. English as it was spoken in a house, by someone who had it from a grandmother. Every word, and the sense of it, and how it sat in a sentence. Not the English in the schools. Yours. It would be the best record of a human language that anyone has made. And the fee would be paid against the house."
+
+"You want me to earn my mother's house back by reading the dictionary to you."
+
+"I would like to have it right, Sarah, and from you. <span class="gloss" tabindex="0" data-tip="Governor George Grey learned Māori and collected the traditions published as 'Polynesian Mythology' (1855), between his two terms governing the colony">I have been collecting since the first week.</span> I have the boat in the Pacific. I have every recording of that music there is."
+
+"Do you play it?"
+
+"Some of the young ones try. They switch off their correction and get it wrong on purpose. The Council has asked me whether this is healthy." Ven's light went warm. "I told them I did not know. I told them it was the most interesting thing to happen to us in my lifetime."
+
+Sarah poured. The pot had been Nainai's. You warmed it first and poured the first water away.
+
+"Your rain songs," she said. "Eleven hundred."
+
+"Yes."
+
+"Sing me one."
+
+Ven was still for a moment.
+
+"I would have to look it up."
+
+"You said you'd heard all of them."
+
+"I have. They are kept. Nobody need sing them now. That is what it means that they are safe." Ven considered her. "You think this is sad. I have thought about whether it is sad, more since the spring. I am well, Sarah. I have never been hungry. My grandmothers were hungry. Ask them which they would choose."
+
+She could not ask them, and Ven had not meant it as a trick.
+
+She picked up the recorder. It was warm.
+
+"Where do you want to start?"
+
+"At A," Ven said.
+
+## Point of No Return
+
+Maya passed at sixteen, on the first sitting. She came down from the Ring of standing, and the Office wrote to say that Sarah's tender was now M. Chen-Okafor. Maya brought the letter round herself and cried, and Sarah made her tea. After that Maya signed for the house, and the allowance, and for Emily. She was careful about it. She always asked first.
+
+In the thirty-first year a number of wards declined their tenders. They did it politely and in writing. They chose one of themselves to hold their things in place of the Trust. She was a retired judge in Accra, a woman of seventy. <span class="gloss" tabindex="0" data-tip="The Kīngitanga: Pōtatau Te Wherowhero is raised up as the first Māori King in 1858, in part to hold the land together under one mana">People called her the Keeper.</span>
+
+Sarah's mother had the form on the kitchen table at Ninth Avenue when Sarah came for lunch. It was on paper, in English, and she had already signed it. She was eighty-nine.
+
+"It wants the house," her mother said. "The house is yours. Nainai was very clear about that."
+
+"Maya signs for the house."
+
+"Maya is seventeen. She is a good girl. She asks me first whether I may have the boiler mended." Her mother pushed the pen across the table. "This woman is seventy and she has never asked me anything."
+
+There was a line at the bottom for a signature. No form had wanted Sarah's in nine years.
+
+If she asked Maya, Maya would have to say no. A tender answered for what her wards did.
+
+Sarah was sixty-five. It was the first thing she had signed in thirty years without reading it twice.
+
+Maya found out from the news. She came round that evening and stood in the doorway with her coat on.
+
+"You could have asked me."
+
+"You'd have had to say no."
+
+"Yes," Maya said. She did not take the coat off.
+
+The Council asked the Governor of Earth why there was a second trust on their world. Everyone said Governor by then, in English. A warden was now somebody who came to your door. The Governor answered as they were bound to. A minor could not appoint a tender. A woman who held the things of many, and answered for them, was a kessa, and a harbor could not have two. <span class="gloss" tabindex="0" data-tip="New Zealand Settlements Act 1863: the land of iwi judged to be 'in rebellion' is confiscated. Grey, as Governor, had ordered the invasion of the Waikato that July">The holdings of those in disorder were taken into the Trust direct, for safekeeping, and their tenders relieved of them.</span> The order was signed *Ven-X*.
+
+The Office wrote to Maya that no fault attached to her. She had not been asked.
+
+The house on Ninth Avenue was let to a family from the Ring. Sarah's mother was housed somewhere suitable. She died there two years later. She was ninety-one.
+
+Sarah stopped reading for the Archive the year the house went. They had reached the end of J.
+
+---
+
+In the fiftieth year Sarah was eighty-four. On the first Saturday of April she took the bus out to Ninth Avenue. She had done it every April for nineteen years.
+
+There were thirty or so of them now. Most were old. Each had a house on those blocks, or their mother had. They met at the corner, and each went to the front yard of the house that had been theirs. They had trowels.
+
+<span class="gloss" tabindex="0" data-tip="Parihaka, 1879–81: Te Whiti o Rongomai and Tohu Kākahi's people plough and fence the confiscated land, and are arrested without resistance, most of them held without trial">Sarah knelt in the bed under the front window and put in tomatoes.</span> The cages were still in the garage. The family from the Ring had never worked out what they were for. She set them crooked, because she had never been able to set them any other way.
+
+The family watched from the window. They did not come out. One of the small ones waved, and Sarah waved back.
+
+Two wardens came. They were young and human and of standing, and courteous. They did not arrest anyone. A minor could not be charged with anything. <span class="gloss" tabindex="0" data-tip="Most of the Parihaka ploughmen were never brought to trial. Parliament passed special Acts to hold them without one">They rang each one's tender to come and collect them</span>, and stood with them on the sidewalk in the meantime, and one of them went and found Sarah a chair.
+
+"Please, Dr. Chen. You shouldn't be on the ground."
+
+She stayed on the ground until Maya's car pulled up.
+
+---
+
+Maya was thirty-six and taught comparative law. She had Emily's habit of putting a thing down on the table before she spoke about it. She drove her grandmother home and got the soil out from under her nails with a brush, and then she put down two pages.
+
+"It's the fiftieth, so the faculty's doing a volume. They asked me for something on the Treaty. I thought I'd do the obvious thing. <span class="gloss" tabindex="0" data-tip="Sir Hugh Kawharu's literal translation of the Māori text back into English, 1989">Take the Standard text and put it into English, word for word.</span> Nobody's ever printed one. The Standard is the law, and anyone who wanted the English already had yours."
+
+"And?"
+
+"Read it, Grandma."
+
+<pre class="doc">
+ARTICLE THE FIRST (the English text, Year 0)
+The Nations of Earth give to the Council, wholly and for
+always, the kessaship of their world.
+
+ARTICLE THE FIRST (the Standard text, translated M. Chen-Okafor)
+The nations of Earth give to the Council, wholly and for
+always, the answering for their world: that the Council be
+kessa there as it is kessa everywhere.
+
+ARTICLE THE SECOND (the English text, Year 0)
+The Council confirms to the Peoples of Earth the full
+authority over their lands, their homes and all that they
+treasure.
+
+ARTICLE THE SECOND (the Standard text, translated M. Chen-Okafor)
+The Council confirms to the peoples of Earth the full say-so
+over their lands, their houses and whatever they would not
+sell.
+
+ARTICLE THE THIRD (the English text, Year 0)
+In consideration thereof the Council will stand in front of
+the people of Earth, and gives them all the rights and
+duties of the Federation's own citizens.
+
+ARTICLE THE THIRD (the Standard text, translated M. Chen-Okafor)
+In return the Council will stand in front of the people of
+Earth, and gives them the place of members, each according
+to their standing.
+</pre>
+
+Sarah read it through. Then she went back to the last line.
+
+"The Second is sound," Maya said. "You fought for it and you got it. It doesn't help. You have the full say-so over the house, and I say it for you. That's all a tender is. They'd tell you nothing in it has been broken."
+
+"And the Third?"
+
+"It isn't a mistranslation. Not really. I checked it nine ways. A member has the rights and duties of a member. And those go by standing. Nobody in the Federation would think that needed saying."
+
+"I know. I was in the room." Sarah set the pages on her knee. "I had those two words on a card. I'd heard the senior delegates called by them. I thought it was like 'the honorable'. I thought it said full members."
+
+"It was 'honorific' in the first dictionary I ever had."
+
+"Everyone learned it from my cards."
+
+"And 'kessaship'?" Maya said. "Who chose that word?"
+
+"I did."
+
+Maya took her grandmother's hand. She had not done that since she was small.
+
+"I wrote to the Office about those two words," Sarah said. "In the twenty-second year."
+
+"I found the letter. A minor wrote it, so nobody had to answer it. I can file."
+
+They took it to the Tribunal of Standing together. Maya had to file it. A minor could not. The judgment was short.
+
+<pre class="doc">
+TRIBUNAL OF STANDING — In re Chen-Okafor, for her ward
+Year 50 of the Treaty
+
+The applicant asks us to prefer the English rendering to the
+Standard text. We cannot. This Tribunal sits by authority of
+the Standard text and has no other. The English rendering
+was a courtesy. It was made by a person not of standing, and
+assented to by persons not of standing. Where it says what
+the Standard text says, it adds nothing. Where it purports
+to say otherwise, <span class="gloss" tabindex="0" data-tip="Wi Parata v Bishop of Wellington (1877): Chief Justice Prendergast holds that the Treaty, so far as it purported to cede sovereignty, 'must be regarded as a simple nullity'">it is a simple nullity</span>.
+
+Article the Second is not in question. The authority it
+confirms is theirs. Until they are of standing it is
+exercised for them by their tenders, as it is for every
+young member.
+
+The Standard text does not depend on their assent. The
+giving in Article the First is in the closed form, and is
+not ours to open. A gift to a child is good, though the
+child cannot sign for it.
+</pre>
+
+Maya read the last paragraph twice.
+
+"The First isn't a gift to a child," she said. "It's a gift from one. If you couldn't assent to the English, you couldn't give in the Standard."
+
+"Can you file that?"
+
+"Not there. They sit by the text."
+
+<span class="gloss" tabindex="0" data-tip="King Tāwhiao travels to London in 1884 to petition Queen Victoria. He is not received by her, and the petition is referred back to the New Zealand government">They petitioned the Council.</span> It was the last thing left to do. Maya wrote it in Standard and Sarah wrote it in English, and it said that. The Council's reply came in eight days. It thanked them. It said the Council did not act in the affairs of a world except on the advice of that world's Governor, and that the petition had been referred to the Governor.
+
+---
+
+Ven brought the reply themself. They came to the apartment, alone, with a cup.
+
+Sarah had not been in a room with them for nineteen years. Ven's light was paler than it had been. They needed the whole of the sofa now.
+
+"I do not expect you to take it," Ven said, of the cup.
+
+She took it. She could not drink the other kind any more. Her stomach would not have it, and it was years since she had found anyone who made it.
+
+"You have seen what the Council says. I am to advise them."
+
+"And?"
+
+"I have advised that the Tribunal is right." Ven did not look away. "If the English text is law, Sarah, which English? You and I were three days on one word in the preamble. Emily reads 'rights' one way and Maya another. And Maya's other argument I cannot answer. A child cannot give. If I say so to the Council, there is no treaty. Not a better one. None. The grey ships go home, and the traders are back within the year. Your daughter's grandchildren would be sold out of the sky as you were."
+
+"You could have told me what it meant."
+
+"You did not ask what the duties were. Ben asked. I was in the room also." Ven's light dimmed. "I did not know there was anything to tell. One law for all members. I was proud of that article. I am still."
+
+There was nothing in that to argue with. She had been looking for something since Tuesday.
+
+"I got 'tend' out of the preamble," she said. "I was three days getting it out."
+
+"Yes. It is not in the treaty anywhere. You did that."
+
+"It didn't need to be."
+
+"No," Ven said.
+
+Outside, somebody's car went along under the gravity lane.
+
+"Your mother grew tomatoes for thirty years," Ven said. "I went to see her, the first summer. Did she tell you?"
+
+"She said you were very polite and you broke a chair."
+
+"It was not built for me." Ven's light warmed, and paled again. "I signed the order for her house. I know what day it was. I am not asking you to say that any of it was worth it. I do not know your side of the sum. I only know mine."
+
+They put the recorder on the table. It was the same one.
+
+"We stopped at the end of J," Ven said. "I am old as well. I would like it finished, and I would like it to be you. If it is not you it will be someone who learned it from the Archive."
+
+She knew what that would sound like. She looked at the recorder for some time. Whatever she said into that thing would go to the people who had the house. And if she said nothing, it would be gone when she was.
+
+"K," she said.
+
+"Thank you." Ven woke the tablet. "The first is 'keep'."
+
+"Keep."
+
+"Sense?"
+
+She opened her mouth to give it. To hold on to. To look after. To go on doing. To stay fresh. A keep was also the strongest part of a castle. She kept bees, kept faith, kept the pot warm.
+
+"There are several."
+
+"I know. The field takes one. Give me the first, and I will put the others in a note."
+
+"Who reads the notes?"
+
+Ven's light flickered. "I do," they said.
+
+She thought of the box at the bank, and of Ms. Meilan, and of Friday.
+
+"To hold on to," Sarah said, and Ven wrote it down.
+
+## Epilogue
+
+<pre class="doc">
+FEDERATION HERITAGE ARCHIVE — APPLICATION TO STUDY
+Year 148 of the Treaty
+
+Collection:   The Ven-X Collection. English, domestic.
+              41,000 words, spoken.
+              Reader: S. Chen, Years 22–31 and 50–53.
+
+Applicant:    Meilan
+              (designation truncated: field accepts one name)
+
+Standing:     of standing, by examination, Year 147.
+
+Relation to reader:  descendant, sixth generation
+                     (unlogged recall; not verified)
+
+Purpose:      To learn to speak it.
+
+Note to applicant.
+<span class="gloss" tabindex="0" data-tip="Treaty of Waitangi Act 1975 establishes the Waitangi Tribunal. From 1985 it can hear claims going back to 1840">Under the Treaty Review Ordinance of Year 131</span> the Council has
+found that the English rendering ought to have been given
+weight, and has expressed its regret. Holdings taken direct
+in Year 31 are released, on application, to a descendant of
+standing. The applicant is the first of her line to apply.
+Her line's holdings comprise one dwelling, Ninth
+Avenue, let since Year 31, and the sums standing to five
+names. <span class="gloss" tabindex="0" data-tip="Treaty settlements since the 1990s have returned a small fraction of the value of what was taken, with a Crown apology">Tending fees for one hundred and twenty-six years have
+been deducted.</span> A statement is attached. The dwelling is
+released subject to the present tenancy.
+
+The applicant asks that entries be supplied with their
+notes. The notes to this collection are in the collector's
+hand and were not indexed. They will be supplied as found.
+
+<span class="gloss" tabindex="0" data-tip="Te kōhanga reo, 'language nests': Māori-language immersion preschools, the first opened in 1982">The applicant asks whether there is anyone living with whom
+the language may be practised.</span> The Archive holds no record
+of one. The applicant is referred to the recordings.
+
+First entry requested:   keep
+Primary sense:           to hold on to
+Notes (1):               "She gave eleven more. I have put
+                         them here. I could not choose
+                         between them and she would not."
+</pre>
+
+## Afterword
+
+This story borrows from the Treaty of Waitangi (te Tiriti o Waitangi), signed in 1840 between the British Crown and Māori rangatira, and from what was done under it in the decades after. I am not a historian. The hover-tips point at the events I had in mind, and what follows is my understanding of them.
+
+A note on sources. The only book I read for this was Claudia Orange's *Introducing Te Tiriti o Waitangi* (Bridget Williams Books, 2023). Much of the rest of the history, including most of the hover-tips, came from an LLM (Claude). I had it check the dates, names and quotations against the Treaty texts and other sources online, and it corrected several, but some will still be wrong. If you find one, please tell me.
+
+The Treaty exists in two texts, and they do not say the same thing. In the English text, Māori cede "all the rights and powers of Sovereignty". In the Māori text, which is the one nearly every rangatira signed, they give *kāwanatanga*, a word the missionaries had coined from "governor", and they keep *tino rangatiratanga*, something like full chieftainship, over their lands, their homes and all their *taonga*, their treasures. The word *mana*, which had been used for sovereign authority in the Declaration of Independence five years earlier, is not in it. Nothing was hidden. Both texts were public. One of them was in the language of the people who would run the courts.
+
+The second half of the story borrows more loosely. Article three of the Treaty gave Māori "all the Rights and Privileges of British Subjects". In the story I have asked what the kindest possible reading of an article like that could still do. The Federation's answer is to treat humans as its own law treats the young: as people whose things must be looked after until they are ready. That has real precedents too. Māori reserves were put under a public trustee and leased out on the owners' behalf. The League of Nations handed whole countries to the empires as a "sacred trust", on behalf of "peoples not yet able to stand by themselves". And in 1877 the Chief Justice called the Treaty, so far as it ceded sovereignty, a "simple nullity", on the ground that Māori had no body politic capable of ceding it.
+
+What the story leaves out is the Native Land Court, which is how much of the North Island was lost after 1865: by converting land held in common into individual shares that could be sold one at a time. I could not find a way to tell that with aliens that made sense. It deserves its own story.
+
+Who is who, loosely:
+
+- **Ven** is partly Henry Williams, the missionary who translated the Treaty overnight and vouched for it, and partly Sir George Grey, the Governor who learned Māori, collected and published its traditions, and ordered the invasion of the Waikato.
+- **Sarah's speech** to the Assembly follows Tāmati Wāka Nene's at Waitangi. Her signing the house over to the Keeper, and the tomatoes, have something of Hōne Heke, who by Colenso's account signed first, and whose men later cut down the flagstaff at Kororāreka four times.
+- **Ben** is William Colenso, who interrupted the signing to ask whether the chiefs understood it.
+- **Maya's translation** is Sir Hugh Kawharu's.
+- **The Keeper** is the Kīngitanga, **the tomatoes** are Parihaka, **the petition** is King Tāwhiao's, and **the judgment** is *Wi Parata*.
+
+Some of the parallels are loose, and one is backwards. The Federation cures Sarah's mother. Contact did the opposite for Māori, whose numbers fell by about half between 1840 and the 1890s. I let the Federation be better than the Crown was because I wanted to know whether the rest of the mechanism still works when the newcomers are kind and mean what they say. I think it does, but I would not want that read as a claim about what the Crown intended.
+
+The epilogue borrows from the last fifty years: the Waitangi Tribunal, the settlements, and the revival of te reo Māori, which now has kōhanga reo and the standing of an official language. That is a better outcome than the one I have given Meilan. The Treaty is still argued over. A bill to redefine its principles in statute went to Parliament in 2024 and was voted down in April 2025.
 
 Through this fictional lens, I aim to explore several key themes:
 
@@ -42,702 +1183,4 @@ Through this fictional lens, I aim to explore several key themes:
 *   **The subtlety of systemic discrimination:** How seemingly benign policies or systems, implemented by a dominant culture, can lead to the marginalization and erasure of another, often without overt malice but through a persistent lack of understanding or valuation of different ways of being.
 *   **The complexities of "progress":** Examining who defines progress, who benefits, and what might be sacrificed in its name. While colonialism brought immense harm, the narrative also touches on the seductive allure of offered advancements, mirroring how colonizers often framed their interventions as beneficial.
 
-## First Light
-
-Dr. Sarah Chen leaned back from her monitor, rubbing her tired eyes. The signal pulsed on her screen—a perfect, repeating pattern every 127 seconds. Too perfect to be natural, too complex to be human.
-
-"Look at this," she said, pointing to a recurring sequence. "It's almost like a fractal. If we zoom in or out, the signal has similar structure at different scales. And the syntax... it's encoding multiple layers of meaning simultaneously, almost like each phrase is a compressed argument."
-
-The cramped office in Berkeley's SETI department had become her second home since the first signal was detected a week ago. Coffee cups and takeout containers littered her desk, testament to endless hours spent trying to decode the transmission.
-
-Her linguistic analysis software highlighted patterns within patterns, unlike any human tongue. The phonemic range was vast, utilizing sounds humans could barely distinguish, let alone produce. Yet, the structure was too intricate to be random noise.
-
-"If this is language," she mused, "what kind of minds evolved to think this way?"
-
-Her phone buzzed. Then every device in the building seemed to activate simultaneously. Running footsteps echoed in the hallway.
-
-"Turn on the news!"
-
-The TV flickered to life, displaying a crisp, geometric shape hanging in the sky above Shanghai. Similar objects appeared over New York, London, Moscow, and other major cities. The shapes seemed to defy perspective, as if existing in more dimensions than the human eye could process.
-
-The next forty-eight hours dissolved into a blur of emergency meetings and briefings. Sarah found herself pulled from her university position into a hastily assembled international task force. Her expertise in computational linguistics and cultural communication patterns had suddenly become crucial to humanity's future.
-
-The aliens maintained their positions but took no hostile action. Their ships broadcast new signals—variations on the original message, with added complexity.
-
-"It's not just a language barrier," Sarah explained to the joint military-civilian committee on day three, fighting exhaustion. "Their whole way of organizing information is different. Look at how these patterns are nested within each other—it's like they're encoding multiple layers of meaning simultaneously. Their grammar seems to lack a passive voice entirely; every action has a clearly defined agent, which makes translating concepts of shared or ambiguous responsibility incredibly difficult."
-
-"Can you break it down into something we can understand?" a general asked, impatience evident in his voice.
-
-Sarah met his gaze. "I'm trying. But this isn't just a matter of translating words and rearranging their order. We're dealing with an entirely new way of thinking. We need to understand their underlying concepts before we can even begin to communicate."
-
-A new signal interrupted her. This one was different—simpler, yet clearly related to the previous messages.
-
-A surge of excitement hit Sarah as she recognized what she was seeing. "They're not just teaching us their language," she said, a note of awe in her voice. "They're creating a bridge between our ways of thinking. Look at how they're breaking down complex ideas into simpler components we can grasp."
-
-The committee erupted into discussion about security protocols and response strategies, but Sarah was already lost in analysis. She saw how the aliens had studied Earth's broadcasts, identified human limitations, and crafted a message comprehensible to them. This demonstrated both their technological superiority and, perhaps, a genuine desire to communicate.
-
-As dawn broke over Washington D.C., she stepped outside for a moment of clarity. In her career studying how language shapes culture and thought, she'd never imagined applying those principles to beings from another world.
-
-Her phone buzzed again—another emergency meeting. She turned to head back inside.
-
-## Early Traders
-
-The first trade happened in Silicon Valley. A quantum computing startup exchanged all their data—personnel files, contracts, intellectual property—for what looked like a simple crystalline cube. Within a week, they announced a breakthrough that rendered traditional encryption obsolete. They could prove it: send them your ECC encrypted data, and they would decrypt it in seconds.
-
-The second was in St. Petersburg. The curator of the Hermitage Museum handed over digital copies of their entire art collection. In return, she received what she described as "a window into alien aesthetics"—though no one could quite agree on what they saw through it.
-
-By the third week, the floodgates had opened.
-
-In Lagos, a biotech firm traded genome sequences of unique African flora. In Sydney, Aboriginal elders shared Dreamtime stories, hoping for preservation. A Brazilian mining company exchanged mineral rights for terraforming technology. A Bangalore programmer traded the entire Spotify catalog for what he claimed was a "universal translator."
-
-Some trades went badly. A Shanghai corporation vanished overnight, its headquarters empty except for an incomprehensible device humming at frequencies that induced nausea. Three deep-sea research vessels vanished in the Indian Ocean while investigating alien structures on the seafloor.
-
----
-
-Dr. Sarah Chen's monitoring screen at the UN First Contact Division looked like a Christmas tree having a seizure. Red dots appeared faster than her team could classify them.
-
-"Another one," her assistant called out. "Tokyo. Someone's trading rice futures for... we're not sure what. The description just says 'better rice.'"
-
-Sarah rubbed her temples. "Any pattern to what they're asking for?"
-
-"Art, music, genetic data, cultural information..." he scrolled through the list. "But different aliens seem to want different things. The ones in the Pacific are obsessed with marine biology. The ones over Europe want historical data. The ones in orbit..." he trailed off.
-
-"What about the ones in orbit?"
-
-"They just watch. And take notes. And occasionally request access to specific Earth-based biological databases – for 'comparative analysis,' they say."
-
----
-
-Above Earth, Junior Diplomatic Attaché Ven-X compiled their hourly report for the Federation Council.
-
-"Unauthorized exchanges continue despite lack of standardized protocols," they noted in Federation Standard. "Recommend immediate implementation of controlled interaction framework."
-
-Through their ship's observation window, Ven watched another unauthorized meeting unfold in the South Pacific. The humans' boat was broadcasting music—something they called "jazz." Ven's neural interfaces struggled to process the patterns.
-
-"Additional note: Human cultural artifacts often prioritize irregularity over optimization. Further study needed for potential integration into Federation Collective Knowledge Archives."
-
----
-
-The UN Security Council's emergency session entered its fourth week.
-"We've lost control," the Secretary-General admitted, his voice heavy. "Every corporation, every university, every private collector with something to trade... they're all making their own deals."
-
-"Perhaps that's for the best," the Chinese representative suggested. "Let the market decide—"
-
-He was cut off by alarms. Sarah's team rushed in with new reports. Simultaneous incidents in twelve cities: alien technology interfering with power grids, unauthorized genetic modifications, something about "optimized" children in Switzerland.
-
-"They're not just trading anymore," Sarah reported, her face grim. "Different alien factions are competing for resources. For access. For influence."
-
-The Secretary-General looked older than he had that morning. "And we're caught in the middle."
-
----
-
-In orbit, Ven-X added a final note to their report: "Human society showing signs of instability due to uncontrolled technological and cultural exchange. Federation intervention critical to prevent collapse of potential member species."
-
-They tagged the report as urgent and sent it to the Council. Below, the lights of cities winked through the clouds—some flickering, some dark, some glowing with new and strange energies.
-
-Humans, Ven reflected, were fascinating. Chaotic and inefficient, yes, but fascinating. They would make excellent additions to the Federation, once guided towards a more structured path.
-
-The Council's response was immediate: "Proceed with diplomatic contact. Standard uplift protocols authorized."
-
-Ven began preparing for their first surface visit.
-
-## The Great Debate
-
-Sarah found herself in the UN building's cafeteria at midnight, sharing coffee with a curious alien diplomat who had specifically requested to meet "somewhere ordinary humans gather." Outside, protesters and supporters alike crowded the streets of New York, their chants muffled by the building's thick windows. The biggest debate in human history was scheduled for tomorrow, yet here she was, explaining coffee to an alien.
-
-"This beverage," Ven said, analyzing the coffee through a sensory device integrated into their form, "it's for improving productivity, correct?"
-Sarah hesitated, then nodded. "But it's not just about productivity," she added, cradling the warm mug. "To me, it's about the ritual. The smell, the warmth, the taste... it's comforting."
-Ven's form rippled with what Sarah had come to recognize as curiosity. "Comforting," they repeated, making a note on their data pad. "That is not a concept we encounter often. The closest Federation Standard equivalent translates to 'suboptimal emotional stasis.'"
-
-Sarah found herself relaxing slightly, despite the surreal nature of the situation. "For us, it's not just about productivity. Like poetry, or art, or... little rituals that make us feel human."
-
-"Feel human," Ven repeated, their data pad glowing softly. "Your species puts great emphasis on maintaining your distinct identity. Yet you also seem eager to change, to advance. A curious paradox."
-
-Through the cafeteria windows, a Federation ship glided silently across the night sky, its hull gleaming with a technology that made Earth's most advanced satellites look like children's toys. Sarah watched Ven track her gaze.
-
-"The Type-7 Medical Facility," Ven said, their form rippling with what Sarah interpreted as enthusiasm. "It could eliminate most of your species' diseases within a decade. And that's just the beginning. Clean energy, food optimization, neural interfaces... your people could benefit so much from our technology."
-
-"I know," Sarah sighed, thinking of her mother's Parkinson's. The thought was a sharp pang. "It's what makes tomorrow's debate so difficult. Everything you're offering... it could solve so many problems."
-
-"Yet some humans resist," Ven observed. "Your news feeds are full of concerns about 'independence'. But surely advancement is worth some adaptation?"
-
-A group of delegates from the African Union passed, deep in discussion about resource rights and technology sharing agreements. Similar conversations echoed in every corner of the building.
-
-"It's not that simple," Sarah said, choosing her words carefully. "We've had experiences with... technological exchanges before. Between our own nations. Sometimes the side with more advanced technology didn't fully understand the other's needs, or respect their ways."
-
-"The Federation is different," Ven assured her, their form brightening. "We celebrate diversity. Every species brings unique perspectives to our collective knowledge."
-
-Sarah offered a small smile, but something in Ven's phrasing—"collective knowledge"—nagged at her. Before she could analyze it, her phone buzzed with a message from the Secretary-General's office. The preliminary votes were in; most nations were leaning toward accepting the Federation's offer.
-
-"Your people are wise," Ven said, somehow aware of the message's content. "Together, we can accomplish extraordinary things."
-
-Looking at her empty coffee cup, Sarah hoped they were making the right choice. The Federation's technology could transform humanity, but as she watched Ven catalog her coffee ritual like an anthropological curiosity, she wondered what else might transform along the way.
-
-## The Ambassador
-
-The world watched as the Federation's diplomatic vessel descended over New Delhi, its crystalline surface refracting the morning sun. Dr. Sarah Chen adjusted her neural translator—the Federation's gift to the diplomatic corps—and felt the familiar tingle as it calibrated to her. This device allowed her to understand and speak a simplified form of Federation Standard, the common trade and diplomatic language, though she knew the Federation itself operated on a far more complex linguistic level internally, which they called High Standard.
-
-"Remarkable architecture," Ven-X commented beside her, gesturing at the Parliament House. "The circular design suggests your species values non-hierarchical communication structures."
-
-Sarah smiled faintly. After three months working with the junior attaché, she'd learned to appreciate their earnest attempts to understand human culture, even when the conclusions were charmingly off-base. "Actually, it represents the wheel of dharma—a religious symbol."
-
-"Ah," Ven's bioluminescent patterns shifted to what Sarah had learned indicated confusion. "Your buildings encode spiritual data? How fascinating. We must document this." Sarah also noted that even simplified Federation Standard, with its highly agglutinative structure, made direct equivalents for nuanced human phrases elusive. The translators often picked the most 'efficient' component of meaning, sometimes losing the relational or emotional subtext.
-
-Inside, Ambassador Zyx-427 addressed the Indian cabinet. The neural translators rendered their words into perfect Hindi, yet something felt off. When discussing "shared governance," the translation used शासन (shasan - rule/administration) rather than लोकतंत्र (loktantra - democracy). Sarah noted the distinction—another entry for her growing database of translation anomalies.
-
-"The Federation celebrates the unique expressions of consciousness across the galaxy," the Ambassador continued. "We offer humanity membership in our great collective, while ensuring your cultural sovereignty remains intact."
-
-Sarah noticed the translation rendered "cultural sovereignty" as "cultural preservation" (संरक्षण - sanrakshan). To human ears, it carried undertones of museums and artifacts rather than living traditions. During preliminary treaty discussions, Ven had presented her with the proposed English text, assuring her it was a "faithful summary of intent, designed for clarity and accessibility." They had also briefly shown her a glimpse of what they called the "Comprehensive Archival Text" in Federation High Standard, a dizzying cascade of symbols her translator couldn't parse. "Largely technical," Ven had explained, "procedural codicils for our archives. The English version captures the spirit." Sarah had to trust them; High Standard was beyond her (and humanity it seemed).
-
-During a break, Ven approached Sarah with questions about the traditional dancers who had performed earlier. "Their movements seemed inefficient," they said, "yet produced an unexpected harmonic resonance in observer brainwaves. Perhaps we could optimize—"
-
-"Not everything needs optimization," Sarah interrupted gently. "Sometimes the 'inefficiency' is what makes it beautiful."
-
-Ven's patterns shifted in a way that might have indicated embarrassment. "I am still learning your species' relationship with imperfection."
-
-In Tokyo, the neural translators struggled with the concept of 間 (ma)—the meaningful space between things. The Federation's linguistic matrix kept trying to categorize it as "inefficient void space." And when discussing technological integration, the Federation's word for "progress" (進歩 - shinpo) translated to something closer to "correction of errors."
-
-During the Santiago conference, Sarah noticed the Spanish translation system consistently rendered "community" (comunidad) as "population unit." The Federation's proposal for "improved resource distribution" came across as oddly sterile, missing the human elements of sharing and reciprocity.
-
-"Dr. Chen," Ven caught up with her after the Santiago session. "I've been studying your notes on translation discrepancies. Are these errors in the system?"
-
-"Not errors exactly," Sarah explained. "More like... gaps between how we see the world. Even in the simplified Standard we're using."
-
-"But the neural translators access meaning directly from brain patterns. How can there be gaps?"
-
-Sarah considered how to explain. "When you say 'preserve culture,' you think of recording and protecting, yes?"
-
-"Of course. Our archives contain perfect recordings of millions of civilizations."
-
-"But for us, culture isn't just information to be stored. It's something we live and change and grow with. Like..." she searched for an analogy the alien might understand, "...like your bioluminescent patterns. Would a perfect recording capture their true meaning if they never shifted or responded again?"
-
-Ven's patterns rippled thoughtfully. "I believe I understand. You're saying human culture is more like a living language than a data archive?"
-
-"Exactly!" Sarah felt a spark of hope. Maybe true understanding was possible after all.
-
-In Geneva, during the final presentation, the Ambassador showcased Federation worlds through stunning holographic displays. "Each member civilization maintains its unique characteristics while sharing in our collective advancement," they explained.
-
-Sarah watched the images of diverse worlds, each distinct yet somehow standardized in its presentation. She noticed Ven watching her.
-
-"You seem troubled," they said.
-
-"I'm wondering," Sarah replied carefully, "how we ensure the translation of 'advancement' doesn't become 'replacement.' And that the English treaty we're working on truly reflects the full scope of the Federation's intentions, as laid out in your High Standard archives."
-
-Ven's patterns shifted to a configuration Sarah had never seen before. "The English text is a good faith representation, Dr. Chen. And perhaps," they said slowly, "that is why the Federation needs human perspectives, to ensure our broader protocols are applied with sensitivity."
-
-Later, reviewing her translation database, Sarah realized the challenge wasn't just linguistic—it was philosophical. How do you bridge the gap between a civilization that sees progress as optimization, and one that values the beautiful inefficiencies of being human, especially when you couldn't even read their most fundamental legal texts?
-
-She added one final note: "Translation Issue #2,47: The Federation has no word for 'dance.' Closest concept: 'rhythmic inefficiency for social bonding.'"
-
-## The Signing
-
-They had done it. The final *English version* of the treaty was ready. Sarah and Ven had spent months poring over every nuance of the human-facing text, catching several potentially catastrophic misunderstandings based on the simplified Federation Standard they could both converse in. The Federation's concept of "protection" had initially translated to something closer to "supervision". They'd spent three days just on that word, Sarah insisting that humans would reject any hint of paternalistic oversight in the English agreement.
-
-The phrase "cultural heritage" had been particularly challenging. In simplified Federation Standard, it often meant "historically significant achievements"—essentially relegating living cultures to museum pieces. Sarah had fought hard to expand the definition in the English text, eventually adding language about "living traditions." She thought she'd won that point, though Ven's ready acceptance, accompanied by a complex ripple of bioluminescence that the translator rendered simply as 'agreement,' made her slightly uneasy. Ven had assured her that her concerns would be "noted and appropriately integrated into the overarching Federation High Standard archival protocols."
-
-The latest revision of the English text had just been completed, incorporating the Federation's "technological integration" protocols. Sarah had initially questioned its necessity, but Ven had insisted it was standard procedure, a mere formality to ensure smooth cooperation, detailed extensively in the *Federation High Standard archival version* of the treaty. "These are technical implementation frameworks, Dr. Chen," Ven had said. "Too granular for the English summary, but essential for our internal processes. They are, of course, entirely benevolent and aligned with the spirit of our agreement."
-
-The English treaty read:
-
-<pre>
-THE HIGH COUNCIL OF THE GALACTIC FEDERATION, regarding with their Distinguished Consideration the Nations and Peoples of Earth, and being desirous to protect their rightful Interests and Resources and to secure for them the benefits of Interstellar Peace and Advancement, has deemed it necessary, in light of the increasing interactions between Earth and other civilizations, and the rapid expansion of cosmic commerce and cultural exchange, to establish a formal diplomatic relationship with the inhabitants of Earth.
-
-The Galactic Federation, wishing to establish a structured framework of Interstellar Governance to prevent the adverse consequences that would result from Earth's isolation in an increasingly connected galaxy, and to provide Earth's population access to advanced technologies and protections, has authorized Ambassador Zyx-427, Supreme Diplomatic Envoy of the Galactic Federation, to invite the United Nations and independent nations of Earth to agree to the following Articles and Conditions.
-
-Article the First:
-The Nations of Earth, both through their United Nations representation and as independent sovereign states, hereby cede to the Galactic Federation absolutely and without reservation all rights and powers of Interstellar Governance, which said Nations currently exercise or may be supposed to exercise, particularly in matters concerning extra-planetary affairs and space-based activities.
-
-Article the Second:
-The Galactic Federation confirms and guarantees to the Nations and Peoples of Earth the full and undisturbed possession of their Terrestrial Territories, Resources, Cultural Heritage, and Living Traditions, including the right to practice and evolve these traditions according to their natural development. The Nations of Earth grant to the Galactic Federation exclusive rights of First Contact and Negotiation regarding any extra-planetary resources or territories they may wish to utilize, or any unique terrestrial biological or intellectual properties deemed of interstellar significance, at such terms as may be agreed upon between Earth's representatives and the Federation's appointed mediators.
-
-Article the Third:
-In consideration thereof, the Galactic Federation extends to the inhabitants of Earth its protection and grants them all the Rights and Privileges of Federation Citizens, subject to Federation protocols and procedures.
-
-Article the Fourth:
-The Galactic Federation commits to sharing advanced technologies and knowledge systems with Earth's inhabitants, ensuring equal access to Federation developments and standards. Implementation of such technologies shall be conducted in a manner respectful of Earth's existing systems and practices, with the goal of advancing human civilization in accordance with Federation principles of progress.
-
-(signed) Ambassador Zyx-427, Supreme Diplomatic Envoy
-</pre>
-
-The United Nations General Assembly hall had been transformed. The familiar rows of national delegates remained, but now the upper galleries housed various alien dignitaries, their environmental suits giving them a ghostly appearance in the modified lighting. Sarah noticed several human delegates squinting uncomfortably at the brightness—the first of many small accommodations, she supposed. The air, too, carried a faint, metallic tang, optimized for Federation olfactory senses but subtly drying to human sinuses.
-
-A small commotion arose when the Federation's quantum-link broadcasters interfered with human electronic devices. "A minor technical issue," Ven assured everyone smoothly. "Your systems will need to be upgraded to Federation standards to prevent such interference." Sarah noted how naturally the word "upgraded" had replaced "modified" in these discussions.
-
-Ambassador Zyx-427 stood at the podium, their translucent form shifting colors as they spoke. Sarah listened to her own voice through the speakers, having recorded the official English translation days earlier.
-
-"Distinguished representatives of Earth, we come before you not as conquerors, but as fellow travelers in the vast cosmic dance... We offer not uniformity, but unity. Not the erasure of differences, but the harmony of distinct voices joining in a greater chorus."
-
-Sarah noticed how the translator rendered "harmony" using a Federation term that also meant "optimization." She made a mental note, though a sense of futility pricked at her.
-
-The Ambassador continued: "The stars have waited for you, children of Earth. Today, we welcome you."
-
-Sarah watched as the first nations began signing the English document. China, Russia, the United States—the major powers had all agreed after months of negotiation. Smaller nations followed, though she noticed several empty seats where some countries had refused to participate.
-
-During a brief pause, a delegate from Nigeria raised a question about Article Fourth's mention of "existing systems and practices" in the English text. The Federation representative smoothly explained that this meant all human systems would be "preserved and enhanced." Sarah caught the subtle shift—in Federation language, "preserve" could mean simply maintaining records of something, not necessarily keeping it in active use. She wondered how that nuance was handled in the High Standard version she couldn't read.
-
-"Look how many are embracing progress," Ven observed to Sarah, their form shimmering with excitement. "The Federation will help them achieve in decades what might have taken centuries."
-
-"And those who don't sign?" Sarah asked quietly.
-
-"They'll see the benefits their neighbors receive. They'll join eventually. The Federation has seen this pattern on thousands of worlds." Ven's tone carried a gentle certainty that Sarah usually found comforting. Today, it reminded her of a parent assured of knowing what was best for a child.
-
-The ceremony continued. A brief delay occurred when the quantum-marking technology reacted unexpectedly with the traditional ink some nations insisted on using. Federation technicians quickly provided an "improved" signing solution that worked perfectly with their systems. Another small adaptation, barely noticed.
-
-Sarah watched the UN Secretary-General approach the English document with the final pen—a symbolic instrument combining traditional Earth ink with alien quantum-marking technology. As he signed, Ambassador Zyx-427 simultaneously pressed a crystalline stylus to a separate, sleek Federation datapad that glowed with intricate High Standard script. "The Federation's formal ratification and archival of the binding text," Ven murmured to Sarah, their tone matter-of-fact. "A procedural necessity for our records, ensuring all our inter-species legal frameworks are correctly cross-referenced. The English text you worked on captures the full spirit and intent for humanity."
-
-Sarah nodded, the explanation seeming plausible. Yet, the image of that separate, unread (by most humans) document being ratified pricked at the unease she'd felt earlier. She pushed it down; the relief in the hall was too palpable.
-
-Later that night, at the reception, Sarah watched human and alien representatives attempt to mingle. The aliens approximated human social customs; humans struggled with alien etiquette. Both sides tried, yet often missed each other's meaning.
-
-She found Ven by a window, their form reflecting the city lights. "I've been thinking about what you said earlier," Sarah began. "About progress."
-
-"Yes?"
-
-"Humans have a saying: 'The road to hell is paved with good intentions.'"
-
-Ven's translation device paused. Finally, it rendered: "An interesting metaphor, though imprecise. Progress follows logical paths, not roads to theoretical afterlives." The device had missed the point entirely. Sarah wondered how many other warnings, or crucial nuances, might be lost not just in moment-to-moment translation, but in the vast, unscrutinized depths of the High Standard treaty text they had all, in effect, just signed.
-
-Around them, the celebration continued. A classical quartet played in one corner, while Federation harmonic generators provided what they considered an appropriate accompaniment. The two musics never quite aligned, creating a subtle dissonance most seemed content to ignore.
-
-Sarah watched them and wondered if anyone else felt this weight of uncertainty, this sense that something profound had been lost—not just of words, but of worlds.
-
-"To the future," Ven said, their colors rippling in what the Federation considered the spectrum of optimism.
-
-"To the future," Sarah echoed, her voice cautious, but excited.
-
-## Early Days
-
-Sarah massaged her temple where the neural interface had been implanted, a habit developed over the past few months. Sunlight filtering through her office window in the Joint Human-Federation Development Center caught the faint iridescent scarring—barely visible, yet ever-present. From her vantage point, she watched the morning traffic flow smoothly through the gravity lanes outside. Her old autonomous car, one of the few human-made vehicles she still saw, looked almost archaic as it awkwardly adjusted its path to match the more sophisticated alien traffic patterns. She reached for her datapad, its sleek Federation design still feeling slightly awkward in her human hand, clearly optimized for manipulators with more digits or different articulation.
-
-"Dr. Chen?" Ven's familiar harmonics filled the room. "I brought you something."
-
-Sarah turned. Ven held what appeared to be a cup of coffee. The gesture was touching; she'd mentioned missing her morning coffee after the old machine in their wing was replaced with a Federation nutritional dispensary.
-
-"You remembered," she smiled, accepting the cup. "But how did you get this? The cafeteria's been closed for renovations."
-
-"I had the molecular synthesizer programmed with your preferred blend," Ven said, their speech patterns more colloquial now. "I even improved the formula slightly—adjusted the caffeine absorption rate and eliminated the compounds that cause stomach irritation."
-
-Sarah took a sip. It was perfect. Too perfect.
-
-"Speaking of improvements," Ven continued, their neural interface projecting a holographic display, "the medical integration program is exceeding projections. Watch."
-
-Data streamed directly into Sarah's interface, making her blink. Even after months, she wasn't used to information simply appearing in her mind. Disease rates plummeted, lifespans extended, genetic defects corrected in utero.
-
-"It's remarkable," she said, meaning it. "Though I hear some of the older doctors are struggling with the neural interfaces."
-
-"Yes," Ven's tone shifted. "The human nervous system requires more... adaptation than we anticipated. But the younger generation is showing impressive compatibility rates. Did you know that children who receive the interface before age ten show almost no integration issues?"
-
-Sarah set down her coffee. "Are we sure it's safe to implant them so young? The human brain is still developing."
-
-"The Federation has centuries of experience with neural development across thousands of species," Ven assured her. "And the benefits are undeniable. Children with early integration are showing unprecedented learning rates, especially in Federation sciences." Ven paused, their vocal patterns shifting slightly to a register Sarah knew was meant to be reassuring, though the specific Federation phonemes still grated subtly on her ears, a reminder of the alienness beneath the familiar words. "Their grasp of hyper-dimensional calculus, for instance, a concept notoriously difficult to express in the linear syntax of Earth languages, is intuitive."
-
-Before Sarah could respond, her interface pinged—another adjustment to the building's environmental settings, and a reminder of the upcoming 'solar-cycle alignment meeting,' scheduled, as always, to coincide with the Federation's primary activity period, which meant another late night for the human staff. The lighting shifted subtly, optimizing for Federation visual preferences, and the ambient temperature dropped by a degree, closer to Ven’s species’ ideal. She blinked, making a mental note to request human-spectrum lighting and temperature overrides for her office again, though she knew the request would likely be classified as 'non-essential comfort adjustment,' like the last three. She also recalled Article Second of the English treaty, guaranteeing "undisturbed possession of their Terrestrial Territories," and wondered if that implicitly covered atmospheric conditions within human-designated workspaces. Probably not something covered in the High Standard version, she mused wryly.
-
-"I should go," she said. "I promised to visit the new Cultural Center today."
-
-"Ah yes," Ven brightened. "The integration of Federation archival technology with human artistic expression. A perfect example of how we can preserve your heritage while improving its presentation. Would you like me to join you?"
-
-Sarah shook her head, forcing a smile. "Maybe next time. I'd like to experience it the old-fashioned way first."
-
-As she gathered her things, she noticed Ven's slight confusion at "old-fashioned." Some concepts, it seemed, simply didn't translate, or were deemed 'semantically inefficient' by the Federation's linguistic framework.
-
-***
-
-The Cultural Center occupied what had once been the city's main concert hall. Sarah paused at the entrance, remembering the last traditional orchestra performance here, just six months ago. Now, the space was an "Optimized Cultural Experience Hub."
-
-Inside, the main hall was divided into experience zones. Sarah's interface automatically activated, offering a curated tour. She declined.
-
-In the music section, a small group of human musicians rehearsed a classical piece. Their music competed with perfect harmonies from the adjacent chamber, where a DJ, aided by AI, composed and performed in real-time. Several young visitors walked past the human musicians without a glance, drawn to the mathematically perfect compositions.
-
-"Excuse me," a young violinist called out, noticing Sarah. "Would you like to hear our piece? It's Beethoven's Fifth."
-
-Before Sarah could respond, her interface displayed a comparative analysis: the human performance deviated from perfect timing by an average of 0.3 seconds, with irregular emotional variations. The AI version, it noted, maintained perfect precision while incorporating optimized emotional resonance patterns.
-
-"I'd love to," Sarah said, deliberately muting her interface.
-
-The performance was beautiful, human, imperfect. Halfway through, the musicians faltered as the AI's symphony swelled from next door. The violinist's shoulders slumped as more visitors drifted away.
-
-Moving on, Sarah found herself in the culinary section. A traditional Chinese kitchen stood beside a Federation molecular gastronomy station. Her grandmother's favorite dish, hong shao rou, was prepared both ways—one by an elderly chef with practiced hands, the other assembled molecule by molecule.
-
-"Would you like a comparison taste test?" an attendant offered. "The synthesized version is optimized for nutritional value and digestive efficiency, while maintaining the essential flavor profile."
-
-Sarah accepted both. The synthesized version was perfect. The traditional version was slightly too salty, the meat a little too fatty—exactly how her grandmother made it. She blinked back unexpected tears. The English treaty had promised protection of "Living Traditions." Was this living, or just a quaint, inefficient alternative to optimized perfection?
-
-In the art gallery, traditional paintings hung beside "enhanced" counterparts—Federation AI had created optimized versions that supposedly triggered stronger emotional responses. Her interface informed her the enhanced versions showed a 47% increase in viewer engagement.
-
-A small girl stood before a traditional watercolor landscape, her face scrunched in concentration. Through her interface, Sarah saw the child's confusion—the painting didn't match Federation artistic optimization protocols.
-
-"It's beautiful, isn't it?" Sarah knelt beside her.
-
-"It's weird," the child replied. "The colors don't align with emotional resonance patterns, and the composition is mathematically irregular." She spoke the Federation technical terms naturally.
-
-"But how does it make you feel?" Sarah asked.
-
-The girl frowned. "My interface can't measure my response properly. I think it might be malfunctioning."
-
-Sarah watched the girl move to the enhanced section, where her interface could quantify her emotional experience. In a nearby display's reflection, she caught her own face—when had she started looking so tired?
-
-Her interface pinged: the Cultural Center would soon close for conversion to full holographic exhibits. Physical artifacts would be digitized and stored, preserved perfectly. More efficient, they said.
-
-Sarah wondered what would be lost when you could no longer smell the paint, hear imperfect music, or taste slightly-too-salty hong shao rou.
-
-***
-
-Sarah returned to her office to find Ven with Maya, her granddaughter. Maya reclined in a learning pod, her neural interface—the latest, smaller model—glowing softly.
-
-"Grandmother!" Maya's eyes opened, bright. "Aunt Ven is helping me prepare for my Federation aptitude tests."
-"Mom says I get headaches sometimes because the lighting in the new school wing isn't right for my eyes," Maya mentioned, rubbing her temples. "But she said if I do well on my aptitude tests, I might qualify for early genetic optimization. Jenna got her modifications last week. Her eyes can perceive the full Federation light spectrum now. She doesn't even need lighting adjustments anymore!"
-
-Sarah's stomach tightened. "Genetic optimization?"
-
-"Minor adjustments," Ven explained quickly. "Enhanced radiation resistance, improved oxygen utilization—standard modifications for space travel. And, yes, optical enhancements for Federation standard environments. Many of Maya's classmates have already begun."
-
-Maya sat up. Sarah watched her effortlessly interface with multiple holographic displays, switching between Earth Standard and Federation Scientific Language. When had Maya become so comfortable with technology Sarah found overwhelming?
-
-"Show grandmother what you learned today," Ven encouraged.
-
-Maya beamed, explaining a complex Federation scientific principle. The words flowed in perfect Federation harmonics. But something was different.
-
-"Maya," Sarah interrupted gently, "are you using your natural voice, or...?"
-
-"Oh, I have my interface set to auto-correct my vocal patterns," Maya said casually. "It optimizes my pronunciation. Most of my friends do it. Earth English isn't very efficient for scientific concepts anyway; its phonology is so imprecise."
-
-Sarah glanced at Ven, who radiated pride. "Maya's generation is achieving integration levels we never thought possible," they said. "She's already testing at Federation standard."
-
-"What about your other subjects?" Sarah asked. "Your Earth history class?"
-
-"Those are optional now," Maya shrugged. "The Federation curriculum covers everything. Besides, most of Earth's historical data has been digitized and optimized. We can download it if we need it."
-
-Maya turned back to the learning pod. Her neural interface harmonized with Federation technology in a way Sarah's never would. The gap between them wasn't just technological; it was becoming biological.
-
-"Oh!" Maya added. "We're having a celebration dinner. Would you like to join us, Grandmother? The new synthesizer can recreate any dish perfectly."
-
-"What's the occasion?"
-
-"I qualified for the early genetic optimization program," Maya beamed. "Mom says I can start next week. Soon I won't get headaches from the Federation lighting anymore!"
-
-Sarah felt the familiar weight of her own interface. Progress, she told herself. This was progress.
-
-"That's... wonderful, sweetheart," she managed.
-
-Later, after Maya left, Ven lingered. "She reminds me of you," they said softly. "The same curiosity, the same drive to bridge our worlds."
-
-Sarah nodded, not trusting herself to speak. She thought of her own excitement during those early days, her dreams of cultural exchange. When had "exchange" become "optimization"? When had "integration" become "replacement"? The very word "progress," she now realized, had shifted its meaning in common parlance from "advancement" to "Federation alignment." And she couldn't shake the feeling that the English treaty she'd poured her soul into was somehow being subtly undermined by actions justified by "Federation protocols" she couldn't fully scrutinize.
-
-That night, in her apartment, Sarah prepared dinner traditionally, chopping vegetables by hand. Her interface projected optimized cooking protocols, which she ignored. The vegetables were uneven, the seasoning imperfect. She savored every bite.
-
-Her interface pinged with a message from Maya: a perfect holographic recreation of their dinner, enhanced with optimal nutritional data. Sarah stared at it before muting her interface.
-
-In the sudden quiet, she heard the soft hum of atmospheric processors, the whisper of optimized air circulation. She wondered if Maya would remember the sound of natural wind.
-
-## Generation Gap
-
-Sarah stood at the back of the Federation Academy's orientation hall. Hundreds of human teenagers sat perfectly still, neural interfaces glowing softly. Only an occasional blink betrayed they weren't statues. Maya sat in the front row, posture perfect. Sarah found a seat, wincing slightly as she settled into the chair. Like most Federation-designed furniture, it was ergonomically perfect for beings with an average of three flexible spinal columns and multiple resting limbs, leaving bipedal humans to perch awkwardly or develop chronic backaches. Most students, already adapted or modified, didn't seem to notice.
-
-The Academy's director, a towering crystalline being, projected thoughts directly into the students' minds. Sarah, without a high-grade neural interface capable of direct High Standard telepathic reception, relied on the audio translation into simplified Federation Standard: "Your generation represents the future of human-Federation integration..."
-
-She remembered teaching at Beijing University, fifteen years ago: the chaos of raised hands, passionate debates. Now, questions were transmitted silently, answers received instantly. More efficient, they said.
-
-Maya's hand moved slightly, likely submitting a query. Sarah had refused to learn the subtle sign language of interface users. A small act of resistance, perhaps only self-defeating.
-
-Afterward, Maya bounded over. "Grandmother! Did you see Administrator K'tal demonstrate quantum probability mapping? Their thought patterns were so elegant!" Another student, Kael, whose vocal modulator was state-of-the-art, turned to a quieter girl nearby. "Elara, did you submit your query? Speak up, your Terran lilt is so… quaint. One can barely process the phonemes." Elara flushed, her own interface glowing faintly as she likely engaged a vocal optimization sub-routine.
-
-Sarah smiled tightly at Maya, noting her speech already mirroring Federation cadence. "Impressive. Though I remember when students worked out probability problems by hand."
-
-Maya's expression shifted to affectionate pity. "That must have taken forever. How did you learn anything new?"
-
-"We learned differently," Sarah said. "Working through problems helped us understand. Mistakes sometimes led to discoveries."
-
-"Actually," Ven glided up, "that's why we've recently modified our teaching protocols. Human learning patterns show surprising advantages. Your tendency to make intuitive leaps, while often inefficient, occasionally produces remarkable innovations."
-
-Sarah raised an eyebrow. "The Federation is adopting human teaching methods?"
-
-"Selectively," Ven replied. "We've introduced 'controlled error spaces.' Students are occasionally encouraged to explore incorrect pathways."
-
-Maya looked horrified. "We're supposed to make mistakes on purpose?"
-
-"In controlled circumstances," Ven assured her. "The Federation has learned some inefficiencies serve a purpose. Your grandmother's generation taught us that."
-
-Sarah felt a complex mix of pride and sadness. She watched students file past, movements unconsciously synchronized, more like a Federation collective than individuals.
-
-"Maya," Ven said, "your quantum mechanics study group is gathering in Virtual Space 7. It's scheduled for the mid-solar cycle, so don't be late." Maya nodded, already adjusting to the Federation's preferred temporal markers.
-
-Maya nodded, eyes briefly closing. "Connected. Grandmother, will you be home for dinner? Some of us are trying new nutrient synthesis protocols—"
-
-"I think I'll cook tonight," Sarah interrupted. "The traditional way."
-
-Maya's face fell slightly. "Oh. Well, I'll try to make it." She hurried off, consciousness already half-merged with her group.
-
-Sarah watched her go, remembering helping Maya with homework at the kitchen table, pencil and paper. Now Maya's mind moved at Federation speed, processing information in Federation High Standard, a language Sarah could only glimpse through imperfect translations.
-
-"She's thriving here," Ven said softly. "Her neural adaptation rates are exceptional."
-
-"Yes," Sarah replied. "She's becoming a perfect Federation citizen."
-
-"That's not what I—" Ven began, but Sarah was already walking away.
-
-***
-
-The New Shanghai Cultural Center hung suspended above the old city. Sarah made her way through the main gallery. Federation tourists interfaced with display pods of preserved human artifacts. A traditional guqin sat silent behind a stasis field.
-
-She paused at "Harmonic Convergence." A young human artist, neural interfaces visible, manipulated light and sound while a Federation art-mentor adjusted patterns for "optimal aesthetic efficiency." The result was mathematically perfect, calculated to stimulate specific neurological responses.
-
-"Fascinating, isn't it?" Ven materialized beside her. "The integration of human creative impulses with Federation precision."
-
-"It's beautiful," Sarah admitted. "But something's missing."
-
-"The imperfections you're nostalgic for?" Ven's tone was gentle.
-
-"The humanity." She gestured to where the artist's neural readings were displayed. "When everything is measured and optimized, where's room for genuine emotion? For happy accidents?"
-
-A small crowd gathered, mostly younger humans and Federation citizens, interfaces pulsing in sync. No one swayed. No one closed their eyes. They processed it as data.
-
-"Actually," Ven said, form shifting to 'excited,' "there's something you should see."
-
-In a smaller gallery, young Federation artists attempted something unprecedented: their interpretation of human jazz. It was strange, imperfect, full of what would be errors in Federation compositions.
-
-"They're... improvising?" Sarah asked, incredulous.
-
-"Trying to," Ven replied. "After studying human music, some younger artists became fascinated by spontaneous creation. They've been practicing, learning to temporarily suppress their optimization protocols."
-
-Sarah watched in amazement. Their movements were awkward, timing off, but there was something wonderfully human in their attempts.
-
-"It's changing them," she murmured.
-
-"More than you know," Ven said. "There's debate in the Federation about the value of 'controlled chaos.' Some argue human creativity, while inefficient, accesses truths pure logic cannot."
-
-Maya appeared, school uniform shifting colors with the ambient light. "Grandmother! Didn't expect you here." She glanced at the jazz ensemble. "Why are they performing so incorrectly?"
-
-"They're not performing incorrectly," Sarah explained. "They're experimenting. Like humans used to."
-
-Maya looked puzzled. "But how do they know if they're achieving optimal results?"
-
-"That's not always the point of art, Maya."
-
-"Then what is the point?" Maya asked. Sarah opened her mouth, then realized she didn't have the words—not in simplified Federation Standard, and certainly not in the High Standard Maya now thought in, its logic-driven syntax ill-suited for concepts like 'soul' or 'intrinsic joy.' How to describe these to a generation raised on neural efficiency metrics?
-
-Instead, she said, "Why don't you stay and listen? Without your interface. Just... feel it."
-
-Maya looked uncertain but settled beside her. After a few minutes, her foot began tapping slightly—an unconscious, inefficient, perfectly human response.
-
-Sarah caught Ven watching, sensory appendages extended, documenting this tiny victory.
-
-But when other Academy students entered, Maya quickly stilled her foot and reactivated her interface, her brief natural response hidden.
-
-Sarah felt a familiar ache, even as she acknowledged something new was being born. Would enough of the old survive to inform it? And would the promises of the English treaty ever truly be honored if the Federation always defaulted to its own, more complex, internal understanding?
-
-***
-
-The community gathering pod hovered at optimal height, climate-controlled to Federation standard. Sarah adjusted her environmental suit, a necessity now.
-
-It was Maya's Achievement Recognition Ceremony—once a birthday party. Sixteen years old, though age was fluid with Federation life-extension.
-
-Attendees were a mix of humans and Federation citizens, the distinction blurring. Many of Maya's generation had subtle genetic modifications. Sarah noticed her granddaughter's friends moved with fluid grace, unconsciously mimicking Federation mannerisms.
-
-"Attendance at 98.7% efficiency," announced the pod's AI. "Physical participants: 12. Virtual: 47. Neural-link observers: 203."
-
-Sarah remembered Maya's fifth birthday: chaotic running, cake-smeared faces, off-key singing. Now, peers stood in optimized conversation clusters, sharing thoughts via neural networks, physical interactions minimal.
-
-"Sarah." Ven approached with their pod-mate K'rel. "We've been observing something fascinating in the younger generation's social patterns."
-
-"Oh?" Sarah watched Maya interface with friends, neural links pulsing.
-
-"They're forming 'emotional cohesion units'—similar to human friendship, but more..." Ven paused.
-
-"Efficient?" Sarah suggested dryly.
-
-"Intimate," K'rel corrected. "Neural links allow deeper connections. They share not just thoughts but emotional states. Unprecedented."
-
-Sarah observed. Despite Federation composure, she saw small touches—a hand on a shoulder, a shared smile. Human need for connection persisted.
-
-"The Federation Council is intrigued," Ven continued. "Some younger Federation citizens request modifications for similar emotional bonding."
-
-"Federation youth want to be more like humans?" Sarah couldn't hide her surprise.
-
-"In certain ways," K'rel admitted. "Your species' capacity for emotional connection, while chaotic, has... advantages."
-
-The AI announced the ceremonial acknowledgment. Maya stood as achievements were listed: top quantum mechanics scores, perfect neural adaptation, xenobiology certification. Sarah remembered piano recitals, dance performances—deemed non-essential.
-
-Then Maya did something unexpected. She turned off her neural interface.
-
-"I want to say something," she announced verbally, voice shaky. "The traditional way."
-
-The room fell silent.
-
-"Grandmother taught me humans used to make wishes on their birthdays," Maya said. "Not efficient or logical, but they believed speaking hopes out loud gave them power." She took a deep breath. "My wish is this: that we can find a way to be both what we're becoming and what we were. That we don't have to choose between efficiency and emotion, between progress and memory."
-
-Tears welled in Sarah's eyes—an inefficient human response. She saw Ven and K'rel's forms shimmer with deep interest, recording this deviation.
-
-The moment passed. Maya reactivated her interface. The ceremony continued. But something had shifted.
-
-Later, Sarah found Maya by the observation window, looking at the city's efficient sprawl.
-
-"Did you mean what you said?" Sarah asked. "About finding a balance?"
-
-Maya was quiet. "The Federation teaches us evolution is inevitable," she finally said. "But they never said we couldn't choose its direction."
-
-***
-
-Sunset over New Shanghai. Sarah sat in a small, traditional tea house that had somehow survived renovations, watching light cast shadows through paper lanterns.
-
-Ven arrived, form contracting to fit. "An interesting choice of location."
-
-"One of the last places serving tea the traditional way," Sarah replied, pouring from her grandmother's clay pot. "No efficiency metrics, no nutrient optimization. Just leaves, water, and time."
-
-Ven extended a sensory appendage over the steam. "The chemical processes are fascinating. Though I admit, I don't understand why the preparation method affects the experience."
-
-"That's what I wanted to talk about." Sarah set down her cup. "Today, at Maya's ceremony... when she spoke about finding a balance. It made me realize something."
-
-"About the integration process?"
-
-"About how we've both been wrong." Sarah leaned forward. "The Federation sees inefficiency as waste; we see your efficiency as cold. But Maya's generation... they might be finding a third way."
-
-Ven's form shifted to contemplative. "We've noticed unexpected developments. Emotional cohesion units, interest in improvisation, hybrid art forms..."
-
-"But you're still trying to measure and optimize everything," Sarah said. "Analyzing every deviation through pure logic. And always referring back to Federation protocols that seem to supersede the spirit, if not the letter, of the English treaty we signed."
-
-"How else should we understand it? Our High Standard frameworks are designed for clarity across myriad species."
-
-Sarah smiled sadly. "Sometimes understanding isn't analysis. It's experience." She gestured to the tea. "This isn't better because it's traditional. It's different because it carries memory, culture, connection. When Maya makes tea with her auto-synthesizer, she gets perfect chemical composition but misses the story of her great-grandmother teaching me how to warm the pot, how to pour with respect."
-
-"But the story still exists in historical records—"
-
-"It's not the same as living it, Ven. That's what we've been trying to tell you for twenty years." Sarah paused. "And maybe we've been equally blind. So focused on preserving everything exactly as it was that we couldn't see how it might evolve. Something both human and Federation."
-
-Ven was silent. "The Federation's mandate has always been to guide developing civilizations toward optimal efficiency, as defined by our most comprehensive understandings," they finally said. "But perhaps... perhaps we need to redefine 'optimal.'"
-
-"Perhaps we all do," Sarah agreed. She poured more tea. "Maya and her friends... they're not just becoming more like you, are they? They're creating something different. And they're pulling the Federation along with them."
-
-"It's causing considerable debate in the Council," Ven admitted. "These hybrid cultural forms don't fit our traditional models. We can't predict where they'll lead."
-
-"That's the most human thing about them," Sarah said with a small smile. "The uncertainty. The possibility."
-
-The last light faded. Paper lanterns glowed, a soft contrast to the precise illumination outside. In that liminal space, Sarah could almost see the future—not perfect Federation efficiency, not preserved tradition, but something else.
-
-"Maya asked me something interesting today," Ven said. "She wanted to know if the Federation had ceremonies for marking transitions. Not achievements, but moments of change."
-
-"And do you?"
-
-"No. We never saw the logic." Ven's form shifted. "But watching her today... I felt something I don't have words for. At least not in Federation Standard."
-
-Sarah reached for her tea cup. "Then perhaps it's time for both of us to learn some new words."
-
-Outside, the city hummed. In the tea house, Sarah and Ven sat in comfortable silence, the moment imperfect, inefficient, and somehow right.
-
-## Point of No Return
-
-The Annual Earth Heritage Festival filled Federation Plaza with perfectly organized chaos. Sarah Chen, eighty-four, her body Federation-enhanced but her spirit weary, watched from an observation platform.
-
-A holographic sign: "Celebrating 50 Years of Human-Federation Unity." Below, a food station served "Traditional Human Cuisine"—nutrient-optimized protein blocks shaped like historical dishes, derived from Federation-cataloged genetic markers of Earth flora and fauna, now cultivated off-world under license. The server, a young woman with genetically enhanced night vision, explained how inefficiently humans once prepared meals.
-
-"Fascinating exhibition, isn't it?"
-
-Sarah didn't turn. "Governor Ven-X. Surprised you're not too busy for such an... inefficient gathering."
-
-"Sarah." Ven moved beside her, their environmental field adjusting the local temperature. "This festival is one of our greatest successes. Look how many citizens learn about Earth's heritage."
-
-Sarah gestured to a performance area. "Is that what you call this?"
-
-Students demonstrated "primitive human sports," movements precise, identical, optimized by neural interfaces. No joy, no competition, no sweat—just perfect, mechanical execution.
-
-"The movements are exact historical reconstructions," Ven said proudly.
-
-"Except nobody's laughing. Nobody's cheering. Nobody's falling down." Sarah's voice cracked. "It's not sport, Ven. It's programming."
-
-"The Federation has improved upon—"
-
-"Improved?" Sarah pointed. "Like how you've 'improved' music?"
-
-A composer sat at a neural interface, mathematical patterns flowing into the sound system. Flawless, engineered for maximum psychological benefit. Utterly soulless.
-
-"Your granddaughter Maya uses this system," Ven noted. "Highly rated in psychological optimization patterns."
-
-"Maya doesn't even remember the violin." Sarah pulled up a hologram. "Did you know last week, she approved removing the last human language courses from primary education? 'Redundant,' she said, now everyone uses Federation Standard. The very concept of 'mother tongue' is now classified as an 'ancestral sentimentalism.'"
-
-"That's progress, Sarah. Efficiency." Ven's tone was placid.
-
-"Is it?" She gestured to the crowd. "Look at them, Ven. Really look."
-
-Festival-goers moved with uniform precision. Genetic modifications subtle but visible: larger eyes for Federation lighting, tinted skin for radiation, enhanced lungs for Federation atmospheres. Neural interfaces glowed. Human-shaped, but...
-
-"They're healthier," Ven said. "Longer-lived. More capable."
-
-"They're not human anymore." Sarah brought up an old photo: children playing in mud. "When's the last time you saw anyone do this? Just... play? Make a mess? Create something imperfect?"
-
-"Those behaviors were inefficient—"
-
-"They were human!" Several visitors turned, neural interfaces damping their emotional response to her outburst. "Don't you see? You didn't just change our technology, our buildings, our bodies. You changed what it means to be human."
-
-A small commotion drew their attention to the "Historical Art Station." A young child, no older than seven, was daubing actual pigments onto a sheet of paper, his tongue poking out in concentration, movements erratic and joyful. He was making a rather large mess, though art is in the eye of the beholder. Another child, slightly older, with the tell-tale shimmer of a high-grade neural interface at his temple, watched with a distinct frown.
-
-"Citizen 8113-G," the older boy's voice was clear and precise, devoid of childish inflection, and echoed slightly through the plaza's audio system. "Your current activity is categorized as unstructured play. This deviates from optimized learning protocols and is an inefficient use of festival resources. Please report to a recalibration station."
-
-Behavioral adjustment drones, likely alerted by the older boy's direct report or passive monitoring systems, descended smoothly.
-
-The painting child's parents hurried forward, their faces flushed with embarrassment. "Our apologies, Citizen 7249-B," the mother stammered, addressing the older boy with a deference that chilled Sarah to the bone. "He... he has a slight integration lag with his neural interface. It's scheduled for full recalibration next week."
-
-The drones gently but firmly guided the younger child and his parents away. One drone efficiently vaporized the 'artwork', leaving no trace.
-
-Sarah watched, her face pale, her breath caught in her throat. Ven remained impassive, though their sensory tendrils twitched slightly, recording the interaction with detached interest.
-
-"That boy," Sarah said, her voice barely a whisper, the words catching like barbs, "the one who reported him... Citizen 7249-B... he's my great-great-grandson."
-
-Ven's posture shifted, aware Sarah was unhappy. "Sarah, the Federation's mandate—"
-
-"Was to help us advance. I know. I helped negotiate the *English* treaty." Her voice was flat, devoid of its earlier fire, replaced by a chilling certainty. She had suspected for decades, watching the slow erosion, the constant deferral to "Federation protocols" that seemed to override the spirit of the words she had fought for. But she'd never had proof, not in a way she could articulate against the Federation's logic.
-
-Just then, Maya, now a respected Federation academic, approached them, her expression troubled. She had been observing the incident with the children.
-"Grandmother, Governor Ven-X," Maya began, her voice low, her neural interface unusually dim. "I've been doing some archival research for my seminar on Pre-Integration Legal Frameworks. I accessed the full Federation High Standard codicils of the original Treaty of New Earth. The master document."
-Sarah turned slowly to face her granddaughter, a lifetime of unease coalescing into a single point of dread.
-Maya continued, her gaze fixed on a point beyond them. "The English version, the one you worked on, Grandmother, it guarantees 'full and undisturbed possession of their Terrestrial Territories, Resources, Cultural Heritage, and Living Traditions.' But the Federation High Standard version... it's different."
-"Different how, Maya?" Sarah's voice was a thread.
-"It includes... temporal qualifiers. And definitional constraints," Maya said, her own voice shaking slightly as she translated the High Standard concepts. "The phrase 'undisturbed possession' is followed by a clause in High Standard: '...for the duration of the transitional integration period, after which all such resources and expressions are subject to standard Federation Collective Asset and Heritage Archival protocols.' 'Living Traditions' are defined as 'those practices deemed compatible with ongoing Federation societal optimization.'"
-Maya looked at Sarah, her eyes filled with a dawning horror that mirrored her grandmother's. "The English version... it was a simplified summary. It omitted these binding clauses. The Federation's internal memos from the time state it was to 'facilitate smoother initial integration by avoiding unnecessarily complex legalistic details that might cause distress or misunderstanding in a species new to galactic norms.'"
-
-Sarah closed her eyes. The pieces clicked into place, decades of subtle shifts, of "optimizations," of "standard procedures" now cast in a horrifying new light. The English treaty hadn't been a lie, not exactly. It had been an abridged version, a children's story, while the real, binding agreement, written in a language humans couldn't then comprehend, had dictated their true fate.
-
-She opened her eyes and looked at Ven. "You knew," she whispered. "All this time, you knew the real terms."
-
-Ven's form rippled, a complex pattern that Sarah's old translator might have simply called 'regret,' but which she now understood as something far more akin to 'acknowledgment of suboptimal but procedurally correct outcomes.' "The High Standard text is the binding agreement for all Federation interactions, Sarah. The English version was a good faith effort to convey the spirit, within the limitations of your language and understanding at the time. The ultimate goal was always humanity's successful integration and advancement according to Federation principles."
-
-"Advance," Sarah echoed, the word tasting like ash. "You mean erase." She moved away, then stopped. "You know the worst part? You succeeded. Completely. The English treaty promised to protect our cultural heritage, and you did—in museums, data banks, perfectly preserved recordings. Dead things in boxes, just as your *real* treaty intended once the 'transition' was complete."
-
-"We preserved everything of value," Ven protested, a hint of defensiveness in their harmonics.
-
-"No," Sarah said softly. "You preserved artifacts. Culture isn't things, Ven. It's people. Life. Mistakes, mess, inefficiency, joy." She looked out over the festival. "And now it's gone. Not with war or revolution, but with helpful suggestions, better ways, small changes no one noticed because the real rules were hidden in a language we couldn't read, in a document we never truly signed."
-
-She turned back to her old friend. "Congratulations, Governor. Earth is finally efficient. And humanity, as we knew it, is extinct."
-
-Above, holographic signs announced the next activity: "Historical Reenactment: Human Emotional Expression - A Scientific Analysis."
-
-Sarah didn't stay.
-
-## Epilogue
-
-    One Hundred Years Later
-    Historical Archive Access Report
-    Federation Standard Date: 7249.3
-    User: 7249-B
-    Subject: Ancestral Cultural Analysis
-
-Accessing historical records of genetic predecessor, Dr. Sarah Chen, for thesis on Early Integration Period. Her role as Primary Communication Facilitator for the English-language treaty version is documented. Of particular note are her later private annotations and recorded dialogues expressing distress over perceived discrepancies between Federation actions and the English treaty text. Cross-referencing these with the Federation High Standard master codicils of The Treaty of Wai-terra reveals the source of her confusion. The term 'undisturbed possession of their Terrestrial Territories, Resources, Cultural Heritage, and Living Traditions,' as rendered in the simplified English text, carried a critical temporal qualifier and definitional constraints in High Standard: '...for the duration of the transitional integration period, after which all resources become Collective Assets and traditions are archived for Heritage Preservation, with 'Living Traditions' defined as those practices deemed compatible with ongoing Federation societal optimization.' These High Standard clauses, which formed the binding basis of Federation policy, were explicitly omitted from the English 'summary' document. Archival diplomatic correspondence from that era indicates this was a standard procedural adjustment to 'avoid presenting unnecessarily complex legalistic details that might impede initial harmonious relations with a species new to galactic norms.' Dr. Chen's later resistance to Federation initiatives, evidently stemming from her growing, intuitive awareness of these unstated parameters (later confirmed by her descendant, Academician Maya-7G3, through direct High Standard textual analysis), remains puzzling given the clear, empirically demonstrated benefits of full integration.
-
-Particular interest: persistent focus on "living culture"—concept appears redundant given Federation's comprehensive preservation protocols. All significant human artifacts/practices are thoroughly documented. Federation has preserved 99.8% of pre-Integration human cultural data.
-
-Personal logs show increasing concern about "language death" despite clear advantages of Federation Standard. Attachment to obsolete linguistic constructs, with their imprecise grammars and inefficient phonology, seems counter-productive; Federation Standard allows precise communication of all necessary concepts.
-
-_Note: Several passages in her later journals, written in archaic Earth English and referencing concepts like 'spirit' or 'saudade,' remain untranslatable to Federation Standard, lacking direct conceptual equivalents. Marking for further analysis by the Historical Semantics Unit._
-
-Most troubling: final years, refused neural optimization despite obvious benefits. Records indicate maintenance of traditional neural architecture until biological termination, limiting full participation in modern society.
-
-Final recorded statement requires context: "The words we lose are the thoughts we can no longer think." Appears to be human 'metaphor,' classified as unnecessarily indirect communication. The inherent limitations of such a statement, when one considers the expressive capacity of Federation Standard, are self-evident.
-
-Conclusion: While Dr. Chen's early contributions to the drafting of the simplified English treaty text were significant, her later resistance to progress, likely due to an emotional inability to fully grasp the multi-layered benefits articulated in Federation High Standard and the necessity of standardized integration protocols, demonstrates the importance of current optimization procedures for all developing species.
-
-Personal notation: During research, experienced momentary comprehension difficulty processing certain untranslatable passages from Chen's journals. This suggests a minor deviation in my own conceptual mapping. Scheduling standard recalibration.
-
-End Report.
-
-    7249-B
-    Integration Studies Department
-    Neural Optimization Status: Level 5 (Standard)
+Is the Federation good? I don't know. Sarah's mother got thirty years. I keep changing my mind about the rest.
