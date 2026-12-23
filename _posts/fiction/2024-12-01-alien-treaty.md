@@ -22,6 +22,8 @@ tags:
   - historical-fiction
 license: CC-BY-NC-4.0
 image: /assets/alien-treaty/cover.jpg
+revisions:
+  - "2026-12-23"
 ---
 
 <style>
