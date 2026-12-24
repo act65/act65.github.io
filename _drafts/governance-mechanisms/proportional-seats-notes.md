@@ -26,3 +26,8 @@ Wording supplied by the co-writer, to cut or change if it is not yours:
 - Three asides added for tone: "an odd word to keep in use in a democracy"; "any opinion you like, as long as it comes in one of seven packages"; "seven seats in the right place ... seventeen in the wrong one" and "81 people in Wairarapa had a bigger election than the rest of us".
 - "one person, one say, on every question" as the statement of the ideal.
 - The final paragraph's two questions.
+
+Fact check, 24 December 2026 (official pages could not be fetched; figures are from Wikipedia, which cites the official count):
+- Confirmed: seats (40/36/17/13/12/7/5, 130 with a 10-seat overhang, 66 for a majority); party vote shares; Opportunity 175,093 party votes of 2,888,890 valid; overhang is six seats for National and four for Te Pati Maori, all of both parties' seats being electorates; Qiulae Wong; donation cap of $30,000 per donor per party per cycle; ban on bottom trawling; Commerce Commission powers; Peters ruled out Labour (19 July) and Opportunity; Royal Commission's first criterion "Fairness between political parties" (Wikipedia's list, not the report itself).
+- Corrected: Wairarapa margin is 71 after the 5 December recount (81 was the 27 November count).
+- Not verified: the Electoral Commission sentence quoted in the post; any ACT rule-out of the left (the post now says this is assumed); any Peters rule-out of the Greens or Te Pati Maori; state of talks after 17 December.
