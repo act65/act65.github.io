@@ -196,6 +196,10 @@ costume is gone."
 
 ## 7. Realism and research
 
+- **Reality is stranger than fiction.** "I always like the idea of embedding real history into
+  my fiction ... Our imaginations are no match for the absurdity/wonder of reality!" This
+  holds outside the historical sci-fi too: in a purely invented world, the strange customs,
+  rituals and mistakes should be borrowed from things people actually did, not made up.
 - **Embed in real life.** Math Origins: "realistic details from life in ancient
   Susa/Nippur/... What did people care about, how was society organised, how did they
   talk." Math-IP: "1500s Italy using as much true history as we can."
@@ -250,6 +254,11 @@ using a mathematical lens." Also: "I like novelty and wackiness."
 | Sci-fi with nothing added | "Not sure what sci-fi is adding there!?" |
 | Over-powered protagonist | "i dont want ikram to be over-powered" |
 | Unclear context for a line | "What's the context? Why is she saying that?" |
+| Oracle devices (universal translators, instruments that settle a question) | "Remove this oracle box..." "There is no ground truth oracle available to Sarah. She just has to do her best?!" |
+| Skipping the process (a grammar decoded in a week, a language learned off-page) | "We still need the story to make logical sense...!?" "Currently we just skip all this!?" |
+| Stock quips and stereotypes | "let's drop this kind of lazy writing / stereotypical bs" |
+| A historical parallel kept after it stops making sense in the new setting | "this plainly makes no sense to me ... Why would the Federation work this way?! I think we need to drop some of the direct historical parallel (10, ownership, ...) and get more creative." |
+| A beat with no set-up | "this feels forced?! Where did this come from? Needs a bit of set up?" |
 
 ---
 
@@ -263,6 +272,8 @@ using a mathematical lens." Also: "I like novelty and wackiness."
 - Cargo hand edits: `9474832..893ec86`. Math Origins comments: `500bc57`, `537b6c5`,
   `10adcd3`; origin scene added `10adcd3..3a0407d`.
 - Toby feedback: Claude session 2026-08-30; plan in `plans/luck-branches.md`.
+- Wai-terra redraft feedback: Claude session 2026-12-23 (oracle box, skipped language
+  learning, stock quips, set-up; also "I feel we could get a little wackier / more creative").
 - Sarah feedback: Claude session 2026-08-15 (`_drafts/inbetween-posts/2025-04-25-unseen-threads.md`).
 - Math Origins and historical sci-fi prompts: `~/.claude/history.jsonl`, April and July 2026.
 - Genre statement: `pages/categories/historical-fiction.md`. Philosophy of the character

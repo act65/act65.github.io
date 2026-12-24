@@ -20,7 +20,7 @@ description: "Technical work by Alexander Telfar: papers, research tools and bui
 ## Projects
 
 **Research tools**
-- **NZ Politician Scorecards** (2026, in progress). An evidence-linked platform that scores NZ MPs on conduct attributes, using LLMs against a fixed rubric, from 45,477 sourced statements. Method, evaluation and code are open. [Site](https://nz-politician-scorecards.onrender.com/) · [Code](https://github.com/act65/pol-score-cards)
+- **NZ Politician Scorecards** (2026, in progress). An evidence-linked platform that scores NZ MPs on conduct attributes, using LLMs against a fixed rubric, from 45,477 sourced statements. Method, evaluation and code are open. [Site](https://act65.github.io/pol-score-cards/) · [Code](https://github.com/act65/pol-score-cards)
 - **Bandit browser** (2026). A machine-readable atlas of theoretical results: LLMs parse settings, algorithms and bounds from papers into a graph. Piloted on bandits. [Code](https://github.com/act65/bandit-browser)
 - **Stochastic interpolants** (2025). A library of interpolant variants and couplings for neural flows. [Code](https://github.com/act65/sinterp)
 - **MRI reconstruction** (2018). Showed GANs were unreliable for efficient MRI analytics, and built a normalizing-flow alternative. [Code](https://github.com/act65/mri-reconstruction)
